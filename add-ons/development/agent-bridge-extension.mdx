@@ -13,6 +13,7 @@ description: >-
 - Allow rules, Block rules, and task approvals
 - Giving staff members access with Team Control, and letting them run some changes without approval
 - Connecting Claude Desktop or Claude Code
+- Writing, copying, and reviewing guides
 - Where agent work is recorded
 
 ---
@@ -132,11 +133,16 @@ When an AI app receives an approval link, open it and approve in MainWP. A chat 
 
 ### Safety backups
 
-Before a change runs on a site with a backup system, MainWP uses a backup from the last 24 hours or makes a new safety backup. If that backup fails, the change doesn't run and the AI has to ask again after you fix backups for that site in **Settings > Backup Settings**. If MainWP says the private backup directory isn't confirmed, confirm it there first. Under a task approval, asking again gets the same failed backup: an administrator approves the request again or ends the task approval. The **Recently decided** tab shows **Backup failed** for an approved request whose backup failed, and for a change that needed no approval but whose backup failed. Nothing changed in either case.
+By default, Agent Bridge takes a fresh snapshot of the child site's database before each change. The snapshot covers the database only. When an Agent Bridge file operation writes over or removes an existing file, it also keeps a saved copy of that file.
 
-MainWP counts a site as having a backup system when MainWP's own backups are turned on, or when a backup was recorded for the site in the last 24 hours. MainWP can't start a backup in another backup plugin, so a site that relies on one, with no backup in the last 24 hours, counts as having no backup system.
+If Built-In Backups are unavailable or the safety backup fails, the change stops. Check **Settings > Backup Settings** in your Dashboard before trying again. If MainWP asks you to confirm the private backup directory, confirm it there.
 
-For sites with no backup system, the **When a site has no backup system** setting on the **Rules** tab decides what happens: **Let the AI make changes** (the default) or **Block AI changes on that site**. The approval card says when a site has no backup system: **This site has no backup system, so no safety backup is made.** You can't skip the safety backup for a single request: a site with a backup system always has a recent backup first.
+Only a Dashboard administrator can change whether safety backups are skipped. Skipping turns off both the database snapshot and the saved file copy. The same approval requirements still apply.
+
+- For your own connection, choose **Skip safety backups for my session** when it appears on your request in the Dashboard. To turn backups back on early, go to **Agent approvals > Rules** and choose **End session skip**.
+- To skip backups on an ongoing basis, go to **Agent approvals > Rules**. Under **Safety backups**, choose **Always skip safety backups for administrator changes** or **Also skip safety backups for staff changes** as applicable, then click **Save Mode and safety backup settings**.
+
+The **Activity** tab shows **Safety backup skipped (session)** or **Safety backup skipped (always)** on changes that ran with either setting.
 
 ## Staff members and Team Control
 
@@ -196,6 +202,17 @@ With **Mode** on **Never ask**, the default, the prompt in the AI app is the onl
 Give each person their own Application Password and name it after the app and computer it's used on, such as "Claude Code on office laptop". The name appears in Network Activity and in the **Key** filter, so you can see everything one key did before you revoke it.
 
 The MainWP MCP server sends the name of the AI app to your Dashboard. In Network Activity, Claude Code shows as **Claude Code**, and Claude Desktop shows as **Claude Desktop** in both chat and agent mode. Both show **AI · Claude** in the **Actor** column.
+
+## Guides
+
+Guides tell your agent how to work with a plugin. In your Dashboard, open **Agent approvals > Guides** as an administrator.
+
+- To write your own guide, click **Add guide**, write the instructions in **Guide text (Markdown)**, choose when the guide applies, and click **Publish**.
+- To adapt a MainWP guide, choose **Make a copy to edit**. Edit and publish your copy, then select **Turn on** when it's ready to replace the MainWP guide on sites where both apply.
+- To compare versions or bring one back, open **History**. Under **Restore an earlier version**, select a version and click **Restore this version**. This publishes the earlier content and settings as a new version.
+- When an agent proposes a new guide or a change, review the proposal in **Guides**. An administrator can choose **Publish**, **Edit then publish**, or **Reject**. A proposal takes effect only after an administrator publishes it.
+
+When **MainWP updated its guide** appears beside your copy, open the notice to see what changed. Choose **Keep mine** to keep your text or **Replace with MainWP's version** to publish the updated text as a new version of your copy. Your previous text stays in **History**.
 
 ## Activity
 
