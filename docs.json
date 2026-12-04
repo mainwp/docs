@@ -17,7 +17,7 @@
     "links": [
       {
         "label": "Support",
-        "href": "https://mainwp.com/support"
+        "href": "https://mainwp.com/mainwp-support/"
       }
     ],
     "primary": {
@@ -863,7 +863,7 @@
         },
         {
           "anchor": "Support",
-          "href": "https://mainwp.com/support",
+          "href": "https://mainwp.com/mainwp-support/",
           "icon": "life-ring"
         }
       ]
