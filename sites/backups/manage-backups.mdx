@@ -625,11 +625,15 @@ In **MainWP menu (three lines, top right) > MainWP Settings > General Settings >
 
 Use this setting to require a recent backup before updating from **Manage Sites**. In MainWP Dashboard 6.4.1 and later, the same check also applies when starting updates from the **Updates**, **Plugins**, and **Themes** pages.
 
+The check also covers automatic updates, update requests through the REST API (v1 and v2), WP-CLI update commands, add-ons that start updates through MainWP's update hooks, and the update abilities. An update that fails the check is refused with "This update was blocked because the site has no recent backup, or its latest backup has not reached offsite storage yet. Back the site up or wait for the upload to finish, then try again." Automatic updates start a built-in backup first; a site backed up by a backup add-on is left out of that automatic update run. REST API requests and update abilities accept `ignore_backup_gate`, and WP-CLI accepts `--ignore-backup-gate`, to update anyway.
+
 Built-in backups accept completed full, database-only, or incremental backups within the allowed age. Files-only backups do not qualify.
+
+If a site's primary backup method is a backup add-on, the check uses the last backup time that the add-on reports from the child site. A site whose last backup is older than **Days without a full backup (tolerance)** fails the check. If the add-on's backup plugin isn't installed on the child site, the site isn't checked.
 
 Enable **Require an offsite-verified backup** to also require verified copies on remote storage. Local Path destinations do not count as offsite storage. Wait for remote uploads to finish before retrying the update.
 
-[Safe Updates](/sites/updates/does-mainwp-have-safe-updates#backups-before-updating) runs use the same check. Instead of skipping a site without a recent backup, a run you start creates a full backup and waits for it, or waits for an offsite copy to be verified, before updating. The preview offers **Update sites that have no recent backup without waiting for one** to skip that wait.
+[Safe Updates](/sites/updates/does-mainwp-have-safe-updates#backups-before-updating) runs use the same check. Instead of skipping a site without a recent backup, a run you start creates a full backup and waits for it, or waits for an offsite copy to be verified, before updating. The preview offers **Update sites that have no recent backup without waiting for one** to skip that wait. Safe Updates can't start a backup add-on's backup, so a site that uses one and has no recent backup is skipped unless you use that option.
 
 For recovery after a failed update, see [Safe Updates & Rollback](/sites/updates/does-mainwp-have-safe-updates).
 

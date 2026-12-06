@@ -35,7 +35,7 @@ Adding an update hold remains available through the ignore abilities. Removing a
 
 ## Pre-update Backup Check
 
-When built-in backups are on and **Require a backup before an update** is enabled, `run-updates-v1`, `update-all-v1`, and the four `update-site-*` abilities check each site for a qualifying backup before updating it, unless that site's own setting turns the check off. [Require a Backup Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates) covers the setting and which backups qualify. A site fails the check when it has no qualifying backup, or when **Require an offsite-verified backup** is on and its latest backup hasn't finished uploading to remote storage.
+When **Require a backup before an update** is enabled, `run-updates-v1`, `update-all-v1`, and the four `update-site-*` abilities check each site for a qualifying backup before updating it, unless that site's own setting turns the check off. A site that uses built-in backups is checked only while built-in backups are on. For a site whose primary backup method is a backup add-on, the check uses the last backup time that the add-on reports from the child site. If the add-on's backup plugin isn't installed on the child site, that site isn't checked. [Require a Backup Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates) covers the setting and which backups qualify. A site fails the check when it has no qualifying backup, or when **Require an offsite-verified backup** is on and its latest backup hasn't finished uploading to remote storage.
 
 `run-updates-v1` and `update-all-v1` leave out sites that fail the check and update the others. The skipped items appear in `skipped` with `reason: backup_missing` or `reason: backup_pending_offsite`. Queued jobs run the check again when each site is processed.
 
@@ -149,6 +149,8 @@ curl -X POST -u 'admin:xxxx' \
 | `ignore_backup_gate` | boolean | No | false | Set true to update sites that fail the [pre-update backup check](#pre-update-backup-check). Use only when the person requesting the update asks to skip the check |
 
 Run a preview first with `dry_run: true`. The commands above show confirmed execution unless labeled as a preview.
+
+Suspended sites are left out of previews, confirmed runs and queued jobs. Each one appears in `errors` with `code: mainwp_site_suspended` and the message "Suspended site." A queued job checks again when it reaches each site.
 
 **Response:**
 
