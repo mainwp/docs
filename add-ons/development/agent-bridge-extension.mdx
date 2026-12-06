@@ -70,7 +70,7 @@ After an administrator approves a request, the change runs when the AI continues
 
 In the MainWP AI Assistant, the confirmation card is the approval. **Approve** approves only the change on that card, and **Cancel** denies it.
 
-A request from an app on a [remote AI connection](/mcp-server/remote/overview) has one approval, on the MainWP MCP approval page. Its card on **Agent approvals** has no **Approve** or **Deny** button. It links to that page with "Review this request in MainWP MCP." The card shows when the MainWP MCP approval expires.
+A request from an app on a [remote AI connection](/mcp-server/remote/overview) has one approval, on the MainWP MCP approval page. Its card on **Agent approvals** has no **Approve** or **Deny** button. For the person whose app asked, it links to that page with "Review this request in MainWP MCP." Other administrators see who it is waiting for. The card shows when the MainWP MCP approval expires.
 
 An administrator can approve several requests at once with **Approve selected**. Requests that use the destructive tool have to be approved one at a time on their own cards.
 
@@ -141,7 +141,7 @@ When an AI app receives an approval link, open it and approve in MainWP. A chat 
 
 Before most changes, Agent Bridge takes a fresh snapshot of the child site's database. The snapshot covers the database only.
 
-File writes, file deletes and restores, and post or page edits that change only the title, content, or excerpt skip the database snapshot. The site keeps a saved copy of any file the change replaces or deletes, and WordPress keeps a revision of the post, so [Undo](#undo) can reverse these changes.
+File writes, file deletes and restores, and post or page edits that change only the title, content, or excerpt skip the database snapshot. The site keeps a saved copy of any file a write replaces or deletes, and WordPress keeps a revision of the post, so [Undo](#undo) can reverse those writes, deletes, and post edits. A write that creates a new file and a restore of a saved copy have no Undo.
 
 If a change needs a database snapshot and Built-In Backups is off, or the safety backup fails, the change stops and nothing on the site changes. Check **Settings > Backup Settings** in your Dashboard before trying again. If MainWP asks you to confirm the private backup directory, confirm it there. A request from a remote AI connection that needs a snapshot is refused at once while Built-In Backups is off, and nothing is added to **Agent approvals**. Other such requests stay on the **Waiting for approval** tab with the reason and a link to Backup Settings, and you can deny them there.
 
@@ -154,11 +154,11 @@ The **Activity** tab shows **Safety backup skipped (session)** or **Safety backu
 
 ### Undo
 
-**Undo** reverses one file write, one file delete, or one post or page edit that ran in the last 7 days. The **Undo** button appears with the change on the **Activity** tab and on the **Recently decided** tab. Administrators can undo any change. Staff members can undo their own changes while their role still has the right the undo needs and access to the site.
+**Undo** reverses one file write that replaced a file, one file delete, or one post or page edit that ran in the last 7 days. The **Undo** button appears with the change on the **Activity** tab and on the **Recently decided** tab. Administrators can undo any change. Staff members can undo their own changes while their role still has the right the undo needs and access to the site.
 
 An undo is a change too, so Mode, rules, and approvals apply to it, but it needs no database safety backup. If the undo has to wait for approval, approve it on the **Waiting for approval** tab, then click **Undo** again to run it.
 
-Undo isn't available for PHP, WP-CLI, or site ability changes, or for post edits that change the status, slug, categories, or tags. When such a change ran after a safety backup, its row says "Restore the safety backup to undo this." An undo can't be undone itself; ask the AI to make the change again instead.
+Undo isn't available for PHP or WP-CLI changes, for site abilities other than post edits, or for post edits that change the status, slug, categories, or tags. When such a change ran after a safety backup, its row says "Restore the safety backup to undo this." An undo can't be undone itself; ask the AI to make the change again instead.
 
 If the file or post changed after the AI's edit, Undo stops with "This changed after the AI's edit, so undo would overwrite newer work. Restore it by hand."
 
