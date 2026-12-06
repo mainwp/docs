@@ -16,7 +16,7 @@ Every tool a remote AI app calls has a tier, and the Dashboard enforces it on ev
 | **Confirm** | The first call returns a preview. The app shows it to you, and a second call with the preview's confirmation token runs it. |
 | **Dashboard** | The first call returns a link to an approval page on your Dashboard. The action runs only after you approve it there, signed in as yourself. |
 
-A connection with **View only** access can call read tools only. Every other tier needs **View and make changes**.
+A connection with **View only** access can call read tools only. Every other tier needs **View and change**.
 
 ### Confirm: a preview in the chat
 
@@ -67,7 +67,7 @@ MainWP reviews the tools of its released extensions and sets their tiers. A few 
 
 Extension tools MainWP hasn't reviewed are listed in the panel under **Not reviewed by MainWP**. They're always **Dashboard** tier (Confirm under Hands-off), and their approval page carries the heading "MainWP hasn't reviewed which sites this changes". Work they queue in the background isn't cancelled when you revoke the connection. Each has its own switch, and the section has one too.
 
-Extension tools with missing or contradictory safety annotations are listed under **Not available to AI apps** and can't be called. Tools waiting for an extension release appear under **Not available yet**.
+Extension tools with missing or contradictory safety annotations are listed under **Never available to AI apps** and can't be called. Tools waiting for an extension release appear under **Not available yet**.
 
 If you build an extension, [Remote AI Connections for Extension Developers](/mcp-server/remote/extension-developers) explains how your abilities get their tiers.
 
@@ -110,7 +110,7 @@ Hands-off gives up the one check that proves a person approved. The consent scre
 In **MainWP > AI > MainWP MCP > Connect an app**, find the connection under **Connected apps** and pick a value in its **Approval policy** list. The new policy is saved as soon as you pick it.
 
 - Only the person who connected the app can change its policy or access. Other administrators can revoke it, nothing more.
-- Approvals waiting under the old policy stop working, and Dashboard-managed background jobs started under it are cancelled. The panel confirms with "The approval policy changed. Approvals waiting under the old policy no longer apply."
+- Approvals waiting under the old policy stop working, and Dashboard-managed background jobs started under it are cancelled. The panel confirms with "Policy changed. Anything that was waiting under the old policy has been cancelled."
 - A change to a looser policy (Strict to Standard, or anything to Hands-off) sends you the email "An AI app connection now needs fewer approvals", followed by the app's name. Administrators without Team Control limits also see a notice in the panel.
 
 ## The approval page
@@ -127,7 +127,7 @@ https://your-dashboard.com/mainwp-oauth/approve?approval=123
 (https://your-dashboard.com/?mainwp_oauth=approve&approval=123)
 ```
 
-Waiting approvals are also listed under **Pending approvals** in the panel, so you can open them from there.
+Waiting approvals also appear at the top of the panel under "1 action is waiting for your approval" (or the plural), each with a **Review** button that opens it.
 
 ### What the page shows
 

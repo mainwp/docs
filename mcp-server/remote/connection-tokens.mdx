@@ -7,7 +7,7 @@ description: >-
 
 Some AI apps can send an `Authorization` header but can't run an OAuth sign-in. AnythingLLM, 5ire, Msty and Roo Code are examples. For them, the Dashboard issues a connection token: one string you paste into the app's configuration. Jan and LM Studio can use one too.
 
-A connection token is a connection like any other. It belongs to you, it has its own access and approval policy, and it shows up under **Connections** in the panel, where you can revoke it.
+A connection token is a connection like any other. It belongs to you, it has its own access and approval policy, and it shows up under **Connected apps** in the panel, where you can revoke it.
 
 ## Create a token
 
@@ -17,12 +17,12 @@ A connection token is a connection like any other. It belongs to you, it has its
   </Step>
   <Step title="Pick the settings">
     - **Name**: up to 64 characters, so you can recognize the token later. The connection appears as `Connection token "<name>"`.
-    - **Access**: **View only** (the default) or **View and make changes**.
+    - **Access**: **View only** (the default) or **View and change**.
     - **Approval policy**: **Standard** (the default) or **Strict**. Administrators without Team Control limits can also pick **Hands-off**. See [Approval Policies](/mcp-server/remote/approval-policies).
-    - **Expires after**: **30 days**, **90 days** (the default) or **365 days**. There is no option for a token that never expires.
+    - **Expires in**: **30 days**, **90 days** (the default) or **365 days**. There is no option for a token that never expires.
   </Step>
   <Step title="Create it and copy it">
-    Click **Create token**. The panel shows the **Connection token** once, with "Copy the token now. It isn't shown again." Below it are the header and a ready configuration for each app that uses tokens, with the token filled in.
+    Click **Create Token**. The panel shows the **Connection token** once, with "Copy the token now. It isn't shown again." Below it are the header and a ready configuration for each app that uses tokens, with the token filled in.
   </Step>
   <Step title="Paste it into your app">
     Use the configuration for your app from [Set Up Your AI App](/mcp-server/remote/connect-apps#apps-that-use-a-connection-token). For any other app that sends a header, use:
@@ -35,9 +35,7 @@ A connection token is a connection like any other. It belongs to you, it has its
   </Step>
 </Steps>
 
-Each user can have up to 5 connection tokens at a time. With 5, the **Create token** button is disabled and the panel shows "You already have 5 connection tokens. Revoke one first."
-
-If you are replacing a token and all five slots are in use, revoke one selected token first. The app using that token stops working until you configure its replacement. When a slot is available, create and configure the replacement before revoking the old token.
+To replace a token, create and configure the replacement before you revoke the old one.
 
 When you create a token, you get an email titled "New MainWP connection token" followed by the token's label. If you didn't create it, revoke it from the link in the email.
 
@@ -68,4 +66,4 @@ If the app tries a change with a **View only** token, the call fails with "This 
 
 ## Revoke a token
 
-Click **Revoke** next to the token under **Connections**. The app's next request fails. See [Revoke Connections and the Kill Switch](/mcp-server/remote/revoke-and-kill-switch).
+Click **Revoke** next to the token under **Connected apps**. The app's next request fails. See [Revoke Connections and the Kill Switch](/mcp-server/remote/revoke-and-kill-switch).
