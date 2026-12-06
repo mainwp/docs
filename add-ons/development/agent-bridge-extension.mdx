@@ -11,6 +11,7 @@ description: >-
 - Setting Agent access for each child site
 - Who approves agent requests, and when a request waits
 - Allow rules, Block rules, and task approvals
+- Safety backups and Undo
 - Giving staff members access with Team Control, and letting them run some changes without approval
 - Connecting Claude Desktop or Claude Code
 - Writing, copying, and reviewing guides
@@ -20,7 +21,7 @@ description: >-
 
 The Agent Bridge add-on lets an AI app, such as Claude or Codex, connected through the [MainWP MCP server](/mcp-server/overview), read and change your child sites through MainWP. You choose what the AI can do on each site, and you can require an administrator to approve requests before they run.
 
-Agent Bridge is built for live sites. By default, an administrator approves their own changes in their AI app, and a staff member's change waits for an administrator unless their Team Control role lets it run without approval. On sites with a backup system, Agent Bridge checks for a recent backup first.
+Agent Bridge is built for live sites. By default, every change the AI makes waits for an administrator to approve it in your Dashboard, unless a rule or the staff member's Team Control role lets it run. Before most changes, Agent Bridge takes a fresh snapshot of the site's database, and file and post edits can be reversed with Undo.
 
 ## Requirements
 
@@ -57,30 +58,38 @@ The abilities label themselves. MainWP trusts the plugin that registered an abil
 
 An ability that can delete data or is hard to undo runs only through the destructive tool. If the AI sends it to the read or write tool, the request is refused with a 403 error and this message: "This ability can delete data or is hard to undo. Use the destructive tool, which needs that right." An ability that changes data sent to the read tool is refused the same way, with a message naming the tool to use.
 
+Before a site ability request waits for approval, the child site runs the ability's own permission check. If the site refuses, the AI gets `The site refused this:` followed by the site's message, and nothing is added to **Agent approvals**.
+
 ## Who approves requests
 
 Only administrators approve or deny agent requests. An administrator is a user with the WordPress administrator role. A custom role that can manage options but isn't the administrator role counts as staff.
 
-Requests that need approval appear on the **Agent approvals** page in the MainWP menu, on the **Waiting for approval** tab. Each card shows who asked, the site, when the request expires, the exact code or operation, and what happens with the safety backup. Staff members see their own requests with "Waiting for an administrator to approve this in MainWP". They can't approve them, even their own.
+Requests that need approval appear on the **Agent approvals** page in the MainWP menu, on the **Waiting for approval** tab. Each card shows who asked, the site, when the request expires, the exact code or operation, and what happens with the safety backup. A PHP or WP-CLI card starts with "The AI says this will:" followed by the purpose the AI gave. Staff members see their own requests with "Waiting for an administrator to approve this in MainWP". They can't approve them, even their own.
 
-After an administrator approves a request, the change runs when the AI continues. Tell the AI to continue once you've approved. If you approved for a staff member, let them know so they can continue in their AI app.
+After an administrator approves a request, the change runs when the AI continues, and the safety backup starts then. Return to the same conversation in your AI app and tell the AI to continue. If you approved for a staff member, let them know so they can continue in their AI app.
+
+In the MainWP AI Assistant, the confirmation card is the approval. **Approve** approves only the change on that card, and **Cancel** denies it.
+
+A request from an app on a [remote AI connection](/mcp-server/remote/overview) has one approval, on the MainWP MCP approval page. Its card on **Agent approvals** has no **Approve** or **Deny** button. It links to that page with "Review this request in MainWP MCP." The card shows when the MainWP MCP approval expires.
 
 An administrator can approve several requests at once with **Approve selected**. Requests that use the destructive tool have to be approved one at a time on their own cards.
 
-When a staff member's request needs approval, MainWP emails the configured recipients who are eligible administrators on this Dashboard. Configure **Staff request waiting** in **Email Settings**. Disabled notifications and recipients who cannot approve the request receive no email.
+When a staff member's request needs approval, MainWP emails the configured recipients who are eligible administrators on this Dashboard. Configure **Staff request waiting** in **Email Settings**. Disabled notifications and recipients who cannot approve the request receive no email. If Built-In Backups is off, the email says the request can't be approved until Built-In Backups is turned on, and that you can still deny it.
 
-A request waits for 15 minutes. If nobody approves it in that time, it expires and the AI has to ask again. The **Recently decided** tab lists approvals and denials from the last 7 days.
+When an administrator approves or denies someone else's request, MainWP emails the person who asked, with a link to **Agent approvals**.
 
-### Approval Mode: Never ask or Ask
+A request expires 4 hours after the AI sends it, whether it is still waiting or approved but not yet run. After that, the AI has to ask again. The **Recently decided** tab lists approvals and denials from the last 7 days.
+
+### Approval Mode: Ask or Never ask
 
 The approval **Mode** setting on the **Rules** tab decides when an administrator's change waits for approval. Mode applies to administrators only.
 
 | Mode | What happens |
 |---|---|
-| **Never ask** (the default) | Administrators approve changes in their AI app. Their confirmation there counts as approval, and nothing waits on the **Agent approvals** page except where an Ask rule or a [store rule](#woocommerce-stores) applies. This includes destructive abilities. The MainWP AI Assistant in your Dashboard has no separate permission prompt, so in saved conversations it keeps showing its **Proceed** card, unless an Allow rule or a task approval covers the request, until an administrator clicks **Save Mode and backup setting** under **Mode and rules** with **Never ask** selected. That button also saves the no-backup setting, so saving only that setting saves the Mode shown too. |
-| **Ask** | An administrator's change waits on the **Agent approvals** page unless an Allow rule covers it. |
+| **Ask** (the default) | An administrator's change waits for approval unless an Allow rule or a task approval covers it. In the MainWP AI Assistant, the confirmation card is this approval. |
+| **Never ask** | Changes run without waiting on the **Agent approvals** page, except where an Ask rule or a [store rule](#woocommerce-stores) applies. This includes destructive abilities. Your AI app may still ask in its own prompt, and a change that needs a safety backup still takes one first. |
 
-**Never ask** is the default until you save a Mode. The Rules tab shows **Never ask (default, not saved)** until then.
+Until you save a Mode, the **Mode** menu shows **Ask (default)**. To change it, pick a Mode under **Mode and rules** and click **Save Mode**.
 
 A staff member's change waits for an administrator in both modes, unless their Team Control role lets them run it without approval. See [Run without approval](#run-without-approval).
 
@@ -92,12 +101,12 @@ In **Never ask** mode, the prompt in your AI app is the only check before a chan
 
 ### Allow rules
 
-An approval card for an administrator's request has an **Always allow** button next to **Approve** and **Deny**. It approves the request and saves an Allow rule for that site that covers all administrators, so the same kind of request doesn't wait again.
+An approval card for an administrator's request has a **Don't ask again for changes like this** button next to **Approve** and **Deny**. It approves the request and saves an Allow rule for that site that covers all administrators, so the same kind of request doesn't wait again.
 
 - On a site ability request, the rule covers only that ability. For a destructive ability, that includes deletes.
 - On a PHP, WP-CLI, or file request, the rule covers the whole tool on that site, not only the request on the card. An Allow rule for PHP lets the AI run any PHP on that site without asking, except on a WooCommerce store.
 
-A staff member's request has no **Always allow** button. When one of the role's run-without-approval options would cover the request, the card links to the staff member's role in Team Control and names that option.
+A staff member's request has no **Don't ask again for changes like this** button. When one of the role's run-without-approval options would cover the request, the card links to the staff member's role in Team Control and names that option.
 
 ### Block rules and other rules
 
@@ -114,7 +123,7 @@ To stop an approved request before it runs, turn Agent access off for that site 
 
 ### WooCommerce stores
 
-On a site where WooCommerce is active, or whose plugin list MainWP can't read, PHP, WP-CLI, and file changes or restores always wait for an administrator's approval. Mode, Allow rules, and task approvals don't change this, and these cards have no **Always allow** button. Abilities with the word refund in their name, and WooCommerce's order status abilities when they set an order to Refunded, are blocked: refunds and payments are done by a person in WooCommerce. Changing an order's status, adding an order note the customer sees, deleting a customer, and WooCommerce abilities whose names include the word email, checkout, payment, tax, shipping, settings, password, capture, or subscription also always wait. These ability rules apply to changes only, so abilities that only read still run. MainWP matches all of them by name and doesn't check what an ability does, so a refund ability with another name, or another WooCommerce ability that emails a customer, follows your Mode and rules.
+On a site where WooCommerce is active, or whose plugin list MainWP can't read, PHP, WP-CLI, and file changes or restores always wait for an administrator's approval. Mode, Allow rules, and task approvals don't change this, and these cards have no **Don't ask again for changes like this** button. Abilities with the word refund in their name, and WooCommerce's order status abilities when they set an order to Refunded, are blocked: refunds and payments are done by a person in WooCommerce. Changing an order's status, adding an order note the customer sees, deleting a customer, and WooCommerce abilities whose names include the word email, checkout, payment, tax, shipping, settings, password, capture, or subscription also always wait. These ability rules apply to changes only, so abilities that only read still run. MainWP matches all of them by name and doesn't check what an ability does, so a refund ability with another name, or another WooCommerce ability that emails a customer, follows your Mode and rules.
 
 The approval card explains why a store change waits. For an order status change, it says whether the change emails a customer or may email one when MainWP cannot confirm. The remote connection's approval page and the Dashboard Assistant's preview also show the store approval reason.
 
@@ -122,27 +131,36 @@ The approval card explains why a store change waits. For an order status change,
 
 A task approval lets the AI make its other changes on one site without asking each time. It lasts until the AI has been idle for 30 minutes, and 4 hours at most. Task approvals never cover destructive abilities or changes a store rule holds.
 
-Task approvals come from two places:
-
-- **Proceed** on a PHP, WP-CLI, or file card in the MainWP AI Assistant, in a saved conversation, unless a store rule holds the request. The card says "Proceeding also lets this AI make its other changes on this site until it's idle for 30 minutes (4 hours at most)." **Proceed** on a site ability card approves only that ability.
-- The **Approve for this task** checkbox on the browser approval page for a [remote AI connection](/mcp-server/remote/approval-policies).
+A task approval comes from the **Approve for this task** checkbox on the browser approval page for a [remote AI connection](/mcp-server/remote/approval-policies). The checkbox doesn't appear on site ability requests or on changes a store rule holds. In the MainWP AI Assistant, **Approve** on a confirmation card approves only the change on that card.
 
 Active task approvals are listed under **Active task approvals** on the **Waiting for approval** tab. Click **End** to stop one early.
 
-When an AI app receives an approval link, open it and approve in MainWP. A chat reply does not approve the Dashboard request. After approval, the AI resumes the same request using its operation ID.
+When an AI app receives an approval link, open it and approve in MainWP. A chat reply does not approve the Dashboard request. After approval, ask the AI to continue in the same conversation, and it resumes the same request.
 
 ### Safety backups
 
-By default, Agent Bridge takes a fresh snapshot of the child site's database before each change. The snapshot covers the database only. When an Agent Bridge file operation writes over or removes an existing file, it also keeps a saved copy of that file.
+Before most changes, Agent Bridge takes a fresh snapshot of the child site's database. The snapshot covers the database only.
 
-If Built-In Backups are unavailable or the safety backup fails, the change stops. Check **Settings > Backup Settings** in your Dashboard before trying again. If MainWP asks you to confirm the private backup directory, confirm it there.
+File writes, file deletes and restores, and post or page edits that change only the title, content, or excerpt skip the database snapshot. The site keeps a saved copy of any file the change replaces or deletes, and WordPress keeps a revision of the post, so [Undo](#undo) can reverse these changes.
 
-Only a Dashboard administrator can change whether safety backups are skipped. Skipping turns off both the database snapshot and the saved file copy. The same approval requirements still apply.
+If a change needs a database snapshot and Built-In Backups is off, or the safety backup fails, the change stops and nothing on the site changes. Check **Settings > Backup Settings** in your Dashboard before trying again. If MainWP asks you to confirm the private backup directory, confirm it there. A request from a remote AI connection that needs a snapshot is refused at once while Built-In Backups is off, and nothing is added to **Agent approvals**. Other such requests stay on the **Waiting for approval** tab with the reason and a link to Backup Settings, and you can deny them there.
 
-- For your own connection, choose **Skip safety backups for my session** when it appears on your request in the Dashboard. To turn backups back on early, go to **Agent approvals > Rules** and choose **End session skip**.
-- To skip backups on an ongoing basis, go to **Agent approvals > Rules**. Under **Safety backups**, choose **Always skip safety backups for administrator changes** or **Also skip safety backups for staff changes** as applicable, then click **Save Mode and safety backup settings**.
+Only a Dashboard administrator can change whether safety backups are skipped. Skipping turns off the database snapshot only. It doesn't skip an approval or turn off saved file copies.
+
+- For your own connection, choose **Skip safety backups for this session** when it appears on your request in the Dashboard. To turn backups back on early, go to **Agent approvals > Rules** and choose **End session skip**.
+- To skip backups on an ongoing basis, go to **Agent approvals > Rules**. Under **Safety backups**, choose **Always skip safety backups for administrator changes** or **Also skip safety backups for staff changes** as applicable, then click **Save safety backup settings**.
 
 The **Activity** tab shows **Safety backup skipped (session)** or **Safety backup skipped (always)** on changes that ran with either setting.
+
+### Undo
+
+**Undo** reverses one file write, one file delete, or one post or page edit that ran in the last 7 days. The **Undo** button appears with the change on the **Activity** tab and on the **Recently decided** tab. Administrators can undo any change. Staff members can undo their own changes while their role still has the right the undo needs and access to the site.
+
+An undo is a change too, so Mode, rules, and approvals apply to it, but it needs no database safety backup. If the undo has to wait for approval, approve it on the **Waiting for approval** tab, then click **Undo** again to run it.
+
+Undo isn't available for PHP, WP-CLI, or site ability changes, or for post edits that change the status, slug, categories, or tags. When such a change ran after a safety backup, its row says "Restore the safety backup to undo this." An undo can't be undone itself; ask the AI to make the change again instead.
+
+If the file or post changed after the AI's edit, Undo stops with "This changed after the AI's edit, so undo would overwrite newer work. Restore it by hand."
 
 ## Staff members and Team Control
 
@@ -163,12 +181,12 @@ Staff members can use the Agent Bridge tools only through the MainWP MCP server 
 
 ### Run without approval
 
-Two more options under **Agent Bridge** in the Team Control role editor let the role's staff run some site abilities without waiting for an administrator:
+Two options under **Run without approval** in the Team Control role editor let the role's staff run some site abilities without waiting for an administrator:
 
 | Option | Abilities it covers |
 |---|---|
-| **Run without approval: Elementor page and media edits** | `elementor/create-page`, `elementor/build-composition`, `elementor/manage-elements`, `elementor/upload-media`, `elementor/request-media-upload`, `elementor/create-preview-link` |
-| **Run without approval: WPForms form and field edits** | `wpforms/create-form`, `wpforms/add-field`, `wpforms/update-field` |
+| **Elementor page and media edits** | `elementor/create-page`, `elementor/build-composition`, `elementor/manage-elements`, `elementor/upload-media`, `elementor/request-media-upload`, `elementor/create-preview-link` |
+| **WPForms (create forms and edit fields)** | `wpforms/create-form`, `wpforms/add-field`, `wpforms/update-field` |
 
 Each option covers only the abilities listed. `wpforms/update-form-settings` isn't included because it sets who receives form submission emails, so it still waits for an administrator. A new Team Control role starts without either option.
 
@@ -196,7 +214,7 @@ Agent Bridge works with any AI app connected through the MainWP MCP server. To c
 - [Install in Claude Code CLI](/mcp-server/claude-code-plugin#install-in-claude-code-cli), or the manual `claude mcp add` command in [Connect Your AI App](/mcp-server/clients)
 
 <Warning>
-With **Mode** on **Never ask**, the default, the prompt in the AI app is the only check before an administrator's change runs, apart from the [store rules](#woocommerce-stores). When the app asks to use the PHP, WP-CLI, or file tools, don't choose its option to stop asking (in Claude Code: "Yes, and don't ask again"). Content on a child site can try to steer the AI into running code you didn't ask for. Approve each use in the app, or set **Mode** to **Ask** on the **Rules** tab.
+With **Mode** on **Never ask**, the prompt in the AI app is the only check before an administrator's change runs, apart from the [store rules](#woocommerce-stores). When the app asks to use the PHP, WP-CLI, or file tools, don't choose its option to stop asking (in Claude Code: "Yes, and don't ask again"). Content on a child site can try to steer the AI into running code you didn't ask for. Approve each use in the app, or set **Mode** back to **Ask** on the **Rules** tab.
 </Warning>
 
 Give each person their own Application Password and name it after the app and computer it's used on, such as "Claude Code on office laptop". The name appears in Network Activity and in the **Key** filter, so you can see everything one key did before you revoke it.
@@ -237,11 +255,11 @@ One connection to your MainWP Dashboard covers all your connected sites and the 
 
 ### Why use this instead of SSH and WP-CLI?
 
-Each person uses their own rights. By default, administrators approve their own changes in their AI app, and staff changes wait for an administrator in MainWP. On sites with a backup system, MainWP checks for a recent backup and makes a safety backup if needed. Network Activity records who made the change, which AI and tool they used, and which key. You can work across 50 sites without SSH access to each one.
+Each person uses their own rights. By default, every change waits for an administrator to approve it in MainWP. Before most changes, MainWP takes a database safety backup, and Undo can reverse file and post edits. Network Activity records who made the change, which AI and tool they used, and which key. You can work across 50 sites without SSH access to each one.
 
 ## Uninstalling the add-on
 
-Uninstalling Agent Bridge deletes its own activity table and settings, including Mode, rules, and the **Activity** tab's history. The Network Activity rows in your Dashboard stay.
+Uninstalling Agent Bridge deletes its own tables and settings, including Mode, rules, your guides, and the **Activity** tab's history. The Network Activity rows in your Dashboard stay.
 
 ---
 
