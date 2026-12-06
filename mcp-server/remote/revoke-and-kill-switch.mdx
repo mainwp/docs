@@ -5,7 +5,7 @@ description: >-
   End one AI app connection, all of yours or every connection on the Dashboard, and force remote AI connections off from wp-config.php or a plugin.
 ---
 
-You can end AI app connections at several levels, from one connection to the whole connector. All of them are in **MainWP > AI > MainWP MCP > Connect directly**, except the kill switch, which works without the panel.
+You can end AI app connections at several levels, from one connection to the whole connector. All of them are in **MainWP > AI > MainWP MCP > Connect an app**, except the kill switch, which works without the panel.
 
 ## Choose the right tool
 
@@ -42,7 +42,7 @@ Apps on your computer and web apps stay set up. Their users sign in again and ap
 
 ## Turn the connector off
 
-Click **Turn off and end every connection** in **Remote AI connections**. The panel shows "Remote AI connections are off, and every connection has ended." While it is off, AI apps cannot use the Dashboard's built-in remote connector. The local MCP server uses a separate Application Password and remains available; revoke that credential separately to end its access. Turning it back on doesn't restore the old connections; each app signs in again.
+Switch off **Enable remote AI connections** and confirm with **Turn off**. The panel shows "Remote AI connections are off, and every connection has ended." While it is off, AI apps cannot use the Dashboard's built-in remote connector. The local MCP server uses a separate Application Password and remains available; revoke that credential separately to end its access. Turning it back on doesn't restore the old connections; each app signs in again.
 
 If ending the connections doesn't fully complete, the panel shows "Remote AI connections are off. Ending every connection didn't fully complete; turn them off again to retry."
 
@@ -50,7 +50,7 @@ If ending the connections doesn't fully complete, the panel shows "Remote AI con
 
 - **Apps on this computer**: **Remove** ends every user's connections through that app and deletes its registration. The app then shows "This app needs to be added again" when it tries to sign in. Removing an app is for administrators without Team Control limits, because other users may use the same registration.
 - **Web apps**: switching one off, **Reissue secret** and **Delete** each end every connection through that app. See [Open WebUI](/mcp-server/remote/connect-apps#open-webui).
-- **Cursor and Gemini CLI**: switching off the Cursor (`mainwp-cursor`) or Gemini CLI (`mainwp-gemini-cli`) row under **Which apps can connect** ends every connection that uses that client ID. Switching it back on doesn't restore them, so each app has to connect again.
+- **Cursor and Gemini CLI**: switching off the Cursor (`mainwp-cursor`) or Gemini CLI (`mainwp-gemini-cli`) row in **Advanced > Allowed Apps** ends every connection that uses that client ID. Switching it back on doesn't restore them, so each app has to connect again.
 
 ## Connections that end on their own
 

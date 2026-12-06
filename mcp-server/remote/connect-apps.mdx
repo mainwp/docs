@@ -7,7 +7,7 @@ description: >-
 
 Each app below connects to your Dashboard's MCP address. Before you start, turn on remote AI connections and run the self-test, as described in the [overview](/mcp-server/remote/overview#turn-on-remote-ai-connections).
 
-The examples on this page use `https://your-dashboard.com`. The **Connect an app** section of **MainWP > AI > MainWP MCP > Connect directly** shows the same configurations with your Dashboard's real address, so copy from there when you can.
+The examples on this page use `https://your-dashboard.com`. The **Which app are you connecting?** section of **MainWP > AI > MainWP MCP > Connect an app** shows the same configurations with your Dashboard's real address, so copy from there when you can.
 
 <Note>
 App menus and settings screens change between versions. The configuration shown for each app comes from the Dashboard; if a menu label in the app differs from the one named here, look for the app's custom connector or MCP server settings.
@@ -28,9 +28,9 @@ Jan and LM Studio can also use a connection token.
 
 **Sign-in details the Dashboard ships.** Claude, Claude Code, ChatGPT, VS Code, Codex CLI, Zed and Goose are known to the Dashboard by their published client IDs. You only add the MCP address.
 
-**Fixed client IDs.** Cursor and Gemini CLI use the client IDs `mainwp-cursor` and `mainwp-gemini-cli`, which their configurations below already contain. Each has a switch under **Which apps can connect** in the panel, on by default. The panel and the consent screen name Cursor as "Cursor, or another program using Cursor's settings" and Gemini CLI as "Gemini CLI, or another program on your computer using Gemini CLI's settings", because any program can use those client IDs.
+**Fixed client IDs.** Cursor and Gemini CLI use the client IDs `mainwp-cursor` and `mainwp-gemini-cli`, which their configurations below already contain. Each has a switch under **Known apps** on the panel's **Advanced > Allowed Apps** tab, on by default. The panel and the consent screen name Cursor as "Cursor, or another program using Cursor's settings" and Gemini CLI as "Gemini CLI, or another program on your computer using Gemini CLI's settings", because any program can use those client IDs.
 
-**Apps on your computer.** Apps that run on your machine can register with the Dashboard on their own, as long as their callback address is on that computer (a loopback callback). This needs **Let apps on your own computer connect** switched on under **Which apps can connect**; it is on by default. Registered apps appear under **Apps on this computer**, marked **name not checked**, because any program can choose its own name. Their consent screen says the same. Turning the switch off stops new registrations. Apps that already registered keep working until you **Remove** them under **Apps on this computer**.
+**Apps on your computer.** Apps that run on your machine can register with the Dashboard on their own, as long as their callback address is on that computer (a loopback callback). This needs **Let other apps connect** switched on in **Advanced > Allowed Apps**; it is on by default. Registered apps appear under **Apps that registered themselves**, marked **name from the app**, because any program can choose its own name. Their consent screen says the same. Turning the switch off stops new registrations. Apps that already registered keep working until you **Remove** them under **Apps that registered themselves**.
 
 **Signing in.** After you add the configuration, the app opens your Dashboard in a browser. Sign in if WordPress asks, review the consent screen, and click **Approve**. See [what the consent screen shows](/mcp-server/remote/overview#what-you-see-when-an-app-connects).
 
@@ -183,7 +183,7 @@ Add this to Cursor's `mcp.json` configuration:
 }
 ```
 
-Then connect the **mainwp** server from Cursor's MCP settings. The `mainwp-cursor` client ID works with Cursor's desktop and cloud-agent callbacks. It needs the Cursor switch (`mainwp-cursor`) on under **Which apps can connect**.
+Then connect the **mainwp** server from Cursor's MCP settings. The `mainwp-cursor` client ID works with Cursor's desktop and cloud-agent callbacks. It needs the Cursor switch (`mainwp-cursor`) on in **Advanced > Allowed Apps**.
 
 ### Gemini CLI
 
@@ -203,7 +203,7 @@ Add this to Gemini CLI's `settings.json` configuration:
 }
 ```
 
-Then run `/mcp auth mainwp` in Gemini CLI. The client ID accepts Gemini CLI's loopback OAuth callbacks and needs the Gemini CLI switch (`mainwp-gemini-cli`) on under **Which apps can connect**.
+Then run `/mcp auth mainwp` in Gemini CLI. The client ID accepts Gemini CLI's loopback OAuth callbacks and needs the Gemini CLI switch (`mainwp-gemini-cli`) on in **Advanced > Allowed Apps**.
 
 ### Qwen Code
 
@@ -359,7 +359,7 @@ Open WebUI is a multi-user web app that returns to its own HTTPS address after s
 
 <Steps>
   <Step title="Add the web app (administrators without Team Control limits)">
-    In **MainWP > AI > MainWP MCP > Connect directly**, find **Web apps**. Enter an **App name** and the redirect URI your Open WebUI instance uses for MCP sign-in under **Redirect URIs, one per line (up to 3)**. Click **Add web app**.
+    In **MainWP > AI > MainWP MCP > Connect an app**, open **Advanced > Allowed Apps** and find **Add a Custom App**. Enter an **App name**, and enter the redirect URI your Open WebUI instance uses for MCP sign-in under **Return addresses** (one per line, up to 3). Click **Add Custom App**.
 
     Each redirect URI must be an exact `https://` address with no query string, fragment, wildcards, `@`, `%`, backslashes or spaces. Otherwise the panel shows "Each redirect URI must be an exact https:// address with no query strings, fragments, wildcards, @, %, backslashes or spaces."
   </Step>
@@ -448,13 +448,13 @@ If you connected with **View only** and the app tries a change, it gets a refusa
 - Claude, Claude Code and VS Code get a sign-in request for more access. Claude and VS Code ask you to sign in again. Claude Code tells you to run `/mcp` and sign in again.
 - ChatGPT gets "This connection can only view. Reconnect and allow changes."
 - Other apps get "Reconnect with changes allowed."
-- Connection tokens get "This token can only view. Create a token with changes allowed in AI > MainWP MCP > Connect directly."
+- Connection tokens get "This token can only view. Create a token with changes allowed in AI > MainWP MCP > Connect an app."
 
 When you reconnect, pick **View and make changes** on the consent screen. To go the other way, use **Change to view only** on the connection in the panel; that takes effect on the app's next request.
 
 ## If an app can't connect
 
-- **"MainWP doesn't support this app yet"**: the app isn't one of the apps on this page, or its switch under **Which apps can connect** is off. If **Let apps on your own computer connect** is off, an app that registers itself can't register at all, and it reports a "not found" error from the Dashboard.
+- **"MainWP doesn't support this app yet"**: the app isn't one of the apps on this page, or its switch in **Advanced > Allowed Apps** is off. If **Let other apps connect** is off, an app that registers itself can't register at all, and it reports a "not found" error from the Dashboard.
 - **"This app needs to be added again"**: the app's registration was removed. Remove MainWP from the app and add it again.
 - **"This app can't connect right now"** after an app changed its callback addresses: updating MainWP Dashboard may fix it, because the Dashboard ships each known app's addresses.
 - **"Sign in first"** or **"You can't connect apps"**: sign in to the Dashboard with an administrator account, then start again from the app.
