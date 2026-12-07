@@ -232,8 +232,10 @@ Legacy credentials awaiting migration can return `malformed` here. Review and sa
 This requests a purge using the configuration already applied on MainWP Child. It does not first sync newly saved Dashboard settings.
 
 <Warning>
-This call starts a real cache purge immediately. It accepts only `site_id`; there is no `dry_run` or `confirm` parameter. Although marked destructive, it uses POST because it is not marked idempotent.
+This call starts a real cache purge immediately. It accepts only `site_id` and has no `dry_run` or `confirm` parameter.
 </Warning>
+
+Starting with Cache Control 5.3.3, the ability is classified as a non-destructive write (`readonly: false`, `destructive: false`, `idempotent: false`). It still uses POST. Earlier builds classified it as destructive.
 
 ```bash
 curl -X POST -u 'USERNAME:APPLICATION_PASSWORD' \
