@@ -19,10 +19,17 @@ MainWP Clone 5.1 registers three abilities in the `mainwp-clone` category. All u
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` example below
 - Clone 5.1 or later, active and available in MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the Clone Add-on
+- An authenticated WordPress user with `manage_options` and access to the Clone Add-on, or a Team Control staff role for the site abilities (see below)
 - Access to the selected MainWP site for site-specific calls
 
 Team Control restrictions apply. Site-specific calls check permission for that exact site and require the Add-on to resolve the requested site. Global enablement changes affect the Dashboard's Clone policy across sites.
+
+Team Control staff without `manage_options` can run the two site abilities: read site Clone policy and set site Clone participation. This needs MainWP Dashboard 6.5 or later and a Clone build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, access to the Clone Add-on, and access to the requested site:
+
+- A `site_id` outside the role's allowed sites returns an access error. Your Dashboard saves nothing.
+- `mainwp/set-clone-enabled-v1` stays administrator-only because it changes Clone policy for every site.
+
+See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
