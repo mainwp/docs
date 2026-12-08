@@ -86,20 +86,21 @@ Sites mode usually takes 1 to 3 minutes. The panel shows what it is doing, such 
 </Step>
 </Steps>
 
-Each Sites answer shows the provider that answered and the tokens it used. When the provider's prices are known, it also shows an estimated cost, and the panel shows a running estimate for the conversation. These are estimates from published per-token pricing; your provider's bill may differ. ChatGPT plan requests show plan usage rather than an estimated API charge. Use **Manage usage** on the ChatGPT connection card to review your plan allowance.
+Each Sites answer shows the model that answered. The panel shows the tokens your AI provider reported for the conversation, such as "12,400 tokens this conversation". The approximate spend for the day is on the [Spend Limits](/dashboard/mainwp-assistant/settings-and-privacy#spend-limits) settings. Use **Manage usage** on the ChatGPT connection card to review your plan allowance.
 
-Sites mode requests are blocked once the Dashboard reaches its daily AI spend limit. See [Spend Limits](/dashboard/mainwp-assistant/settings-and-privacy#spend-limits).
+Sites mode pauses once the Dashboard reaches its approximate daily AI spend limit. See [Spend Limits](/dashboard/mainwp-assistant/settings-and-privacy#spend-limits).
 
 ### Confirm or Cancel an Action
 
 When an action needs your approval, Sites mode shows it in the chat and waits for you.
 
-- **Confirm Action** appears for a change, such as syncing sites or updating plugins.
-- **Confirm Destructive Action** appears for an action that deletes or removes data. It says "This action will make permanent changes. Review the preview below:" and shows a preview first.
+- The card's title names the action and, when it runs on one site, that site. Without an action name, the title is **Confirm Action** for a change, such as syncing sites, or **Confirm Destructive Action** for an action that deletes or removes data.
+- Update cards are titled **Confirm Safe Update** or **Confirm Regular Update**, so you can tell which kind of update will run.
+- A destructive action with a preview says "Review the preview below before you approve." and shows the preview first. A **Confirm Regular Update** card says "This update skips Safe Update checks. This is a regular update. It doesn't make a Safe Update backup or roll back on failure." Most other cards say "Review the details below before you approve."
 
 Each confirmation lists the **Action:** and the **Affected sites:**. Expand **Technical details** to see the exact action and inputs.
 
-Click **Proceed** to run it or **Cancel** to stop. You can also type "yes" to proceed or "cancel" to dismiss. After a cancel, the panel shows "Cancelled. The action was not executed."
+Click **Approve** to run it, or **Start Safe Update** on a Safe Update card. Click **Cancel** to stop. You can also type "yes" to approve or "cancel" to dismiss. After a cancel, the panel shows "Cancelled. The action was not executed."
 
 If an affected site has one of your protected tags, the confirmation also says "This affects sites with protected tags. Extra confirmation required."
 
@@ -116,6 +117,18 @@ Actions with their own preview step, such as running updates, always ask. See [A
 ### Long Operations
 
 Some actions, such as updates across many sites, run as batch jobs on the Dashboard. The panel shows progress and how many sites succeeded or failed. If you leave the page, the job keeps running on the server; reload the page to see its progress again. Batch jobs are kept for 24 hours.
+
+### Step Limit
+
+Sites mode works through a request in steps, up to 20 for one answer. If a request needs more, the answer starts with "The Assistant reached its step limit before finishing this request." It lists the actions that already ran under **Completed actions**, and the ones it would take next under **Next proposed actions**.
+
+Click **Continue** under that answer to pick up where it stopped. The Assistant sends "Continue the unfinished request." as your next message, and any change it proposes still asks for your approval. With conversation history turned off, there is no **Continue**, and the chat says that the Assistant stopped before finishing the request.
+
+### Long Conversations
+
+With each Sites mode question, the Assistant sends your AI provider up to the last 50 messages of the conversation. When those don't fit its history budget of about 8,000 tokens, it leaves out the oldest ones first. Your newest message is always sent.
+
+When older messages were left out, the answer shows "Older messages in this chat weren't sent with this question. Repeat any instructions you want the Assistant to use, or start a new chat."
 
 ## Saved Conversations
 
