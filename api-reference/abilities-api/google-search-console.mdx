@@ -350,6 +350,8 @@ The response includes `job_id`, `kind` (`site_observation` or `connection_catalo
 
 The result contains `properties_added`, `properties_updated`, `properties_removed`, `mappings_invalidated`, `caches_invalidated`, `cache_updated`, `revision`, and `code`. Use these fields to distinguish a catalog change from a site-cache update. Error codes can indicate problems such as `credential_unavailable`, `provider_auth`, `provider_quota`, `stale_revision`, `mapping_invalid`, or `outcome_unknown`.
 
+In Google Search Console 6.4, a status response with `status: failed` and `result.code: credential_unavailable` includes an HTTP `Link` header with `rel="help"`. Its title describes how to recover. Reconnect the OAuth account or [verify the Service Account JSON key and its permissions](/add-ons/analytics/google-search-console-extension#service-account-json-credential-unavailable), then request another refresh.
+
 ## Handling Errors
 
 Ability errors use the `mainwp_google_search_console_` prefix. Authentication and access errors require an authorized user. A 409 `confirmation_required` error means neither `dry_run` nor `confirm` was true; a 400 `invalid_input` error can mean both were true. See [True and False Inputs](#true-and-false-inputs). For a stale revision, read the current resource and review the intended change again. For credential or provider authorization failures, repair the connection through the Add-on before requesting another refresh.

@@ -56,7 +56,10 @@ For unattended automation, set `MAINWP_REQUIRE_USER_CONFIRMATION=false` together
 
 MainWP MCP Server 1.6.0 supports Dashboard approval for Agent Bridge tools that run PHP or WP-CLI, write site files, or run a site's write or destructive abilities. The tools appear only when your Dashboard exposes them and your server settings allow them. File restore uses this flow on MCP Server builds that include Dashboard approval for file restore.
 
-Your Dashboard decides whether the action needs approval. If it does, the tool reports `approval_required` with an `approval_url` and `operation_id`. Open the link yourself and review the action in your Dashboard. After you approve it there, the client resumes the same tool with only the `operation_id`. If the Dashboard returns `agent_backup_running`, follow its polling instructions with the same operation ID.
+Your Dashboard decides whether the action needs approval. If it does, the tool reports `approval_required` with an `approval_url` and `operation_id`. A Dashboard administrator reviews and approves the request there. After approval, ask the client to continue. It resumes the same tool with only the `operation_id`. MainWP MCP Server 1.8.0 and later also shows the Dashboard's reason when it supplies `approval_reason`.
+
+- **Backup running (`agent_backup_running`).** Follow the polling instructions with the same operation ID. In MCP Server 1.8.0 and later, the result can include the operation link (`approval_url`), a link to the backup **Rules** tab (`backup_rules_url`), and the elapsed time in `backup_wait`. An estimate may be available if the site has a previous database snapshot. These links open pages in your Dashboard.
+- **Backup failed (`agent_backup_failed`).** The requested change has not run. In MCP Server 1.8.0 and later, open `backup_settings_url` if supplied and fix the backup problem in your Dashboard. Once backups work, ask the client to make a new request. The failed operation ID cannot be resumed successfully.
 
 Agent Bridge site writes use the Dashboard's approval rules even when you change the local `requireUserConfirmation` setting. A Dashboard-issued task grant can cover later writes. When the response supplies a `grant_id`, the client can pass it as `task_grant` for covered writes until it expires. The Dashboard checks the grant and site on each request.
 
