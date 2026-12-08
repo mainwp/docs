@@ -24,7 +24,7 @@ MainWP Clone 5.1 registers three abilities in the `mainwp-clone` category. All u
 
 Team Control restrictions apply. Site-specific calls check permission for that exact site and require the Add-on to resolve the requested site. Global enablement changes affect the Dashboard's Clone policy across sites.
 
-Team Control staff without `manage_options` can run the two site abilities: read site Clone policy and set site Clone participation. This needs MainWP Dashboard 6.5 or later and a Clone build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, access to the Clone Add-on, and access to the requested site:
+Team Control staff without `manage_options` can run the two site abilities: read site Clone policy and set site Clone participation. This needs MainWP Dashboard 6.5 or later and Clone 5.2 or later. The staff role needs **Use MainWP abilities and MCP**, access to the Clone Add-on, and access to the requested site:
 
 - A `site_id` outside the role's allowed sites returns an access error. Your Dashboard saves nothing.
 - `mainwp/set-clone-enabled-v1` stays administrator-only because it changes Clone policy for every site.
