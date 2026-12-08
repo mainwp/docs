@@ -41,7 +41,7 @@ All abilities require access to the Fathom Add-on. Team Control restrictions app
 
 `mainwp/list-fathom-sites-v1` returns only the mapped sites the current user can access. A site-scoped call for a site outside the user's access returns `mainwp_fathom_access_denied` before your Dashboard reads cached data or contacts Fathom.
 
-Team Control staff without `manage_options` can run the four site abilities: list sites, get report, refresh analytics, and get current visitors. This needs MainWP Dashboard 6.5 or later and a Fathom Integration build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Fathom permission, and access to each site:
+Team Control staff without `manage_options` can run the four site abilities: list sites, get report, refresh analytics, and get current visitors. This needs MainWP Dashboard 6.5 or later and Fathom Integration 5.3 or later. The staff role needs **Use MainWP abilities and MCP**, the Fathom permission, and access to each site:
 
 - List Mapped Sites returns only the role's sites, and `total` counts only those sites.
 - A `site_id_or_domain` outside the role's sites returns `mainwp_fathom_access_denied`. Your Dashboard refuses the call before it reads cached data or contacts Fathom.
