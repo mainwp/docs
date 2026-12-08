@@ -21,12 +21,20 @@ Use these abilities to feed certificate expiration data into scripts, reports, o
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - An SSL Monitor release with Abilities support, active on MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the SSL Monitor Add-on
+- An authenticated WordPress user with `manage_options`, or a Team Control role with **Use MainWP abilities and MCP**, plus access to the SSL Monitor Add-on
 - Access to the target sites
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Every call checks the SSL Monitor Add-on permission, including requests made over REST, WP-CLI, or cron. Site-specific calls also check access to the requested site. The status list omits sites the user cannot access.
+
+Team Control staff without `manage_options` can also run all three abilities. This needs MainWP Dashboard 6.5 or later and an SSL Monitor build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the SSL Monitor permission, and access to each site. Your Dashboard checks each site before it reads any stored certificate or policy data:
+
+- The status list returns only the role's sites, and `total` counts only those sites.
+- A `site_id` outside the role's sites returns 403 `mainwp_access_denied`.
+- Without the SSL Monitor permission, every call returns 403 `mainwp_ssl_monitor_forbidden`.
+
+On older Dashboards, users without `manage_options` are denied even if Team Control grants them the Add-on. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 ## Available Abilities
 
@@ -226,7 +234,7 @@ Standard authentication, schema, and method errors follow the [Abilities API err
 | Code | HTTP | Meaning |
 |------|------|---------|
 | `mainwp_ssl_monitor_invalid_input` | 400 | `site_id` is missing or is not a positive integer |
-| `mainwp_permission_denied` | 401 or 403 | The request is unauthenticated, or the user lacks `manage_options` |
+| `mainwp_permission_denied` | 401 or 403 | The request is unauthenticated, or the user lacks `manage_options` or **Use MainWP abilities and MCP** |
 | `mainwp_ssl_monitor_forbidden` | 403 | The user does not have permission to use SSL Monitor |
 | `mainwp_access_denied` | 403 | The user cannot access the requested site |
 | `mainwp_site_not_found` | 404 | The requested site could not be found |
