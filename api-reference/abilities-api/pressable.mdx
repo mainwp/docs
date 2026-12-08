@@ -10,13 +10,13 @@ The Pressable Integration provides eleven abilities in the `mainwp-pressable` ca
 
 You need WordPress 6.9 or later on your Dashboard, MainWP Dashboard with Abilities API support and the GET `input_json` / DELETE JSON-body request bridges, and an active Pressable Integration build that includes these abilities. Discover the category to check your installation; the version label alone does not establish support.
 
-Use a WordPress administrator account with `manage_options`, access to the Pressable Integration, and access to the selected MainWP sites. Authenticate over HTTPS with a [WordPress Application Password](/api-reference/rest-api/application-passwords). Staff access to the Pressable page does not grant access to these endpoints: the current Application Password permission gate requires administrator rights, and Team Control's abilities bridge does not include Pressable abilities.
+Use a WordPress administrator account with `manage_options`, access to the Pressable Integration, and access to the selected MainWP sites. Authenticate over HTTPS with a [WordPress Application Password](/api-reference/rest-api/application-passwords). Team Control staff can run the three reads described in [Team Control staff access](#team-control-staff-access). The other eight abilities stay administrator-only.
 
 The integration checks these additional rights, including during previews:
 
 | Actions | Additional permission |
 |---------|-----------------------|
-| All seven mutations below | Pressable **Manage Hosting** (`mainwp-pressable-extension-manage-hosting`) |
+| All seven mutations below, and listing backup points | Pressable **Manage Hosting** (`mainwp-pressable-extension-manage-hosting`) |
 | Replace/clear connection, refresh the account, create a site | Pressable **Manage Account** (`mainwp-pressable-extension-manage-account`) |
 | List unmapped sites, establish a mapping for an unmapped/conflicting site | Manage Account |
 | Change a mapped site or list its backups | Access to that MainWP site and its current mapping |
@@ -26,6 +26,18 @@ The integration checks these additional rights, including during previews:
 For site-specific provider calls, your Dashboard checks access to the mapped child site through `mainwp_check_current_user_can( 'site', <MainWP site ID> )`. Unknown or unmapped sites are refused. Restores require access to both the source and destination, even when a preview was accepted earlier.
 
 Permission checks run again before queued work contacts Pressable. A changed account, mapping, site identity, or permission can stop work that was previously accepted.
+
+### Team Control Staff Access
+
+Staff whose [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) role has **Use MainWP abilities and MCP** and access to the Pressable Integration can run these reads with their own Application Password:
+
+- `mainwp/list-pressable-cached-site-statuses-v1`
+- `mainwp/list-pressable-site-snapshots-v1`
+- `mainwp/list-pressable-backup-points-v1`, which also requires Pressable **Manage Hosting**
+
+Results include only sites in the role's **Allowed Sites** that the user can access. Your Dashboard applies this filter before counting and paging, so totals and pages cover only those sites. In the site snapshot list, staff see only Pressable sites with a current mapping to one of their MainWP sites. Unmapped and conflicting Pressable sites are hidden from staff.
+
+Connection changes, site mapping, refreshes, site state changes, site creation and deletion, restores, and operation reads and management stay administrator-only.
 
 ### Find sites to map in the Dashboard
 
