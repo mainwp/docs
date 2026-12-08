@@ -19,12 +19,20 @@ MainWP Cache Control 5.3 registers eight abilities in the `mainwp-cache-control`
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - Cache Control 5.3 or later, active on MainWP Dashboard
-- An authenticated WordPress user with `manage_options`, or a Team Control role with **Use MainWP abilities and MCP** for the site abilities, plus access to Cache Control and to the target sites
+- An authenticated WordPress user with `manage_options`, or, with Cache Control 5.4 or later, a Team Control role with **Use MainWP abilities and MCP** for the site abilities, plus access to Cache Control and to the target sites
 - A configured cache plugin or Cloudflare integration on each site you want to purge
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Team Control permissions also apply. Status and purge-outcome reads require `see_server_information`; global settings and credential validation require `manage_dashboard_settings`; site policy changes and purges require `edit_sites`. Site-specific calls also check access to that site, and the status list omits sites the user cannot access.
+
+Starting with Cache Control 5.4, Team Control staff without `manage_options` can run the five site abilities on their own sites with their own Application Password: `mainwp/get-site-cache-control-status-v1`, `mainwp/list-site-cache-control-statuses-v1`, `mainwp/set-site-cache-control-policy-v1`, `mainwp/purge-site-cache-v1`, and `mainwp/get-site-cache-purge-outcome-v1`. This also needs MainWP Dashboard 6.5 or later. The staff role needs **Use MainWP abilities and MCP**, the Cache Control Add-on permission, the Dashboard permission listed above for each ability, and access to the site:
+
+- A `site_id` outside the role's sites is refused. Your Dashboard does not purge or save anything for that site.
+- The status list returns only the role's sites, and its pagination skips the rest.
+- `mainwp/get-global-cache-control-configuration-v1`, `mainwp/set-global-cache-control-policy-v1`, and `mainwp/validate-cloudflare-credentials-v1` stay administrator-only.
+
+Staff with these rights can change a site's purge settings and purge its cache. Grant them only to roles you trust with that. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 ## Available Abilities
 
