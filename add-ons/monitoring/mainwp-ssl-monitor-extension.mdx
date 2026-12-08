@@ -202,6 +202,8 @@ See [SSL Monitor Abilities](/api-reference/abilities-api/ssl-monitor) for reques
 
 All MainWP REST API calls, including full documentation and examples, are publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). For more details about enabling the MainWP REST API and managing keys, see [REST API Overview](/api-reference/rest-api/overview).
 
+The SSL Monitor REST API routes check the SSL Monitor Add-on permission after your Dashboard authenticates the request. This applies to administrators and Team Control staff alike. Without that permission, the check, list, and single-site routes return 403 `mainwp_ssl_monitor_forbidden` before any site lookup or certificate check. The certificate list returns only the sites the user can access, so administrators with access to all sites still see every site.
+
 ---
 
 ## Related Resources
