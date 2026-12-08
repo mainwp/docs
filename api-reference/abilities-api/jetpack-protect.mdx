@@ -62,6 +62,14 @@ The eight site-level abilities register only after the integration's database ta
 
 Every call checks the Dashboard Abilities API permission, the Jetpack Protect extension right, and access to the selected site. The two fleet-level abilities also require `manage_options`. Team Control site restrictions apply.
 
+In a Jetpack Protect Integration release after 5.2, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can also use these abilities when their role has **Use MainWP abilities and MCP** and Jetpack Protect in **Allowed Add-ons**:
+
+- `mainwp/list-jetpack-protect-sites-v1` lists only the sites the role can access. `total` and paging count only those sites.
+- `mainwp/get-jetpack-protect-site-scan-v1` and the site-level reads, refresh, visibility, and operation abilities work for the sites the role can access.
+- `mainwp/replace-site-jetpack-protect-connection-v1` stays administrator-only, because connecting registers the site with WordPress.com. Staff calls return `mainwp_permission_denied`.
+
+Before a queued refresh or visibility change contacts the child site, your Dashboard checks the requesting user's access again. If the user or their access changed, the operation fails with `authorization_lost`.
+
 Operation status is available only to the user who made the request, for the same site.
 
 ## Request Rules
@@ -408,6 +416,7 @@ Standard authentication, schema, and method errors follow the [Abilities API err
 | `mainwp_protect_invalid_input` | 400 | Check required fields, types, extra properties, and flag combinations |
 | `history_cursor_restart` | 400 | Restart history paging, then pass both cursor fields |
 | `access_denied` | 403 | Check the Jetpack Protect extension right and site access |
+| `mainwp_permission_denied` | 403 | Connection changes require `manage_options`; Team Control staff cannot run `mainwp/replace-site-jetpack-protect-connection-v1` |
 | `authorization_lost` | 403 | Access changed before the queued job ran; check permissions and request again |
 | `site_not_found` | 404 | Check the site ID or domain |
 | `operation_not_found` | 404 | Check the reference, site, and requesting user, and the 7-day retention |
