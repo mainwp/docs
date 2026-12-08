@@ -27,7 +27,7 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 ## Permissions
 
-Each ability requires the Dashboard Abilities API permission and the Time Tracker permissions below. Application Password and session authentication require `manage_options`. A permitted MainWP REST API key with explicit Team Control site grants can use the scoped-key path without that broad capability. Every request also checks the user's current access to the task's client and to every site attached to the task.
+Each ability requires the Dashboard Abilities API permission and the Time Tracker permissions below. Administrators using Application Password or session authentication need `manage_options`. Team Control staff can run all twelve abilities, as described in [Team Control staff access](#team-control-staff-access). A permitted MainWP REST API key with explicit Team Control site grants can use the scoped-key path without that broad capability. Every request also checks the user's current access to the task's client and to every site attached to the task.
 
 | Ability | Required Time Tracker permissions |
 |---------|-----------------------------------|
@@ -39,9 +39,24 @@ Each ability requires the Dashboard Abilities API permission and the Time Tracke
 | Create bucket, replace bucket | View buckets, Create bucket or Edit bucket, Manage billing |
 | Archive bucket | View buckets, Delete bucket |
 | Start timer, pause timer | View tasks, Track time |
-| Complete task | View tasks, View billing, Manage billing |
+| Complete task | View tasks, Track time |
 
 Bucket lists return `rate_minor` and `currency` as `null` unless the user also has **View billing**.
+
+### Team Control staff access
+
+Staff whose [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) role has **Use MainWP abilities and MCP** and access to the Time Tracker extension can run all twelve abilities with their own Application Password. Each call applies the role's Time Tracker permissions from the table above and its **Allowed Sites**.
+
+Staff limited to some sites also need these permissions:
+
+- Create bucket and replace bucket require both **View billing** and **Manage billing**.
+- Archiving a bucket with a `replacement_bucket_ref` moves its tasks, so it also requires **Edit bucket**, **View billing**, and **Manage billing**.
+
+Users with access to all sites don't need these extra permissions.
+
+General buckets stay visible to staff limited to some sites, but list only the clients they can access. Listing tasks or buckets with a `client_ref` or `site_id` the user can't access returns an empty list instead of an error.
+
+Any user with access to a task and **Track time** can pause its timer or complete it, even when another user started the timer. When staff limited to some sites complete a task without both **View billing** and **Manage billing**, Time Tracker keeps the task's existing total price instead of recalculating it, and the result omits rates and amounts. Previews and stored retry results stay tied to the user who requested them.
 
 ## Available Abilities
 
@@ -245,7 +260,7 @@ The response contains `request_id`, `task_ref`, `session_ref`, `state` (`working
 **Ability:** `mainwp/pause-time-tracker-timer-v1`<br />
 **Method:** POST
 
-Required inputs are `task_ref`, `session_ref` from the start response or task read, the current `task_revision`, and `request_ref`. Only the user who started the timer can pause it through this ability.
+Required inputs are `task_ref`, `session_ref` from the start response or task read, the current `task_revision`, and `request_ref`. Any user with access to the task and **Track time** can pause it, including a timer another user started.
 
 The response contains `request_id`, `task_ref`, `session_ref`, `segment_ref`, `segment_seconds`, the total `duration_seconds`, `state` (`paused`), and the new `revision`.
 
