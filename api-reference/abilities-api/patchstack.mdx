@@ -21,10 +21,12 @@ Use these abilities when an AI assistant, script, or other tool needs Patchstack
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - Patchstack 6.2 or later, active in MainWP Dashboard and [connected to your Patchstack account](/add-ons/security/patchstack-extension#connect-your-patchstack-account)
-- An authenticated user with `manage_options` and access to the Patchstack Add-on
+- An authenticated user with `manage_options` and access to the Patchstack Add-on, or, for the three site-specific abilities only, a [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) role with **Use MainWP abilities and MCP** and access to the Patchstack Add-on
 - Access to the selected site for site-specific calls
 
 Team Control restrictions apply. Every ability requires the Patchstack extension permission. Site-specific abilities also check the user's access to the exact requested site.
+
+In a Patchstack release after 6.2, Team Control staff can run `mainwp/get-site-patchstack-state-v1`, `mainwp/get-site-patchstack-observation-v1`, and `mainwp/list-site-patchstack-vulnerabilities-v1` for the sites their role can access. A `site_id` outside the role's sites returns `mainwp_patchstack_forbidden`. `mainwp/get-patchstack-connection-v1` and `mainwp/get-patchstack-account-observation-v1` read account-wide data, so they stay administrator-only.
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
@@ -232,7 +234,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 | Error code | HTTP status | Next step |
 |------------|-------------|-----------|
 | `mainwp_patchstack_invalid_input` | 400 | Supply a positive `site_id`, a positive `page`, and a `per_page` from 1 to 100 |
-| `mainwp_patchstack_forbidden` | 403 | Check `manage_options` and the Patchstack extension permission in Team Control |
+| `mainwp_patchstack_forbidden` | 403 | Check `manage_options` (always required for the connection and account abilities), or the Team Control role's **Use MainWP abilities and MCP** permission, the Patchstack extension permission, and access to the requested `site_id` |
 
 MainWP Dashboard supplies its own authentication, site-not-found, and site-access errors, including HTTP 401 for unauthenticated requests. WordPress can also reject input that does not match the schema before the Add-on runs.
 
