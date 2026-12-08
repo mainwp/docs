@@ -19,10 +19,12 @@ MainWP Clone 5.1 registers three abilities in the `mainwp-clone` category. All u
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` example below
 - Clone 5.1 or later, active and available in MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the Clone Add-on
+- An authenticated WordPress user with `manage_options`, or a Team Control role with **Use MainWP abilities and MCP** for the site-specific abilities, plus access to the Clone Add-on
 - Access to the selected MainWP site for site-specific calls
 
-Team Control restrictions apply. Site-specific calls check permission for that exact site and require the Add-on to resolve the requested site. Global enablement changes affect the Dashboard's Clone policy across sites.
+Team Control restrictions apply. On MainWP Dashboard 6.5 and later, Team Control staff without `manage_options` can run `mainwp/get-site-clone-policy-status-v1` and `mainwp/set-site-clone-participation-v1` when their role has **Use MainWP abilities and MCP**, the Clone Add-on permission, and access to the selected site. `mainwp/set-clone-enabled-v1` changes the Clone policy for your whole Dashboard, so it stays administrator-only. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
+
+Site-specific calls check permission for that exact site and require the Add-on to resolve the requested site. Global enablement changes affect your Dashboard's Clone policy across sites.
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
