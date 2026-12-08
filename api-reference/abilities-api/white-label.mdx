@@ -18,10 +18,12 @@ White Label registers two read-only abilities in the `mainwp-white-label` catego
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` example below
 - White Label with Abilities support, active in MainWP Dashboard
-- An authenticated user with `manage_options`
+- An authenticated user with `manage_options`, or, for `mainwp/list-white-label-sites-v1` only, a Team Control role with **Use MainWP abilities and MCP**
 - Access to the White Label Add-on
 
 Team Control restrictions apply. Both abilities check the user's access to the White Label Add-on. The site list and the override count include only sites the user is allowed to access.
+
+Team Control staff can run `mainwp/list-white-label-sites-v1` for the sites their role covers. The list and its `total` include only those sites. `mainwp/get-white-label-settings-v1` returns Dashboard-wide settings, so it stays administrator-only. See [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
@@ -187,7 +189,7 @@ An empty string can mean the label is not set or that it was withheld under thes
 |------------|-------------|-----------|
 | `ability_invalid_input` | 400 | Remove unsupported properties and keep `page`, `per_page`, and `site_id` within their ranges |
 | `mainwp_permission_denied` | 401 | Authenticate the request |
-| `mainwp_permission_denied` | 403 | Check `manage_options` and the user's access to the White Label Add-on |
+| `mainwp_permission_denied` | 403 | Check `manage_options` (or, for the site list, the Team Control role's **Use MainWP abilities and MCP** permission) and the user's access to the White Label Add-on |
 | `mainwp_site_not_found` | 404 | Check that the site exists and the user can access it. A site you cannot access returns the same error as a missing site |
 | `mainwp_access_denied` | 403 | Check the user's access to the selected site |
 | `mainwp_white_label_storage_error` | 500 | Check the Dashboard database; the response does not include database details |
