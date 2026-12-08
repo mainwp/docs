@@ -114,10 +114,10 @@ Wordfence Integration 5.2 adds these controls to the existing settings tabs. Con
 | Options | **Look up visitor IP locations via Wordfence servers** | Enable Wordfence's remote visitor IP location lookup |
 | Scan | **Monitor Web Application Firewall status** | Include the firewall's status in scan checks |
 | Scan | **Use only IPv4 to start scans** | Use IPv4 when starting a scan |
-| Scan | **Maximum number of attempts to resume each scan stage** | Set how many times Wordfence retries a scan stage, from `0` through `5`. Select `0` to disable retries. Select **Keep current site value** to leave the Child site's existing value unchanged |
+| Scan | **Maximum number of attempts to resume each scan stage** (5.3.1 and later) | Choose `0` through `5` retries per scan stage. Select `0` to disable retries or **Keep current site value** to leave the child site's limit unchanged |
 
 <Note>
-In Wordfence Integration 5.2.2 through 5.3, this selector is labeled **Alert me with scan results of this severity level or greater** and has no **Keep current site value** option. Wordfence Integration 5.3.1 and later do not treat the automatic `0` saved by 5.3 as your choice, so upgrading does not turn off scan retries on your Child sites. A `0` that you selected and saved yourself is kept.
+In Wordfence Integration 5.2.2 through 5.3, the selector appears as **Alert me with scan results of this severity level or greater** and offers values `0` through `5`. Version 5.3.1 fixes an upgrade issue where saving settings could unintentionally disable retries. After upgrading, use **Keep current site value** to leave the retry limit unchanged when saving other scan settings.
 </Note>
 
 ### Individual Site Settings
