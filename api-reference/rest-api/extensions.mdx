@@ -159,6 +159,26 @@ Common query parameters for Pro Reports routes:
 | GET | `/time-tracker/buckets` | List buckets | Optional filters |
 | GET | `/time-tracker/buckets/{bucket_id}` | Get one bucket | `bucket_id` |
 
+Time Tracker v2 routes apply the API key owner's Time Tracker permissions from Team Control and the role's site list. A key without access to the Time Tracker extension receives HTTP 403 on every route.
+
+| Routes | Required Time Tracker permissions |
+|---|---|
+| `GET /time-tracker`, `GET /time-tracker/tasks/{task_id}`, client and site task lists | View tasks |
+| `POST /time-tracker/tasks/add` | View tasks, Create task |
+| `PUT /time-tracker/tasks/{task_id}/edit` | View tasks, Edit task |
+| `POST /time-tracker/tasks/{task_id}/start`, `pause`, and `stop` | View tasks, Track time |
+| `GET /time-tracker/buckets`, `GET /time-tracker/buckets/{bucket_id}`, client bucket lists | View buckets |
+
+The settings and client routes have no matching Time Tracker permission, so they use your Dashboard's page rights instead:
+
+- `GET /time-tracker/settings` requires access to the Time Tracker extension.
+- `GET /time-tracker/clients` also requires the `manage_clients` right.
+- `GET /time-tracker/clients/{id_or_email}` and `GET /time-tracker/clients/{id_or_email}/settings` also require `manage_clients` or `access_client_dashboard`.
+
+A key limited to some sites sees only the tasks, clients, and buckets whose sites are all in its list. Records outside that scope are treated as not found. Creating or editing a task also checks the requested client, bucket, and sites. Changing a task's timer state or tracked hours through the edit route also requires **Track time**.
+
+Without **View billing**, responses omit `hourly_price`, `total_price`, and `payment_status`, and the settings routes return only the timer preferences. Sending any of those billing fields when creating or editing a task requires both **View billing** and **Manage billing**. Otherwise the request returns HTTP 403. Administrator keys with access to all sites keep full access, including tasks for deleted or suspended sites.
+
 ---
 
 ## Representative Requests
