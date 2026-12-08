@@ -21,7 +21,7 @@ MainWP Matomo Integration 5.2 registers twelve abilities in the `mainwp-matomo` 
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - Matomo Integration 5.2 or later, active in MainWP Dashboard
 - PHP 8.1 or later on your MainWP Dashboard site for Matomo Integration 5.2.1 or later
-- An authenticated user with `manage_options` and access to the Matomo Add-on
+- An authenticated user with `manage_options` and access to the Matomo Add-on, or a Team Control staff role for the three site read abilities described below
 - Site access and edit permissions for site-specific calls, and a connected MainWP site
 - A working WordPress scheduled-task runner for refresh requests
 
@@ -32,6 +32,13 @@ After updating to Matomo 5.2, an administrator must open `wp-admin` to run the s
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Team Control restrictions apply to reads and writes. Site-specific reads also require permission to edit the selected site. Operation status and cancellation are available only to the user who requested the operation, subject to current account and target-site permissions. The report-access exception described in the [Matomo guide](/add-ons/analytics/matomo-extension#team-control-permissions) does not apply to these abilities.
+
+Team Control staff without `manage_options` can run the three site read abilities: get site assignment, get site observation, and get site trend. This needs MainWP Dashboard 6.5 or later and a Matomo Integration build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Matomo permission, and permission to access and edit each site:
+
+- A `site_id_or_domain` outside the role's sites returns `mainwp_matomo_access_denied`. Your Dashboard refuses the call before it reads the assignment or cached analytics.
+- The connection, property catalog, assignment preview and replace, refresh request, and operation abilities stay administrator-only.
+
+See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 ## Available Abilities
 
