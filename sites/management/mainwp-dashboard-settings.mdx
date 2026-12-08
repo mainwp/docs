@@ -30,7 +30,7 @@ The MainWP Dashboard Settings page controls how your Dashboard communicates with
 
 Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard and select **MainWP Settings** (`/wp-admin/admin.php?page=Settings`). **General Settings** opens by default; use the tabs on that page for the other settings areas.
 
-<video className="w-full rounded-xl" autoPlay loop muted playsInline src="/images/dashboard/mainwp-settings.mp4" />
+<video className="w-full rounded-xl" autoPlay loop muted playsInline src="/images/dashboard/mainwp-settings.mp4" alt="Opening MainWP Settings from the top-right menu, which shows General Settings first." aria-label="Opening MainWP Settings from the top-right menu, which shows General Settings first." />
 
 ---
 
@@ -68,13 +68,15 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **Theme advanced automatic updates** (Default: Disabled): Enables automatic updates for trusted themes.
     - **Translation advanced automatic updates** (Default: Disabled): Enables automatic updates for translation packages.
     - **WP Core advanced automatic updates** (Default: Disabled): Enables automatic WordPress core updates.
+    - **Safe Updates: check sites before and after automatic updates** (Default: Enabled; MainWP Dashboard X): Checks each site before and after its automatic updates and reports the results on the Safe Updates page. See [Check Automatic Updates](/sites/updates/does-mainwp-have-safe-updates#check-automatic-updates).
+    - **Safe Updates: roll back automatically when a check fails** (Default: Disabled; MainWP Dashboard X): Returns plugins and themes that can be rolled back to their previous versions when an HTTP, uptime monitor, or MainWP Child check passed before an automatic update and fails after it. The held version is marked on the Updates page.
     - **Frequency of automatic updates** (Default: Daily): Sets whether automatic update runs execute daily, weekly, or monthly.
     - **Select day** (shown for `Weekly` or `Monthly`): Chooses the weekday or month day used by the automatic update schedule.
     - **Select time** (Default: `00:00`): Sets the time of day when automatic update runs begin.
     - **Advanced automatic updates delay** (Default: 1 day): Delays new updates for the selected number of days before auto-installing.
     - **Show WordPress language updates** (Default: Enabled): Shows translation updates in update management views.
     - **Update confirmations** (`Enable`, `Disable`, `Disable for single updates`): Controls confirmation prompts before update actions.
-    - **Require a backup before an update** (Default: Disabled; shown when a primary backup system is available): Requires a recent backup before updates started from Manage Sites. In MainWP Dashboard 6.4.1 and later, the same check applies on the Updates, Plugins, and Themes pages. Built-in backups accept completed full, database-only, or incremental backups.
+    - **Require a backup before an update** (Default: Disabled; shown when a primary backup system is available): Requires a recent backup before updates started from Manage Sites. In MainWP Dashboard 6.4.1 and later, the same check applies on the Updates, Plugins, and Themes pages. It also applies to automatic updates, the REST API, WP-CLI, add-on update hooks, and the update abilities. For a site backed up by a backup add-on, the check uses the add-on's last backup time. Built-in backups accept completed full, database-only, or incremental backups.
     - **Days without a full backup (tolerance)** (Default: 7): Sets the allowed backup age for the backup-before-update check.
     - **Require an offsite-verified backup** (Default: Disabled; built-in backups): Also requires verified copies on remote storage. Local Path destinations do not count as offsite storage. See [Backups Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates).
     - **Abandoned plugins/themes tolerance** (Default: 365 days): Marks plugin and theme items as possibly abandoned if they have not been updated within the threshold.
@@ -231,7 +233,9 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
 
     Per-site overrides are available in child site edit screens under **Email Settings**, so site-specific recipients and behavior can differ from global defaults.
 
-    **Auto Updates Email** summarizes successful automatic updates, grouped by child site. See [Automatic Update Summary Emails](/sites/updates/manage-updates#automatic-update-summary-emails) for timing and report contents.
+    **Auto Updates Email** reports on automatic updates. With **Safe Updates: check sites before and after automatic updates** on, it uses the Safe Updates summary, which includes failed and skipped sites; with it off, it summarizes successful automatic updates, grouped by child site. See [Automatic Update Summary Emails](/sites/updates/manage-updates#automatic-update-summary-emails) for timing and report contents.
+
+    **Safe Updates Email** (MainWP Dashboard X; enabled by default) sends the results of each manual Safe Updates run, with a link to the run's full check results. See [Summary Email](/sites/updates/does-mainwp-have-safe-updates#summary-email).
   </Accordion>
 
   <Accordion title="Premium Updates" icon="arrows-rotate">
