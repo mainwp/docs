@@ -19,6 +19,13 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 Every ability requires authenticated REST access and permission to use the Boilerplate extension. **Global** abilities also require MainWP administrator authority. **Site** abilities require permission for the exact `site_id`, including MainWP and Team Control site restrictions. Missing permissions or permission utilities refuse the call.
 
+Team Control staff without `manage_options` can also run the five site abilities: read and set one site's token values, preview a template for a site, read a deployment mapping, and delete a mapped Child post. This needs MainWP Dashboard 6.5 or later and a Boilerplate build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, access to the Boilerplate Add-on, and access to the site. Each ability also checks the Dashboard right that the matching Boilerplate screen requires:
+
+- Reading or setting site token values requires `edit_sites`.
+- Previewing, reading a deployment mapping, or deleting a mapped Child post requires `manage_posts` for a post Boilerplate or `manage_pages` for a page Boilerplate.
+
+Token definitions and the global template list and detail abilities stay administrator-only. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
+
 Read abilities use GET. Changes use POST, and destructive abilities use DELETE. The route is `/wp-json/wp-abilities/v1/abilities/ABILITY_NAME/run`. The examples below show the JSON input and response fields for each ability. For GET, send the JSON through `input_json`:
 
 ```bash
