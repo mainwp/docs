@@ -39,7 +39,7 @@ Every call checks the Domain Monitor Add-on permission and the user's allowed si
 - Replacing the **global** policy requires access to all sites. Users restricted to selected sites can only change per-site policy.
 - Except for the Team Control staff access described below, Application Password and session authentication require `manage_options`. An authorized MainWP API key can also be used by a Team Control role with an explicit, nonempty site selection and permission to use MainWP abilities. Add-on and operation permissions still apply.
 
-Team Control staff without `manage_options` can also run the seven site abilities: get and list expiry summaries, get and replace monitoring policy, get the site domain profile, replace the manual domain profile, and check a site's domain. This needs MainWP Dashboard 6.5 or later and a Domain Monitor build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Domain Monitor permission, and access to each site. Your Dashboard checks the site before Domain Monitor reads, changes, or looks up any domain data:
+Team Control staff without `manage_options` can also run the seven site abilities: get and list expiry summaries, get and replace monitoring policy, get the site domain profile, replace the manual domain profile, and check a site's domain. This needs MainWP Dashboard 6.5 or later and Domain Monitor 5.6 or later. The staff role needs **Use MainWP abilities and MCP**, the Domain Monitor permission, and access to each site. Your Dashboard checks the site before Domain Monitor reads, changes, or looks up any domain data:
 
 - The summary list returns only the role's sites.
 - A `site_id` outside the role's sites returns 404 `mainwp_domain_monitor_site_not_found`.
