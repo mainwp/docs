@@ -147,6 +147,15 @@ Navigate to the Time Tracker **Logs** page, locate the running task, and from th
 
 The extension provides widgets on the individual site overview and client overview pages, displaying tasks related to the selected site or client. ![Time Tracker widget](/images/add-ons/time-tracker-widget.webp) It also adds a **Tasks** column to the Manage Sites and Manage Clients tables that shows in-progress and completed task counts. The in-progress count includes both paused and working tasks. ![Time tracker table column](/images/add-ons/time-tracker-table-column.webp)
 
+## Staff access with Team Control
+
+When you manage staff with the [Team Control Extension](/add-ons/agency/team-control-extension), Time Tracker pages follow each user's role. Administrators with access to all sites are not affected.
+
+- **Records:** The **Logs** and **Buckets** pages, the Time Tracker widgets, the **Tasks** columns, and Time Tracker report data show only records in the role's site list. A task appears only when all of its sites are in that list. List totals and paging count only the records the user can see.
+- **Actions:** Each action checks the matching Time Tracker permission. Starting a new task requires **View tasks**, **Create task**, and **Track time**. Editing a task requires **View tasks** and **Edit task**, and timers require **Track time**. Creating or editing a bucket requires **Manage billing** in addition to **Create bucket** or **Edit bucket**, and deleting one requires **Delete bucket**. The user also needs access to the related client, bucket, and sites.
+- **Billing:** Without **View billing**, price, earnings, and payment status columns are hidden, and billing values are left out of widgets and reports. Without **Manage billing**, users can change only the default timer on the **Settings** page. Their edits keep existing billing settings and prices.
+- **Client settings:** Saving Time Tracker settings for a client requires access to that client's page and to all of the client's sites.
+
 ## Database Health Check
 
 Time Tracker 5.2 and later supply their tables and their expected column definitions to MainWP Dashboard's database schema checks. These cover the buckets, tasks, timer, and task metadata tables, plus the tables used by Time Tracker Abilities. With MainWP Dashboard 6.2 or later and the Extension active, open **MainWP > Info > Server** and review the **Database** section. Search for `mainwp_time_tracker` to find the Time Tracker tables and check for missing tables, missing columns, or incorrect column definitions.

@@ -175,7 +175,7 @@ The settings and client routes have no matching Time Tracker permission, so they
 - `GET /time-tracker/clients` also requires the `manage_clients` right.
 - `GET /time-tracker/clients/{id_or_email}` and `GET /time-tracker/clients/{id_or_email}/settings` also require `manage_clients` or `access_client_dashboard`.
 
-A key limited to some sites sees only the tasks, clients, and buckets whose sites are all in its list. Records outside that scope are treated as not found. Creating or editing a task also checks the requested client, bucket, and sites. Changing a task's timer state or tracked hours through the edit route also requires **Track time**.
+A key limited to some sites sees only tasks whose sites are all in its list. Clients appear when at least one of their sites is in the list, and client responses list only those sites. Records outside that scope are treated as not found. Creating or editing a task also checks the requested client, bucket, and sites. Changing a task's timer state or tracked hours through the edit route also requires **Track time**.
 
 Without **View billing**, responses omit `hourly_price`, `total_price`, and `payment_status`, and the settings routes return only the timer preferences. Sending any of those billing fields when creating or editing a task requires both **View billing** and **Manage billing**. Otherwise the request returns HTTP 403. Administrator keys with access to all sites keep full access, including tasks for deleted or suspended sites.
 
