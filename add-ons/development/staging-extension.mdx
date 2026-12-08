@@ -244,6 +244,8 @@ For team members whose role does not include the Staging Extension, your Dashboa
 
 To give a team member access, open **Roles & Permissions** in Team Control, click **Edit Role / Manage Permissions** for their role, and select the Staging Extension under **Allowed Add-ons**.
 
+On MainWP Dashboard 6.5 and later, a role that also has **Use MainWP abilities and MCP** can read Staging data for its own sites through the [Staging Abilities](/api-reference/abilities-api/staging).
+
 ## Database Health Check
 
 The Staging Extension supplies its settings and staging sites tables, along with their expected column definitions, to MainWP Dashboard's database schema checks. The settings table stores general and per-site WP Staging settings. The staging sites table tracks the staging clones created for each Child Site. With MainWP Dashboard 6.2 or later and the Extension active, open **MainWP > Info > Server** and review the **Database** section for missing tables, missing columns, or incorrect column definitions.

@@ -21,10 +21,18 @@ Use them to find which Child Sites have staging clones, check whether each clone
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` example below
 - [Staging Add-on](/add-ons/development/staging-extension) version 5.2 or later, active in MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the Staging Add-on
+- An authenticated WordPress user with `manage_options`, or a Team Control role with **Use MainWP abilities and MCP**, plus access to the Staging Add-on
 - Access to the selected MainWP site for site-specific calls
 
 Team Control restrictions apply. The list returns only sites you can access. Site-specific calls can return a Dashboard site-access error with HTTP 403. A missing site or a refusal by the Staging site-permission check returns `mainwp_site_not_found` with HTTP 404.
+
+Team Control staff without `manage_options` can also run both abilities. This needs MainWP Dashboard 6.5 or later and a Staging Add-on build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Staging Add-on under **Allowed Add-ons**, and access to each site. Your Dashboard checks the role's Add-on and site rights before it reads any stored staging data:
+
+- The list returns only the role's sites that have stored clones.
+- For a site the role can access, staff see all of its stored clones, as on the Staging screen.
+- Without the Staging Add-on in the role, every call returns 403 `mainwp_permission_denied`.
+
+On older Dashboards, users without `manage_options` are denied even if Team Control grants them the Add-on. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
@@ -173,7 +181,7 @@ Responses never include passwords, keys, tokens, database prefixes, or other sto
 
 | Error code | HTTP status | Next step |
 |------------|-------------|-----------|
-| `mainwp_permission_denied` | 403 | Check `manage_options` and access to the Staging Add-on |
+| `mainwp_permission_denied` | 403 | Check `manage_options` or **Use MainWP abilities and MCP**, and access to the Staging Add-on |
 | `mainwp_site_not_found` | 404 | Verify the site exists and you have access to it |
 
 Unauthenticated requests return HTTP 401. MainWP Dashboard can also return its standard authentication and site-access errors.
