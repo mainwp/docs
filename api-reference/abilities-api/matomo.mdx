@@ -33,7 +33,7 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 Team Control restrictions apply to reads and writes. Site-specific reads also require permission to edit the selected site. Operation status and cancellation are available only to the user who requested the operation, subject to current account and target-site permissions. The report-access exception described in the [Matomo guide](/add-ons/analytics/matomo-extension#team-control-permissions) does not apply to these abilities.
 
-Team Control staff without `manage_options` can run the three site read abilities: get site assignment, get site observation, and get site trend. This needs MainWP Dashboard 6.5 or later and a Matomo Integration build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Matomo permission, and permission to access and edit each site:
+Team Control staff without `manage_options` can run the three site read abilities: get site assignment, get site observation, and get site trend. This needs MainWP Dashboard 6.5 or later and Matomo Integration 5.3 or later. The staff role needs **Use MainWP abilities and MCP**, the Matomo permission, and permission to access and edit each site:
 
 - A `site_id_or_domain` outside the role's sites returns `mainwp_matomo_access_denied`. Your Dashboard refuses the call before it reads the assignment or cached analytics.
 - The connection, property catalog, assignment preview and replace, refresh request, and operation abilities stay administrator-only.
