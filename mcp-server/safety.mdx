@@ -122,7 +122,7 @@ The server-side gates above cannot be talked around: a deletion without a valid 
 
 ## Guidance the server gives the AI
 
-When a client connects, the server sends it a short set of instructions. In MCP Server 1.9.0 and later, they tell the AI to call the tool right away when you have asked for a change and the sites and items are clear. It asks first when you haven't asked for the change or the scope is unclear. Tools that use the confirmation flow above still return a preview and wait for your approval. If you turn `requireUserConfirmation` off, a change can run on that first call. Earlier versions tell the AI to present a plan and get your approval before any site change outside Agent Bridge.
+When a client connects, the server sends it a short set of instructions. In MCP Server 1.9.0 and later, they tell the AI to call the tool right away when you have asked for a change and the sites and items are clear. It asks first when you haven't asked for the change or the scope is unclear. Tools that use the confirmation flow above still wait for your approval, and return a preview first when one is available. If you turn `requireUserConfirmation` off, a change can run on that first call. Earlier versions tell the AI to present a plan and get your approval before any site change outside Agent Bridge.
 
 On Dashboards before 6.3, updates are not classified as destructive, so the confirmation flow does not stop them. There the AI is told to present the plan and wait, and your approval of the plan is the only check.
 
