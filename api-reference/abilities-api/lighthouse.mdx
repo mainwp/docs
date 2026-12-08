@@ -28,7 +28,7 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 Both abilities check permissions again when they run. Results include only sites that the Dashboard site list returns and that the current user is allowed to access. Sites the user cannot access are left out of the overview totals and the results list.
 
-In a Lighthouse release after 5.4.1, Team Control staff can run `mainwp/list-lighthouse-site-results-v1` for the sites their role can access. Your Dashboard leaves other sites out of the results before counting and paging, so `total` covers only the staff member's sites. A `site_id` outside the role's sites returns `mainwp_site_not_found`. `mainwp/get-lighthouse-overview-v1` reads global Lighthouse settings, so it stays administrator-only.
+In Lighthouse 5.5 and later, Team Control staff can run `mainwp/list-lighthouse-site-results-v1` for the sites their role can access. Your Dashboard leaves other sites out of the results before counting and paging, so `total` covers only the staff member's sites. A `site_id` outside the role's sites returns `mainwp_site_not_found`. `mainwp/get-lighthouse-overview-v1` reads global Lighthouse settings, so it stays administrator-only.
 
 ## Available Abilities
 
