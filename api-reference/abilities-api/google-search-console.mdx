@@ -20,12 +20,14 @@ MainWP Google Search Console 6.3 registers ten abilities in the `mainwp-google-s
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` and DELETE request examples below
 - Google Search Console 6.3 or later, active on MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the Google Search Console Add-on
+- An authenticated WordPress user with access to the Google Search Console Add-on
 - A configured Google connection for property mappings and refreshes
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Site-specific abilities also require `edit_sites`, access to the selected site, and a connected Child site. Team Control restrictions apply. Connection and property lists are administrator-level catalog views; their mapped-site counts respect site access. Refresh-status reads require Add-on access and either ownership of the job or administrator permission.
+
+With an Add-on build that supports [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions), staff can read an authorized site's mapping and stored observation, request a refresh for that site, and check their own site refresh jobs while they still have access to the site. Mapping changes, refresh policy, and catalog operations require an administrator when you use an Application Password or Dashboard session.
 
 ## Available Abilities
 
