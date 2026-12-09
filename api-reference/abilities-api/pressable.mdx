@@ -27,10 +27,6 @@ For site-specific provider calls, your Dashboard checks access to the mapped chi
 
 Permission checks run again before queued work contacts Pressable. A changed account, mapping, site identity, or permission can stop work that was previously accepted.
 
-### Find sites to map in the Dashboard
-
-The Dashboard mapping page can suggest MainWP sites by Pressable primary URL and custom domain. Opening its mapping section runs read-only custom-domain discovery; none of these eleven abilities runs it. It requires an unrestricted administrator with Pressable Manage Account, Manage Hosting and Dashboard settings rights. Restricted users cannot use discovery to reveal domains for unmapped Pressable sites. A suggestion does not establish a mapping; review the target before applying it.
-
 Set `MAINWP_USERNAME` and `MAINWP_APPLICATION_PASSWORD` in your shell to your Dashboard username and Application Password. Keep their values out of shared scripts and logs.
 
 ```bash
@@ -121,7 +117,7 @@ Both inputs are optional: `page` defaults to `1` (range 1–1000), and `per_page
 
 Returns `items`, `pagination`, and `provenance`. Each item contains `cache_record_id`, `mainwp_site_id`, `mainwp_site_name`, `mainwp_site_name_truncated`, `cached_state`, `cached_environment`, `cached_is_staging`, and `cached_cdn_enabled`. Names are limited to 255 characters; cached state and environment strings are limited to 10 and 64 characters.
 
-`pagination` contains `page`, `per_page`, `returned`, `total`, `total_pages`, `has_more`, and `truncated`. Increase `page` while `has_more` is true. Here, `truncated` means results exceed the 1000-page boundary. `provenance` contains `source: "mainwp_pressable_local_cache"`, `freshness: "unknown"`, `remote_verified: false`, and `extension_version: "5.1"`. These values describe this cache contract, not proof of a current provider check. Repeating the read has no side effects.
+`pagination` contains `page`, `per_page`, `returned`, `total`, `total_pages`, `has_more`, and `truncated`. Increase `page` while `has_more` is true. Here, `truncated` means results exceed the 1000-page boundary. `provenance` contains `source: "mainwp_pressable_local_cache"`, `freshness: "unknown"`, `remote_verified: false`, and `extension_version` set to the installed Pressable Integration version (for example, `"5.2"`). These values describe this cache contract, not proof of a current provider check. Repeating the read has no side effects.
 
 ## List Saved Site Snapshots
 
@@ -186,7 +182,7 @@ A mapping links one Pressable site to one MainWP child site. It changes your Das
 }
 ```
 
-Set `mainwp_site_id` to `null` to unmap. `if_match` must be the current **mapping** revision, or the server-derived missing-mapping revision for an initial mapping. The site list's `revision` is a hosting-state revision and cannot be substituted. These eleven abilities do not expose a separate mapping-revision read. A trusted server-side integration must supply it; use the Dashboard mapping workflow when your client cannot obtain it.
+Set `mainwp_site_id` to `null` to unmap. `if_match` must be the current **mapping** revision, or the server-derived missing-mapping revision for an initial mapping. The site list's `revision` is a hosting-state revision and cannot be substituted. These eleven abilities do not expose a separate mapping-revision read. A trusted server-side integration must supply the mapping revision.
 
 Returns `mode` (`dry_run` or `completed`), `request_id`, `site_ref`, nullable `mainwp_site_id`, `mapping_state` (`mapped` or `unmapped`), `revision` for the proposed/committed mapping, and nullable `preview_token`. Keep the original `if_match` when confirming; do not replace it with the preview's proposed revision.
 

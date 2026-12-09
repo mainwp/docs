@@ -47,8 +47,6 @@ thirdPartyPlugin: Google Search Console
 **Integration Add-on** - This add-on extends MainWP Dashboard to work with Google Search Console. Your child sites must already have matching Google Search Console properties available in the connected Google account or service account.
 </Info>
 
-The MainWP Google Search Console Add‑on brings your Google Search Console (GSC) data into your MainWP Dashboard so you can review search performance and technical SEO health for all managed WordPress sites in one place.
-
 ![MainWP Google Search Console add-on Dashboard page](/images/add-ons/gsc-dashboard-overview.png)
 
 ## Use this Add‑on to Monitor
@@ -98,22 +96,17 @@ If HTTP basic auth protects your MainWP Dashboard before it has paired with [Mai
 **Step 1 — Enable the required API (Google Cloud Console)**
 
 <Steps>
-<Step title="Go to https://console.cloud.google.com and (optionally) create a new Project.">
-Go to [**https://console.cloud.google.com**](https://console.cloud.google.com) and (optionally) **create a new Project**.
+<Step title="Open the [Google Cloud Console](https://console.cloud.google.com) and create a project if needed.">
 </Step>
 <Step title="Open APIs & Services > Enabled APIs & services.">
 </Step>
-<Step title="Click + Enable APIs and Services, search for and enable the only required API:">
-Click **+ Enable APIs and Services**, search for and **enable the only required API**:
-    -   **Google Search Console API**  
-        ![Google Search Console API in the API Library](/images/add-ons/gsc-api-library-search.png)
+<Step title="Click + Enable APIs and Services, then search for and enable the Google Search Console API.">
+  ![Google Search Console API in the API Library](/images/add-ons/gsc-api-library-search.png)
 </Step>
 </Steps>
 
 
 **Step 2 — Create a Service Account and JSON key**
-
-Next, we will **create a Service Account,** which will be added later on to the desired GSC properties.
 
 1.  In **APIs & Services**, click **+ Create credentials** and select **Service Account**.
 2.  Give it a name then click **Done**.
@@ -131,7 +124,6 @@ Next, we will **create a Service Account,** which will be added later on to the 
 <Step title="Click Add user.">
 </Step>
 <Step title="Copy the Service Account email from your Google Cloud Console (Service Accounts list / Credentials page).">
-Copy the **Service Account email** from your Google Cloud Console (Service Accounts list / Credentials page).
 </Step>
 <Step title="Paste it in the Email address field, set Permission to Full, and click Add.">
 </Step>
