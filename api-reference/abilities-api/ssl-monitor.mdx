@@ -28,7 +28,7 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 Every call checks the SSL Monitor Add-on permission, including requests made over REST, WP-CLI, or cron. Site-specific calls also check access to the requested site. The status list omits sites the user cannot access.
 
-Team Control staff without `manage_options` can also run all three abilities. This needs MainWP Dashboard 6.5 or later and an SSL Monitor build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the SSL Monitor permission, and access to each site. Your Dashboard checks each site before it reads any stored certificate or policy data:
+Team Control staff without `manage_options` can also run all three abilities. This needs MainWP Dashboard 6.5 or later and SSL Monitor 5.5 or later. The staff role needs **Use MainWP abilities and MCP**, the SSL Monitor permission, and access to each site. Your Dashboard checks each site before it reads any stored certificate or policy data:
 
 - The status list returns only the role's sites, and `total` counts only those sites.
 - A `site_id` outside the role's sites returns 403 `mainwp_access_denied`.
