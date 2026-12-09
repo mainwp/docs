@@ -130,6 +130,10 @@ If HTTP basic auth protects your MainWP Dashboard before it has paired with [Mai
 </Steps>
 
 
+<Note>
+If Google Search Console shows **Failed to add user: email not found**, check that you copied the exact Service Account email from Google Cloud and that you are an owner of the Search Console property. If both are correct, this can be a [known Google Search Console issue](https://support.google.com/webmasters/thread/438455039/cannot-add-service-account-email-not-found-error-in-google-search-console?hl=en), even if the Service Account is active. The error happens before MainWP receives the JSON file, so generating another key for the same Service Account will not fix this step. If your Dashboard supports OAuth, you can use [Sign in with Google](#option-a-sign-in-with-google-oauth) instead.
+</Note>
+
 **Step 4 — Connect the JSON key in MainWP**
 
 1.  In your MainWP Dashboard, go to **MainWP > Add-ons > Analytics > Google Search Console > Add Property > Import JSON File**.
