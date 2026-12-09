@@ -159,7 +159,7 @@ Common query parameters for Pro Reports routes:
 | GET | `/time-tracker/buckets` | List buckets | Optional filters |
 | GET | `/time-tracker/buckets/{bucket_id}` | Get one bucket | `bucket_id` |
 
-Time Tracker v2 routes apply the API key owner's Time Tracker permissions from Team Control and the role's site list. A key without access to the Time Tracker extension receives HTTP 403 on every route.
+In Time Tracker 5.3 and later, v2 routes apply the API key owner's Time Tracker permissions from Team Control and the role's site list. A key without access to the Time Tracker extension receives HTTP 403 on every route.
 
 | Routes | Required Time Tracker permissions |
 |---|---|
