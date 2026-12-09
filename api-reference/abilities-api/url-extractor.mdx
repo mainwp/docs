@@ -41,7 +41,7 @@ Creating or changing a `shared` template also requires the WordPress `manage_opt
 
 ### Team Control staff access
 
-In a URL Extractor release after 5.1, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff without `manage_options` can run three abilities on MainWP Dashboard 6.5 and later: `mainwp/start-url-extractor-run-v1`, `mainwp/get-url-extractor-run-v1`, and `mainwp/list-url-extractor-records-v1`. The role needs **Use MainWP abilities and MCP** and **URL Extractor: Extract Published Posts**. Runs that include non-public statuses also need **URL Extractor: Extract Non-Public Posts**.
+In URL Extractor 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff without `manage_options` can run three abilities on MainWP Dashboard 6.5 and later: `mainwp/start-url-extractor-run-v1`, `mainwp/get-url-extractor-run-v1`, and `mainwp/list-url-extractor-records-v1`. The role needs **Use MainWP abilities and MCP** and **URL Extractor: Extract Published Posts**. Runs that include non-public statuses also need **URL Extractor: Extract Non-Public Posts**.
 
 - Staff can start runs only for sites their role can access. If any selected site is outside the role's sites, your Dashboard refuses the whole run with `site_not_found` (HTTP 404) and does not contact any Child site.
 - Staff can read only their own runs. If the role later loses access to a site in a saved run, reading that run returns `run_not_found`.
