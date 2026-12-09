@@ -148,7 +148,14 @@ In MainWP Dashboard 6.4.2 and later, this list also appears under **Back Up Now*
 
 ## Configure Storage
 
-Completed backups are stored in the Dashboard's private backup directory, organized by Child Site. Storage destinations receive copies uploaded by the Dashboard. A **Local Path** destination also refers to a path on the Dashboard server. Keep enough free space on both the Dashboard and Child Site to create and process backups, even when using [Remove local archives after upload](#retention-and-cleanup).
+Completed backups are stored in the Dashboard's private backup directory, organized by Child Site. Storage destinations receive copies uploaded by the Dashboard.
+
+You can use a mounted drive on your Dashboard server in two ways.
+
+- **Store the Dashboard's backups on the mount.** [Set the private backup directory](#set-up-the-private-backup-directory) to a writable, non-public folder on the mount using `MAINWP_BACKUP_PRIVATE_DIR` in the Dashboard's `wp-config.php`. The scheduled task's count, age, and storage limits still apply to backups in that directory.
+- **Keep an extra copy on the mount.** Add the mount as a **Local Path** destination. A task with only this destination keeps the original archive in the Dashboard's private backup directory. [Remove local archives after upload](#retention-and-cleanup) requires at least one remote destination, such as SFTP.
+
+Keep enough free space on both the Dashboard and Child Site to create and process backups, even if the task removes local archives after upload.
 
 When moving the Dashboard, [include its private backup directory in the transfer](/advanced/how-to-migrate-the-mainwp-dashboard#preserve-built-in-backup-files).
 
@@ -669,7 +676,7 @@ Actions support a preview before confirmation. Backup and restore jobs continue 
 | S3 storage test returns `cURL error 60` with "no alternative certificate subject name matches target hostname" | Check whether the bucket name contains a dot. If it does, see [S3 Bucket Names with Dots](#s3-bucket-names-with-dots). Other cURL error 60 messages can have different causes. |
 | Scheduled work or background uploads stall | Check Dashboard cron, server loopback requests, and the task error. See [Cron configuration](/customization/manage-wp-cron-on-low-traffic-mainwp-dashboard). |
 | Restore is unavailable | Check that the site is connected and the backup files are available. Update MainWP Child and sync again when prompted. |
-| Large backup is slow or times out | Check free disk space, use Tar GZip, and review cache and old-backup exclusions |
+| Large backup is slow or times out | Update MainWP Child on the affected site. Check free disk space, use Tar GZip, and review cache and old-backup exclusions. |
 | Backup or restore fails with "This request uses a newer backup format than this version of MainWP Child supports" | The Child site runs an older MainWP Child version. Update MainWP Child on that site, sync it, and start the backup or restore again. MainWP Child makes no changes to the site when it rejects the request. |
 | Backup or restore fails with "The site layout changed" | The site's folder layout changed after the task started. Start the backup or restore again. |
 | Restore stops partway through a large backup | The restore inactivity timer resets while backup data is transferring to the Child site. A stalled transfer or an expired restore time limit can stop it. Read the reported error and check disk space on the Child Site before trying again. |
