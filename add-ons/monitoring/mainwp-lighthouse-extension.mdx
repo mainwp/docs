@@ -203,7 +203,7 @@ The Lighthouse Add-on registers two read-only abilities in the `mainwp-lighthous
 - `mainwp/get-lighthouse-overview-v1` returns API key presence, schedule settings, the number of tracked sites, and the latest desktop and mobile audit times.
 - `mainwp/list-lighthouse-site-results-v1` returns paginated desktop and mobile scores, audit times, and schedule and exclusion flags for each accessible site. You can filter by site.
 
-Use them to read stored Lighthouse data from scripts, reports, or AI tools. Both require `manage_options`, access to the Lighthouse Add-on, and Dashboard access to each site. They do not run audits, change settings, or return the API key. See the [Lighthouse Abilities reference](/api-reference/abilities-api/lighthouse) for request examples and response fields.
+Use them to read stored Lighthouse data from scripts, reports, or AI tools. Both require access to the Lighthouse Add-on and access to the relevant sites. In Lighthouse 5.5 and later, staff with the Team Control abilities permission can list site results. The overview ability requires `manage_options`. They do not run audits, change settings, or return the API key. See the [Lighthouse Abilities reference](/api-reference/abilities-api/lighthouse) for request examples and response fields.
 
 ```bash
 curl -u 'USERNAME:APPLICATION_PASSWORD' \

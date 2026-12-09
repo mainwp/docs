@@ -62,6 +62,17 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 In MainWP Dashboard 6.4.2 and later, a task run's upload counts include active uploads and uploads awaiting another attempt under `pending`. The `failed` count includes permanent upload failures and invalid storage credentials. Check these counts separately from the site's backup result when you need to verify a remote copy.
 
+In MainWP Dashboard 6.5.2 and later, use `progress_phase` when it is present in `mainwp/get-site-backup-progress-v1` or a site entry from `mainwp/get-backup-task-run-v1`. In these responses, `phase` describes the Child site's work. A Child phase of `completed` means the archive is ready on that site.
+
+| Dashboard `progress_phase` | Meaning |
+| --- | --- |
+| `uploading` | The Dashboard is copying the archive from the Child site. |
+| `submitting` | The Dashboard is finalizing the snapshot. |
+| `completed` | The Dashboard has saved the snapshot. |
+| `failed` | The run failed. Check the returned error and backup history. |
+
+For an on-demand run, `on_demand.percent` follows `progress_phase` when present. `bytes_done` and `bytes_expected` describe Child progress, as do the explicit `child_bytes_done` and `child_bytes_expected` fields when present. Use `dashboard_transfer.bytes_done` and `dashboard_transfer.bytes_expected` to track the Dashboard copy. A `dashboard_transfer.bytes_expected` of `0` means the total is unknown. Use the completed run and its snapshot ID to confirm it was saved, then check destination status separately for offsite copies.
+
 ## Preview and Confirm Changes
 
 Write abilities use `POST` and require either `dry_run: true` to preview or `confirm: true` to execute. Preview the action, review its affected sites, destinations, retention deletions, and warnings, then confirm the same selection. Do not set both flags to true.
