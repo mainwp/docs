@@ -43,7 +43,7 @@ Every call checks the Dashboard's base Abilities permission and access to the Vi
 - The three site-specific abilities check access to the requested `site_id` before reading any stored data.
 - `mainwp/get-virusdie-report-v1` also verifies that the report belongs to the requested site.
 
-Team Control staff without `manage_options` can also run all four abilities. This needs MainWP Dashboard 6.5 or later and a Virusdie Integration build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Virusdie Add-on permission, and access to the site:
+Team Control staff without `manage_options` can also run all four abilities. This needs MainWP Dashboard 6.5 or later and Virusdie Integration 5.3 or later. The staff role needs **Use MainWP abilities and MCP**, the Virusdie Add-on permission, and access to the site:
 
 - `mainwp/list-virusdie-sites-v1` returns only the role's sites.
 - The site-specific abilities refuse a `site_id` outside the role's sites before reading any stored data.
