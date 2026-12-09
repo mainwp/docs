@@ -26,7 +26,7 @@ Use these abilities when an AI assistant, script, or other tool needs Patchstack
 
 Team Control restrictions apply. Every ability requires the Patchstack extension permission. Site-specific abilities also check the user's access to the exact requested site.
 
-In a Patchstack release after 6.2, Team Control staff can run `mainwp/get-site-patchstack-state-v1`, `mainwp/get-site-patchstack-observation-v1`, and `mainwp/list-site-patchstack-vulnerabilities-v1` for the sites their role can access. A `site_id` outside the role's sites returns `mainwp_patchstack_forbidden`. `mainwp/get-patchstack-connection-v1` and `mainwp/get-patchstack-account-observation-v1` read account-wide data, so they stay administrator-only.
+In Patchstack 6.3 and later, Team Control staff can run `mainwp/get-site-patchstack-state-v1`, `mainwp/get-site-patchstack-observation-v1`, and `mainwp/list-site-patchstack-vulnerabilities-v1` for the sites their role can access. A `site_id` outside the role's sites returns `mainwp_patchstack_forbidden`. `mainwp/get-patchstack-connection-v1` and `mainwp/get-patchstack-account-observation-v1` read account-wide data, so they stay administrator-only.
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 

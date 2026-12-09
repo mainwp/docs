@@ -102,7 +102,7 @@ The Patchstack add-on connects your MainWP Dashboard with your Patchstack accoun
 - **Sync Patchstack Data** (top-right): Syncs all linked sites
 - **Sync API Data** (row ellipsis menu): Syncs individual sites
 
-In a Patchstack release after 6.2, [Team Control](/add-ons/agency/team-control-extension) staff whose role covers only some sites can add, install, sync, hide or unhide, override, and remove only those sites, and the sync dialog lists only their sites. Removing or syncing a site also requires that the site is already linked to Patchstack. The account-wide Patchstack refresh runs only for administrators with access to all sites.
+In Patchstack 6.3 and later, [Team Control](/add-ons/agency/team-control-extension) staff whose role covers only some sites can add, install, sync, hide or unhide, override, and remove only those sites, and the sync dialog lists only their sites. Removing or syncing a site also requires that the site is already linked to Patchstack. The account-wide Patchstack refresh runs only for administrators with access to all sites.
 
 The sync dialog reports progress and results for each site. A completed progress bar means all requests finished; check for **Process completed with errors.** and hover over a site's red error icon for its error details. When all requests succeed, the page refreshes automatically.
 
@@ -141,7 +141,7 @@ Select the intended rows before choosing a bulk action. Review confirmation and 
 
 Use the cog icon (screen options) to show/hide widgets or reset layout.
 
-In a Patchstack release after 6.2, these widgets and the **Patchstack Security Status** widget show only the sites a [Team Control](/add-ons/agency/team-control-extension) role can access, and users without the role's Patchstack permission see no threat data. For restricted users, **Vulnerabilities Overview** adds up the counts of their sites that Patchstack has checked, and shows "Your sites haven’t been checked yet." when none has been checked. On the all-sites view, **Threats Blocked** and the **Protection stats** tab show "This chart covers all sites in the account. Open a site to see its own chart." instead of the account-wide chart. Administrators with access to all sites keep the account-wide totals.
+In Patchstack 6.3 and later, these widgets and the **Patchstack Security Status** widget show only the sites a [Team Control](/add-ons/agency/team-control-extension) role can access, and users without the role's Patchstack permission see no threat data. For restricted users, **Vulnerabilities Overview** adds up the counts of their sites that Patchstack has checked, and shows "Your sites haven’t been checked yet." when none has been checked. On the all-sites view, **Threats Blocked** and the **Protection stats** tab show "This chart covers all sites in the account. Open a site to see its own chart." instead of the account-wide chart. Administrators with access to all sites keep the account-wide totals.
 
 ### Child Site Overview Widget
 
@@ -177,7 +177,7 @@ Patchstack 6.2 registers five read-only abilities. Use them to let an AI assista
 
 The abilities return data from the last Patchstack sync. They do not contact Patchstack, change settings, or start a sync. Sync the data first when you need current results. These features require WordPress 6.9 or later and MainWP Dashboard with Abilities API support.
 
-Users need `manage_options` and access to the Patchstack Add-on. Site-specific reads also require access to the selected site. In a Patchstack release after 6.2, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff with **Use MainWP abilities and MCP** and the Patchstack permission can also run the site-specific reads for their role's sites. The connection and account reads stay administrator-only.
+Users need `manage_options` and access to the Patchstack Add-on. Site-specific reads also require access to the selected site. In Patchstack 6.3 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff with **Use MainWP abilities and MCP** and the Patchstack permission can also run the site-specific reads for their role's sites. The connection and account reads stay administrator-only.
 
 Use the dedicated [Patchstack Abilities reference](/api-reference/abilities-api/patchstack) for inputs, request examples, and error handling.
 
