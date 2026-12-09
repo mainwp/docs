@@ -27,7 +27,7 @@ Use these abilities when a script, AI assistant, or [MCP client](/mcp-server/ove
 
 Team Control restrictions apply. Each ability checks the Dashboard abilities permission, the user's access to the Comments Add-on, and the user's access to every selected site.
 
-Team Control staff without `manage_options` can run all five Comments abilities on their own sites. This needs MainWP Dashboard 6.5 or later and a Comments Add-on build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the Comments Add-on permission, and access to the site:
+Team Control staff without `manage_options` can run all five Comments abilities on their own sites. This needs MainWP Dashboard 6.5 or later and Comments Add-on 6.2 or later. The staff role needs **Use MainWP abilities and MCP**, the Comments Add-on permission, and access to the site:
 
 - Without `site_ids`, `mainwp/list-comments-v1` and `mainwp/list-synced-recent-comments-v1` return only the role's sites.
 - A list request whose `site_ids` include any site outside the role's sites is refused as a whole.
