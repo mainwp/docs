@@ -15,7 +15,7 @@ thirdPartyPlugin: Matomo
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="integration"
-  data-version="5.2.2"
+  data-version="5.3"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-matomo-piwik-extension/"
   data-integrates-with="Matomo"
@@ -27,6 +27,7 @@ thirdPartyPlugin: Matomo
 
 - Connect Matomo to MainWP Dashboard
 - Assign Matomo properties to managed sites
+- Refresh visitor data for a site
 - Complete the Matomo 5.2 storage migration
 - Use analytics in reports and through MainWP Abilities
 - Understand site deletion and add-on removal
@@ -124,6 +125,47 @@ Matomo Integration 5.2.2 and later send Matomo API requests over HTTP/1.1. Earli
 A Matomo property can be assigned to only one MainWP site. Properties already assigned elsewhere are unavailable for selection. If a conflicting selection is rejected, the previous valid assignment is retained; choose a different available property.
 
 If you change the Matomo server or replace its token, review your site assignments. Connection changes can invalidate earlier mappings and cached analytics, requiring properties to be assigned again.
+
+## Refresh Visitor Data
+
+Your Dashboard caches each site's Matomo analytics and reuses that data for the rest of the day. To fetch current figures for one site:
+
+<Steps>
+  <Step title="Open Visitor Data">
+    Go to **MainWP > Add-ons > Matomo > Visitor Data**.
+  </Step>
+  <Step title="Select the site">
+    Choose the site in the **Select website** dropdown.
+  </Step>
+  <Step title="Fetch the data">
+    Click **Fetch Latest Data**.
+  </Step>
+</Steps>
+
+In Matomo Integration 5.3 and later, **Fetch Latest Data** reloads the Matomo property list, then fetches the selected site's analytics again, even if your Dashboard already cached data for that site today. The page stays on the selected site and shows the result:
+
+| Message | Meaning |
+|---------|---------|
+| Visitor data refreshed for this site. | All reports were fetched and saved. |
+| Visitor data refreshed for this site. Some Matomo reports are unavailable. | The visit and pageview totals were saved, but one or more other reports failed. Widgets reuse earlier values for the same property and period where available. |
+| Another refresh saved visitor data for this site. | A different refresh saved data first. The widgets show those results. |
+| The reporting day changed during the refresh. | The refresh crossed midnight. Reload **Visitor Data** to fetch the new date range. |
+| Matomo did not return a usable visitor summary for this site. | Matomo did not return the visit totals, so your Dashboard kept the previously cached data. |
+| Visitor data could not be refreshed. | Check site access, the Dashboard connection to the site, and its Matomo property assignment. |
+
+If no site is selected, **Fetch Latest Data** reloads only the property list and shows **Matomo property list refreshed.**
+
+When some reports are missing, your Dashboard tries again for only those reports on a later page load, at most once every 15 minutes. The Matomo entries in the MainWP log name the reports that were unavailable.
+
+### Unavailable Values
+
+In Matomo Integration 5.3 and later, the widgets mark missing data instead of showing zeros:
+
+- A summary value that Matomo did not return shows **Unavailable**, and no percentage change is shown for it.
+- A widget whose report is missing shows **Report unavailable**.
+- If the visit totals are missing, the **Summary** widget shows **Visitor summary unavailable**.
+
+The **Summary** widget compares the current reporting period with the previous period of the same length. Its **Pageviews** column uses Matomo's pageview count rather than the total number of actions. The first graph option is now labeled **Visits** instead of **Views**.
 
 ## After Updating to Matomo 5.2
 
