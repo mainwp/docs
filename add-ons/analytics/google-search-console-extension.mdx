@@ -47,8 +47,6 @@ thirdPartyPlugin: Google Search Console
 **Integration Add-on** - This add-on extends MainWP Dashboard to work with Google Search Console. Your child sites must already have matching Google Search Console properties available in the connected Google account or service account.
 </Info>
 
-The MainWP Google Search Console Add‑on brings your Google Search Console (GSC) data into your MainWP Dashboard so you can review search performance and technical SEO health for all managed WordPress sites in one place.
-
 ![MainWP Google Search Console add-on Dashboard page](/images/add-ons/gsc-dashboard-overview.png)
 
 ## Use this Add‑on to Monitor
@@ -98,22 +96,17 @@ If HTTP basic auth protects your MainWP Dashboard before it has paired with [Mai
 **Step 1 — Enable the required API (Google Cloud Console)**
 
 <Steps>
-<Step title="Go to https://console.cloud.google.com and (optionally) create a new Project.">
-Go to [**https://console.cloud.google.com**](https://console.cloud.google.com) and (optionally) **create a new Project**.
+<Step title="Open the [Google Cloud Console](https://console.cloud.google.com) and create a project if needed.">
 </Step>
 <Step title="Open APIs & Services > Enabled APIs & services.">
 </Step>
-<Step title="Click + Enable APIs and Services, search for and enable the only required API:">
-Click **+ Enable APIs and Services**, search for and **enable the only required API**:
-    -   **Google Search Console API**  
-        ![Google Search Console API in the API Library](/images/add-ons/gsc-api-library-search.png)
+<Step title="Click + Enable APIs and Services, then search for and enable the Google Search Console API.">
+  ![Google Search Console API in the API Library](/images/add-ons/gsc-api-library-search.png)
 </Step>
 </Steps>
 
 
 **Step 2 — Create a Service Account and JSON key**
-
-Next, we will **create a Service Account,** which will be added later on to the desired GSC properties.
 
 1.  In **APIs & Services**, click **+ Create credentials** and select **Service Account**.
 2.  Give it a name then click **Done**.
@@ -131,12 +124,15 @@ Next, we will **create a Service Account,** which will be added later on to the 
 <Step title="Click Add user.">
 </Step>
 <Step title="Copy the Service Account email from your Google Cloud Console (Service Accounts list / Credentials page).">
-Copy the **Service Account email** from your Google Cloud Console (Service Accounts list / Credentials page).
 </Step>
 <Step title="Paste it in the Email address field, set Permission to Full, and click Add.">
 </Step>
 </Steps>
 
+
+<Note>
+If Google Search Console shows **Failed to add user: email not found**, check that you copied the exact Service Account email from Google Cloud and that you are an owner of the Search Console property. If both are correct, this can be a [known Google Search Console issue](https://support.google.com/webmasters/thread/438455039/cannot-add-service-account-email-not-found-error-in-google-search-console?hl=en), even if the Service Account is active. The error happens before MainWP receives the JSON file, so generating another key for the same Service Account will not fix this step. If your Dashboard supports OAuth, you can use [Sign in with Google](#option-a-sign-in-with-google-oauth) instead.
+</Note>
 
 **Step 4 — Connect the JSON key in MainWP**
 
@@ -173,6 +169,8 @@ Site selectors, site-specific data views, and Dashboard widgets also respect eac
 </Info>
 
 Refreshing a connection reconciles its available properties with existing site assignments. If an assigned property is no longer available, the mapping becomes stale and its cached data is invalidated. Restore access to the property or select an available property in the site's settings.
+
+In version 6.4, reimporting a Service Account JSON key preserves existing site assignments, including stale ones. Review any stale assignment in the site's settings after reimporting. If a property refresh reports **No Properties Found**, the add-on keeps the last saved property list. Check the account's property access in Google Search Console, then click **Retry Properties** in **Manage Properties** (`/wp-admin/admin.php?page=Extensions-Mainwp-Google-Search-Console-Extension&tab=accounts`).
 
 ## Where to View Data
 
@@ -226,6 +224,12 @@ The integration first requests Google Search Console data for the report's selec
 Cached metrics may cover a different period from the report dates. If the figures appear to match older Dashboard data, check the Google connection and property access, refresh the data, and regenerate the report after the date-range request succeeds.
 
 ## Troubleshooting
+
+### Service Account JSON Credential Unavailable
+
+When you upgrade to version 6.4, the add-on attempts to set existing valid Service Account JSON files to `0600` if needed. If **Manage Properties** shows **Credential unavailable**, check that the stored file is present, contains a valid Google Service Account key, is owned by the account running PHP, and is readable by PHP with permissions set to `0600`.
+
+After correcting the file, go to **MainWP > Add-ons > Analytics > Google Search Console > Manage Properties** (`/wp-admin/admin.php?page=Extensions-Mainwp-Google-Search-Console-Extension&tab=accounts`) and click **Retry Refresh**. If the key is missing or invalid, [upload a valid JSON key](#option-b-connect-a-service-account-json-file) and check the connection again.
 
 ### JSON connection fails after updating to 6.3
 
@@ -286,7 +290,7 @@ Do not make `wp-config.php` world-writable or grant PHP permission to change fil
 
 A file ending in `.mainwp-lock` may be created while the add-on coordinates an automatic update. It is a lock file, not the cause of the warning and not a replacement for `wp-config.php`. Add the definition to the active `wp-config.php` file.
 
-If Google Analytics shows a similar warning, follow the instructions in the [Google Analytics troubleshooting section](/add-ons/analytics/mainwp-google-analytics-extension#cannot-add-the-encryption-key-to-wp-configphp) and generate a separate key for its constant.
+If Google Analytics shows a similar warning, follow the instructions in the [Google Analytics troubleshooting section](/add-ons/analytics/mainwp-google-analytics-extension#cannot-add-the-encryption-key-to-wp-config-php) and generate a separate key for its constant.
 
 **"Google OAuth requires the WordPress REST API to be enabled and reachable"**
 
@@ -301,6 +305,10 @@ If Google Analytics shows a similar warning, follow the instructions in the [Goo
 - Make sure your MainWP Dashboard allows access to `/wp-json/`.
 - If HTTP basic auth protects your MainWP Dashboard, **Sign in with Google** can fail because MainWP Bridge cannot complete the initial pairing or re-registration check.
 - If you need to keep HTTP basic auth enabled, use **Import JSON File** instead.
+
+**The stored secret for the MainWP Google Search Console Extension is invalid**
+
+In version 6.4, a failed **Sign in with Google** connection refresh can show this notice when MainWP Bridge confirms that the saved site secret is invalid. With your Dashboard's WordPress REST API reachable, click **Reset Now** in the notice. Then retry **Refresh Data** and check the result. If **Reset Now** is disabled, restore REST API access first. Service Account JSON connections do not use the site secret.
 
 **"Your server does not have the PHP BCMath extension enabled"**
 

@@ -64,9 +64,11 @@ Network Activity records only confirmed changed IDs. A count-only partial bulk r
 
 | Method | Path | Purpose | Key Params |
 |---|---|---|---|
-| GET | `/ssl-monitor/info` | Get SSL status for all monitored sites | - |
+| GET | `/ssl-monitor/info` | Get SSL status for accessible monitored sites | - |
 | GET | `/ssl-monitor/info/{id_or_domain}` | Get SSL status for one site | `id_or_domain` |
 | POST, PUT, PATCH | `/ssl-monitor/{id_or_domain}` | Trigger SSL check for one site | `id_or_domain` |
+
+In SSL Monitor 5.5 and later, these routes require SSL Monitor Add-on access. The certificate list returns only sites the API key's user can access.
 
 ### Domain Monitor
 
@@ -139,6 +141,8 @@ Common query parameters for Pro Reports routes:
 ### Time Tracker
 
 `{id_or_domain}` accepts a numeric site ID or domain. `{id_or_email}` accepts a client ID or email.
+
+In Time Tracker 5.3 and later, REST v2 applies the Time Tracker permissions and current site and client access of the API key's user. Lists include only accessible tasks, buckets, clients, and sites. **View billing** is required to receive billing fields such as `hourly_price`, `total_price`, and `payment_status`. Writes that change billing fields require both **View billing** and **Manage billing**. Use a key whose user has the matching task, bucket, or timer permission for the operation.
 
 | Method | Path | Purpose | Key Params |
 |---|---|---|---|
