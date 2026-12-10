@@ -148,7 +148,14 @@ In MainWP Dashboard 6.4.2 and later, this list also appears under **Back Up Now*
 
 ## Configure Storage
 
-Completed backups are stored in the Dashboard's private backup directory, organized by Child Site. Storage destinations receive copies uploaded by the Dashboard. A **Local Path** destination also refers to a path on the Dashboard server. Keep enough free space on both the Dashboard and Child Site to create and process backups, even when using [Remove local archives after upload](#retention-and-cleanup).
+Completed backups are stored in the Dashboard's private backup directory, organized by Child Site. Storage destinations receive copies uploaded by the Dashboard.
+
+You can use a mounted drive on your Dashboard server in two ways.
+
+- **Store the Dashboard's backups on the mount.** [Set the private backup directory](#set-up-the-private-backup-directory) to a writable, non-public folder on the mount using `MAINWP_BACKUP_PRIVATE_DIR` in the Dashboard's `wp-config.php`. The scheduled task's count, age, and storage limits still apply to backups in that directory.
+- **Keep an extra copy on the mount.** Add the mount as a **Local Path** destination. A task with only this destination keeps the original archive in the Dashboard's private backup directory. [Remove local archives after upload](#retention-and-cleanup) requires at least one remote destination, such as SFTP.
+
+Keep enough free space on both the Dashboard and Child Site to create and process backups, even if the task removes local archives after upload.
 
 When moving the Dashboard, [include its private backup directory in the transfer](/advanced/how-to-migrate-the-mainwp-dashboard#preserve-built-in-backup-files).
 
@@ -378,6 +385,8 @@ For an on-demand backup, use **View progress** on **Snapshots & Restore** to reo
 
 Use the task's action menu to **Edit**, **Pause**, **Resume**, or **Delete** it. When deleting a task, clear **Also delete this task's snapshots** if you want to keep its backups. This option is selected by default.
 
+In MainWP Dashboard 6.5.2 and later, review the snapshots and cloud copies listed in the confirmation before deleting the task. The task stays in the list as **Deleting** until the operation finishes. If you see **Deletion stopped**, some snapshots may already be gone. Wait 10 minutes, then select **Delete** again and review the remaining items before confirming. For **Deletion failed**, read the error shown on the task row.
+
 A later **Clean Up** for the site deletes these retained snapshots and their cloud copies. See [Retention and Cleanup](#retention-and-cleanup).
 
 On **Snapshots & Restore**, select a site and check **Available from** and the upload details.
@@ -399,15 +408,34 @@ If a snapshot shows **files not backed up**, click the warning to inspect the li
 
 The **Test Restore** column shows the results of automatic checks on selected backups. The Dashboard tests them in a temporary environment on the Dashboard. Hover over the result for details, including the reason a test failed or could not run.
 
-If **Couldn't test here** mentions database permissions, ask your hosting provider to let the Dashboard database account create and drop its own temporary `mainwp_tr_` databases and import and read the tables in them. Permissions on the Dashboard's existing database alone are insufficient. The same status can indicate an unsupported backup format or a missing server extension. Check the tooltip to distinguish these cases.
+If **Couldn't test here** mentions database permissions, ask your hosting provider whether the Dashboard database user can create and drop temporary `mainwp_tr_` databases. If your host restricts database creation, you can [use your own Test Restore database](#use-your-own-test-restore-database) in MainWP Dashboard 6.5.2 and later. Check the tooltip for other causes, such as an unsupported backup format or a missing server extension.
 
 Test a full restore on a staging site before relying on a backup for recovery.
+
+### Use Your Own Test Restore Database
+
+By default, Test Restore creates a temporary database for each test and drops it afterward. In MainWP Dashboard 6.5.2 and later, you can supply a dedicated empty database if your host restricts database creation.
+
+In cPanel, create and connect the database in three steps.
+
+1. Open **Manage My Databases** (called **MySQL Databases** in older versions) and create an empty database. Note its full name, including any account prefix, such as `account_testrestore`.
+2. Under **Add User To Database**, select the new database and the user your Dashboard already uses (`DB_USER` in its `wp-config.php`). Click **Add**, select **ALL PRIVILEGES** for this database, and click **Make Changes**.
+3. In your MainWP Dashboard, open [Backup Settings](#find-the-backup-screens), enter the full name in **Test Restore database**, and save.
+
+Use only letters, numbers, and underscores in the name, up to 64 characters. Use a database dedicated to Test Restore. Your Dashboard rejects its own database and refuses to start the test if it finds tables that Test Restore did not create. Each test deletes the tables it created and leaves the database in place. If another test is using the database, the next test waits. Leave the field empty to use temporary databases again.
+
+| If the message says | What to do |
+| --- | --- |
+| The Test Restore database already has tables | Create a separate empty database for Test Restore, enter its full name, and save **Backup Settings**. |
+| The database user cannot open the Test Restore database | Check that the database exists, grant the Dashboard database user access to it, and save **Backup Settings** again. |
 
 ### Read Backup Errors
 
 In MainWP Dashboard 6.4.2 and later, a backup error shows a short label with the full error below it.
 
 When you click **Back Up Now**, the **Backup Progress** window opens. If the backup fails, the short label appears on the progress bar and the full error appears in the red box under it.
+
+In MainWP Dashboard 6.5.2 and later, **Back Up Now** shows the copy to your Dashboard after the Child site finishes creating the archive. The run completes once your Dashboard saves the snapshot. If the copy stops making progress or becomes too slow, check the reason in the backup details and the Child site's error log before retrying. For API polling, see [Read Backup Status](/api-reference/abilities-api/backups#read-backup-status).
 
 After you close the window, a message on **Snapshots & Restore** keeps the short label and adds a **View details** link. Click it to reopen the **Backup Progress** window and read the full error. You can also reach the link with the Tab key and open it with Enter. While a backup is still running, the same link reads **View progress**. If cancellation fails, the message on **Snapshots & Restore** keeps the full cancellation error while progress updates continue.
 
@@ -563,6 +591,8 @@ MainWP Child restores the snapshot in place. It does not delete the entire site 
 
 Files-only restores also keep additional files in the uploads directory because the current database remains in use.
 
+In MainWP Child 6.5.1 and later, a restore that includes files keeps the destination site's `wp-config.php` if MainWP Child cannot verify that the archived file uses the same database name, user, and host. The restore result reports that the destination file was kept. Any custom settings from the archived file must be reviewed and reapplied separately if the restored site needs them.
+
 If the backup's file inventory is unavailable or cannot be verified, your Dashboard skips the additional-file cleanup and displays a warning. Review restore warnings even when the restore completes.
 
 **Database tables:** MainWP Child replaces restored tables with the backup's version instead of merging their contents with current rows. Existing tables that are absent from the backup are not automatically deleted.
@@ -652,10 +682,11 @@ Actions support a preview before confirmation. Backup and restore jobs continue 
 | S3 storage test returns `cURL error 60` with "no alternative certificate subject name matches target hostname" | Check whether the bucket name contains a dot. If it does, see [S3 Bucket Names with Dots](#s3-bucket-names-with-dots). Other cURL error 60 messages can have different causes. |
 | Scheduled work or background uploads stall | Check Dashboard cron, server loopback requests, and the task error. See [Cron configuration](/customization/manage-wp-cron-on-low-traffic-mainwp-dashboard). |
 | Restore is unavailable | Check that the site is connected and the backup files are available. Update MainWP Child and sync again when prompted. |
-| Large backup is slow or times out | Check free disk space, use Tar GZip, and review cache and old-backup exclusions |
+| Large backup is slow or times out | Update MainWP Child on the affected site. Check free disk space, use Tar GZip, and review cache and old-backup exclusions. |
 | Backup or restore fails with "This request uses a newer backup format than this version of MainWP Child supports" | The Child site runs an older MainWP Child version. Update MainWP Child on that site, sync it, and start the backup or restore again. MainWP Child makes no changes to the site when it rejects the request. |
 | Backup or restore fails with "The site layout changed" | The site's folder layout changed after the task started. Start the backup or restore again. |
 | Restore stops partway through a large backup | The restore inactivity timer resets while backup data is transferring to the Child site. A stalled transfer or an expired restore time limit can stop it. Read the reported error and check disk space on the Child Site before trying again. |
+| A compressed TAR archive is too large to decompress within the time limit | In MainWP Child 6.5.1 and later, the restore error identifies this case. Restore from an available plain Tar backup. For future backups on that host, edit the backup task and set **Archive type** to **Tar**. |
 | File backup is refused because content is outside the WordPress folder | Built-in backups do not support this layout for file backups or restores. Use database-only tasks and your host's file backups. |
 
 Sites with `wp-content` or uploads outside the WordPress core directory, including symlinked folders, cannot use file backups or restores. Create a **Database Backup** task for these sites; **Back Up Now** always creates a full backup.

@@ -24,11 +24,13 @@ Use them to read the store figures shown on the **WooCommerce Status** page from
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - A WooCommerce Status build that registers these abilities, active on MainWP Dashboard
-- An authenticated user with `manage_options` and access to the WooCommerce Status Add-on
+- An authenticated WordPress user with access to the WooCommerce Status Add-on
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Team Control restrictions apply. The list leaves out sites you cannot access. Reading a single store you cannot access returns an error.
+
+In WooCommerce Status 5.3 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use both reads for their authorized stores.
 
 ## Available Abilities
 
@@ -174,7 +176,7 @@ Standard authentication, schema, and method errors follow the [Abilities API err
 | Code | HTTP | Meaning |
 |------|------|---------|
 | `mainwp_permission_denied` | 401 | The request is not authenticated |
-| `mainwp_permission_denied` | 403 | The user lacks `manage_options` or access to WooCommerce Status |
+| `mainwp_permission_denied` | 403 | Check Dashboard Abilities API permission and WooCommerce Status Add-on access |
 | `mainwp_access_denied` | 403 | The user does not have access to the requested site |
 | `mainwp_site_not_found` | 404 | The site does not exist, has no stored WooCommerce Status record, or is outside the user's Team Control site restrictions |
 
