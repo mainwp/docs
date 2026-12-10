@@ -187,7 +187,7 @@ To create a custom role,
 <Step title="Enter the role name and description">
 </Step>
 <Step title="Configure the role permissions in the same modal">
-The **Create Role / Manage Permissions** modal includes the role information fields and permission sections together, so you can define the role before saving it.
+The **Create Role / Manage Permissions** modal includes the role information fields and permission sections together. In Team Control 5.3 and later, permissions, Add-ons, sites, and tags start unchecked. Select the access the role needs before saving.
 </Step>
 <Step title="Click the Create Role button">
 </Step>
@@ -234,7 +234,7 @@ Only unrestricted Dashboard administrators can create or edit legacy REST API v1
 
 The **Backups** permission group controls backup actions such as execution, restoration, downloads, and backup task management. On a Dashboard with built-in backups, this group appears when built-in backups are enabled. On older Dashboards, its visibility follows the legacy backup setting. **API Backups** remains a separate permission group. MainWP Dashboard 6.4.1 adds separate permissions for deleting backup snapshots and running **Clean Up**. Review both when configuring a role that manages built-in backups.
 
-**Delete Backups** controls whether staff can delete existing backups. It appears after **Download Backups** and is enabled by default for new roles. Untick it to let a role run backups without deleting them.
+**Delete Backups** controls whether staff can delete existing backups. It appears after **Download Backups**. For new roles in Team Control 5.3 and later, select **Delete Backups** if the role should be able to delete backups.
 
 When you update to a Team Control version that adds **Delete Backups**, existing roles that have **Execute Backups** receive it automatically. Team Control applies this grant once, the first time a Team Control owner opens WordPress admin after the update. Until then, staff keep their current ability to delete backups. After the grant runs, you can untick **Delete Backups** on any role, and Team Control does not add it back.
 
@@ -262,9 +262,19 @@ On MainWP Dashboard 6.5 and later with a Team Control build that supports per-ab
 
 - **Core abilities:** every MainWP Dashboard ability supports Team Control except these, which stay administrator-only: `mainwp/add-site-v1`, `mainwp/sync-sites-v1`, `mainwp/get-batch-job-status-v1`, `mainwp/list-upcoming-renewals-v1`, `mainwp/list-api-backups-providers-v1`, `mainwp/list-api-backups-site-status-v1`, `mainwp/update-backup-settings-v1`, `mainwp/test-backup-destination-v1`, `mainwp/set-default-backup-destination-v1`, `mainwp/update-backup-destination-v1`, and `mainwp/delete-backup-destination-v1`.
 - **Advanced Uptime Monitor:** In builds that opt into Team Control, `mainwp/list-uptime-monitors-v1`, `mainwp/list-uptime-monitor-events-v1`, `mainwp/get-site-uptime-summary-v1`, `mainwp/create-site-uptime-monitor-v1`, `mainwp/set-uptime-monitor-state-v1`, and `mainwp/delete-uptime-monitor-v1` support Team Control. They also need the role's Advanced Uptime Monitor permission and access to the site. `mainwp/sync-uptime-monitors-v1` stays administrator-only because it needs access to all sites.
-- **Pro Reports:** In builds that opt into Team Control, every Pro Reports ability except `mainwp/list-pro-report-catalog-v1` supports Team Control. They also need the role's Pro Reports permission and access to every site in the report. Creating, changing, scheduling, generating, sending, trashing, or managing a run also needs **Pro Reports Management**. `mainwp/list-pro-report-catalog-v1` stays administrator-only and also needs access to all sites. See [Pro Reports Abilities](/api-reference/abilities-api/pro-reports#access-and-availability).
-- **Other add-ons:** their abilities stay administrator-only until each add-on adds Team Control support.
+- **Wordfence:** Wordfence Integration 5.3.1 and later allows staff to read stored scan status, issue summaries, and selected settings for their assigned sites. The staff role also needs the Wordfence Add-on permission. See [Wordfence Abilities](/api-reference/abilities-api/wordfence#team-control-staff-access).
 - The permission does not grant access to Team Control's own management abilities.
+
+The following Add-ons support staff access for selected abilities on compatible Add-on builds. Give the role access to the Add-on and the sites it needs, then check the linked reference for supported operations and any additional rights.
+
+| Area | Add-on abilities |
+| --- | --- |
+| Content | [Boilerplate](/api-reference/abilities-api/boilerplate), [Comments](/api-reference/abilities-api/comments), [Custom Post Types](/add-ons/posts-pages/custom-post-types-extension#wordpress-abilities), [Termageddon](/api-reference/abilities-api/termageddon), [URL Extractor](/api-reference/abilities-api/url-extractor) |
+| Analytics | [Fathom](/api-reference/abilities-api/fathom), [Google Analytics](/api-reference/abilities-api/google-analytics), [Google Search Console](/api-reference/abilities-api/google-search-console), [Matomo](/api-reference/abilities-api/matomo) |
+| Reports | [Pro Reports](/api-reference/abilities-api/pro-reports) |
+| Monitoring and security | [Domain Monitor](/api-reference/abilities-api/domain-monitor), [Jetpack Protect](/api-reference/abilities-api/jetpack-protect), [Lighthouse](/api-reference/abilities-api/lighthouse), [Patchstack](/api-reference/abilities-api/patchstack), [SSL Monitor](/api-reference/abilities-api/ssl-monitor), [Virusdie](/api-reference/abilities-api/virusdie) |
+| Site management | [Cache Control](/api-reference/abilities-api/cache-control), [Clone](/api-reference/abilities-api/clone), [Database Updater](/api-reference/abilities-api/database-updater), [Pressable](/api-reference/abilities-api/pressable), [Staging](/api-reference/abilities-api/staging), [White Label](/api-reference/abilities-api/white-label) |
+| Time and stores | [Time Tracker](/api-reference/abilities-api/time-tracker), [WooCommerce Shortcuts](/api-reference/abilities-api/woocommerce-shortcuts), [WooCommerce Status](/api-reference/abilities-api/woocommerce-status) |
 
 Staff can start an operation that the Dashboard queues as a background job, such as updates across more than 200 sites, but `mainwp/get-batch-job-status-v1` is administrator-only, so they cannot poll that job's status. See [Batch Operations](/api-reference/abilities-api/batch-operations).
 
@@ -376,7 +386,7 @@ Staff members with no mapping keep using the shared administrator, as before.
 
 - Mapped accounts must be administrators on the Child site. Other WordPress roles aren't supported yet.
 - Team Control doesn't create the accounts. Create them on each Child site yourself.
-- Use a matching MainWP Dashboard and MainWP Child build that supports per-staff logins. See [Sites with an older MainWP Child](#sites-with-an-older-mainwp-child).
+- Use Team Control 5.3 or later and MainWP Dashboard 7.0 or later, including a compatible 7.0 release candidate. Each site must run a compatible MainWP Child 7.0 or later build. See [Sites with an older MainWP Child](#sites-with-an-older-mainwp-child).
 
 ### Set Up Child Site Logins
 
@@ -432,7 +442,9 @@ Team Control 5.2 registers 12 abilities in the `mainwp-team-control` category. B
 
 Management access remains restricted to registered owners. Assigning **Use MainWP abilities and MCP** to a custom role does not authorize its users to manage Team Control.
 
-Changes through these abilities require a preview followed by confirmation. Automation must review the preview and use its returned confirmation token; it must also supply current revisions where the operation requires them. Full role replacements replace the prior permission set, rather than adding to it.
+Changes through these abilities require a preview followed by confirmation. Automation must review the preview and use its returned confirmation token; it must also supply current revisions where the operation requires them. A full role replacement supplies the entire permission set.
+
+To grant a new **Run without approval** permission in Team Control 5.3 or later, open **Roles & Permissions** and edit the role in your Dashboard. The Team Control abilities can retain or remove an existing grant. A request to add a grant returns `protected_action` (HTTP 422).
 
 Role and membership changes run one at a time and use database transactions. Team Control validates its table structure and uses InnoDB for its own tables. WordPress options and user metadata can only participate in rollback when their core tables also use transactional storage. After a failed change, review the reported role and membership state before retrying.
 
@@ -440,7 +452,7 @@ Role and membership changes run one at a time and use database transactions. Tea
 
 ### Read or Replace a User's Child Site Logins
 
-On a build that registers `mainwp/replace-team-control-user-child-login-v1`, an authenticated Team Control owner can read the mapping with `mainwp/get-team-control-user-v1` and replace it with a preview and confirmation. The read returns `child_login.default`, `child_login.overrides`, and `child_login.revision`. If the mapping cannot be read, `child_login.error` reports the error code.
+On MainWP Dashboard 7.0 or later, including compatible 7.0 release candidates, with Team Control 5.3 or later, an authenticated Team Control owner can read the mapping with `mainwp/get-team-control-user-v1`. To replace it, preview and confirm `mainwp/replace-team-control-user-child-login-v1`. The read returns `child_login.default`, `child_login.overrides`, and `child_login.revision`. If the mapping cannot be read, `child_login.error` reports the error code.
 
 | Input | Meaning |
 | --- | --- |

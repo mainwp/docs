@@ -1,7 +1,7 @@
 info:
   contact:
     name: MainWP Support
-    url: https://mainwp.com/support/
+    url: https://mainwp.com/mainwp-support/
   license:
     name: GPLv3 or later
     url: https://www.gnu.org/licenses/gpl-3.0.html
@@ -94,10 +94,12 @@ tags:
       description: Endpoint reference with examples.
       url: https://docs.mainwp.com/api-reference/rest-api/extensions
   - name: Time Tracker
-    description: Time tracking tasks, buckets, and per-client settings.
+    description: Time tracking tasks, buckets, and per-client settings. In Time Tracker 5.3 and later, routes
+      apply the permissions and site and client access of the API key's user. Viewing billing details requires
+      View billing. Changing them requires both View billing and Manage billing.
     externalDocs:
       description: Endpoint reference with examples.
-      url: https://docs.mainwp.com/api-reference/rest-api/extensions
+      url: https://docs.mainwp.com/api-reference/rest-api/extensions#time-tracker
   - name: SSL Monitor
     description: SSL certificate status for child sites served over HTTPS.
     externalDocs:
@@ -10042,6 +10044,14 @@ paths:
           required: false
           schema:
             type: string
+        - name: connected
+          in: query
+          description: Available in MainWP Dashboard 6.5.2 and later. Set to true to include only sites without stored sync errors, matching the Updates Overview widget.
+            Omit the parameter or set it to false to leave sync status unfiltered.
+          required: false
+          schema:
+            type: boolean
+            default: false
       responses:
         '200':
           description: Success.
@@ -12084,9 +12094,9 @@ paths:
     x-requires-extension: MainWP SSL Monitor
     get:
       operationId: getSslMonitorInfo
-      summary: List SSL status for all sites
-      description: Returns the certificate status the extension recorded for every monitored site. Requires the
-        MainWP SSL Monitor extension on the Dashboard.
+      summary: List SSL status for accessible sites
+      description: Returns stored certificate status for monitored sites. In SSL Monitor 5.5 and later, the API key's
+        user needs access to the Add-on, and the list includes only sites that user can access.
       tags:
         - SSL Monitor
       responses:
@@ -12099,6 +12109,12 @@ paths:
         '401':
           description: The API key is missing, malformed, or disabled, or does not carry the permission this method
             needs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: The API key's user does not have access to the SSL Monitor Add-on.
           content:
             application/json:
               schema:

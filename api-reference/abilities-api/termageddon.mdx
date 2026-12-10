@@ -40,7 +40,7 @@ Append the ability name and `/run` to `/wp-json/wp-abilities/v1/abilities/`. Eve
 
 The four write abilities use **DELETE**, including their previews, because their registered annotations are `readonly: false`, `destructive: true`, and `idempotent: true`. The method alone does not mean a Child Site page will be deleted.
 
-Team Control grants supplement Add-on access. They do not bypass site restrictions or the WordPress `manage_options` requirement for credential changes. See [Team Control permissions](/add-ons/posts-pages/termageddon-for-mainwp-extension#team-control-permissions).
+In Termageddon 3.1 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can read a site's policy, list and read its pages, remove a page, and read operation status for accessible resources. Use the operation permissions in the table for each call. Connection and Policy Set reads, credential changes, and site Policy Set replacement require administrator authority when using an Application Password or a Dashboard session. See [Termageddon role permissions](/add-ons/posts-pages/termageddon-for-mainwp-extension#team-control-permissions).
 
 ## Input Conventions
 

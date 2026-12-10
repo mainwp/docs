@@ -20,12 +20,14 @@ MainWP Google Search Console 6.3 registers ten abilities in the `mainwp-google-s
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` and DELETE request examples below
 - Google Search Console 6.3 or later, active on MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the Google Search Console Add-on
+- An authenticated WordPress user with access to the Google Search Console Add-on
 - A configured Google connection for property mappings and refreshes
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Site-specific abilities also require `edit_sites`, access to the selected site, and a connected Child site. Team Control restrictions apply. Connection and property lists are administrator-level catalog views; their mapped-site counts respect site access. Refresh-status reads require Add-on access and either ownership of the job or administrator permission.
+
+With an Add-on build that supports [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions), staff can read an authorized site's mapping and stored observation, request a refresh for that site, and check their own site refresh jobs while they still have access to the site. Mapping changes, refresh policy, and catalog operations require an administrator when you use an Application Password or Dashboard session.
 
 ## Available Abilities
 
@@ -349,6 +351,8 @@ The response includes `job_id`, `kind` (`site_observation` or `connection_catalo
 `phase` is `queued`, `authorizing`, `preparing`, `provider_request`, `validating`, `committing`, or `complete`. Jobs use WordPress cron and can make up to three attempts for retryable failures. Authorization and resource revisions are checked again when work runs, so a queued job can fail if access or mappings change.
 
 The result contains `properties_added`, `properties_updated`, `properties_removed`, `mappings_invalidated`, `caches_invalidated`, `cache_updated`, `revision`, and `code`. Use these fields to distinguish a catalog change from a site-cache update. Error codes can indicate problems such as `credential_unavailable`, `provider_auth`, `provider_quota`, `stale_revision`, `mapping_invalid`, or `outcome_unknown`.
+
+In Google Search Console 6.4, a status response with `status: failed` and `result.code: credential_unavailable` includes an HTTP `Link` header with `rel="help"`. Its title describes how to recover. Reconnect the OAuth account or [verify the Service Account JSON key and its permissions](/add-ons/analytics/google-search-console-extension#service-account-json-credential-unavailable), then request another refresh.
 
 ## Handling Errors
 
