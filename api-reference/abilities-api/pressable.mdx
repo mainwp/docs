@@ -10,7 +10,9 @@ The Pressable Integration provides eleven abilities in the `mainwp-pressable` ca
 
 You need WordPress 6.9 or later on your Dashboard, MainWP Dashboard with Abilities API support and the GET `input_json` / DELETE JSON-body request bridges, and an active Pressable Integration build that includes these abilities. Discover the category to check your installation; the version label alone does not establish support.
 
-Use a WordPress administrator account with `manage_options`, access to the Pressable Integration, and access to the selected MainWP sites. Authenticate over HTTPS with a [WordPress Application Password](/api-reference/rest-api/application-passwords). Staff access to the Pressable page does not grant access to these endpoints: the current Application Password permission gate requires administrator rights, and Team Control's abilities bridge does not include Pressable abilities.
+Authenticate over HTTPS with a [WordPress Application Password](/api-reference/rest-api/application-passwords). The authenticated user needs access to the Pressable Integration and to the relevant MainWP sites.
+
+In Pressable 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use `mainwp/list-pressable-cached-site-statuses-v1` and `mainwp/list-pressable-site-snapshots-v1` for their assigned sites. Staff with Pressable **Manage Hosting** can also use `mainwp/list-pressable-backup-points-v1` for an assigned, mapped site. Use an administrator account with `manage_options` for the other abilities.
 
 The integration checks these additional rights, including during previews:
 
@@ -19,7 +21,7 @@ The integration checks these additional rights, including during previews:
 | All seven mutations below | Pressable **Manage Hosting** (`mainwp-pressable-extension-manage-hosting`) |
 | Replace/clear connection, refresh the account, create a site | Pressable **Manage Account** (`mainwp-pressable-extension-manage-account`) |
 | List unmapped sites, establish a mapping for an unmapped/conflicting site | Manage Account |
-| Change a mapped site or list its backups | Access to that MainWP site and its current mapping |
+| Change a mapped site or list its backups | Pressable **Manage Hosting** and access to that MainWP site and its current mapping |
 | Restore | Access to both source and destination sites and mappings |
 | Read or manage an operation | The same WordPress user who requested it, with current access to its account and targets; account-level operations also require Manage Account |
 
@@ -387,7 +389,7 @@ Control errors use the `mainwp_pressable_` prefix. Check the returned code as we
 | Suffix | Callback HTTP status | Next step |
 |--------|----------------------|-----------|
 | `invalid_input` | 400 | Check exact fields, types, nulls, references, and action-specific combinations. |
-| `access_denied` | 403 | Check administrator, integration, hosting/account, and site permissions. |
+| `access_denied` | 403 | Check Dashboard Abilities API, integration, and site permissions. Some operations also require administrator authority or Pressable hosting or account permissions. |
 | `site_not_found`, `operation_not_found`, `restore_point_not_found` | 404 | Check the reference and current access. Hidden and missing targets are not distinguished. |
 | `confirmation_required`, `stale_preview`, `stale_generation`, `stale_revision`, `request_conflict`, `state_conflict`, `lock_busy` | 409 | Read current state; preserve an existing request's identity and review a fresh preview where needed. |
 | `outcome_unknown` | 409 | Inspect the operation and provider state before deciding on another action. |

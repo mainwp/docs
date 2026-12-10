@@ -64,9 +64,11 @@ Network Activity records only confirmed changed IDs. A count-only partial bulk r
 
 | Method | Path | Purpose | Key Params |
 |---|---|---|---|
-| GET | `/ssl-monitor/info` | Get SSL status for all monitored sites | - |
+| GET | `/ssl-monitor/info` | Get SSL status for accessible monitored sites | - |
 | GET | `/ssl-monitor/info/{id_or_domain}` | Get SSL status for one site | `id_or_domain` |
 | POST, PUT, PATCH | `/ssl-monitor/{id_or_domain}` | Trigger SSL check for one site | `id_or_domain` |
+
+In SSL Monitor 5.5 and later, these routes require SSL Monitor Add-on access. The certificate list returns only sites the API key's user can access.
 
 ### Domain Monitor
 
@@ -140,6 +142,8 @@ Common query parameters for Pro Reports routes:
 
 `{id_or_domain}` accepts a numeric site ID or domain. `{id_or_email}` accepts a client ID or email.
 
+In Time Tracker 5.3 and later, REST v2 applies the Time Tracker permissions and current site and client access of the API key's user. Lists include only accessible tasks, buckets, clients, and sites. **View billing** is required to receive billing fields such as `hourly_price`, `total_price`, and `payment_status`. Writes that change billing fields require both **View billing** and **Manage billing**. Use a key whose user has the matching task, bucket, or timer permission for the operation.
+
 | Method | Path | Purpose | Key Params |
 |---|---|---|---|
 | GET | `/time-tracker` | List tasks | Optional date/status filters |
@@ -159,7 +163,7 @@ Common query parameters for Pro Reports routes:
 | GET | `/time-tracker/buckets` | List buckets | Optional filters |
 | GET | `/time-tracker/buckets/{bucket_id}` | Get one bucket | `bucket_id` |
 
-In Time Tracker 5.3 and later, v2 routes apply the API key owner's Time Tracker permissions from Team Control and the role's site list. A key without access to the Time Tracker extension receives HTTP 403 on every route.
+A key without access to the Time Tracker extension receives HTTP 403 on every route. The task, timer, and bucket routes require these Time Tracker permissions:
 
 | Routes | Required Time Tracker permissions |
 |---|---|
@@ -171,13 +175,11 @@ In Time Tracker 5.3 and later, v2 routes apply the API key owner's Time Tracker 
 
 The settings and client routes have no matching Time Tracker permission, so they use your Dashboard's page rights instead:
 
-- `GET /time-tracker/settings` requires access to the Time Tracker extension.
+- `GET /time-tracker/settings` requires access to the Time Tracker extension. Without **View billing**, it returns only the timer preferences.
 - `GET /time-tracker/clients` also requires the `manage_clients` right.
 - `GET /time-tracker/clients/{id_or_email}` and `GET /time-tracker/clients/{id_or_email}/settings` also require `manage_clients` or `access_client_dashboard`.
 
-A key limited to some sites sees only tasks whose sites are all in its list. Clients appear when at least one of their sites is in the list, and client responses list only those sites. Records outside that scope are treated as not found. Creating or editing a task also checks the requested client, bucket, and sites. Changing a task's timer state or tracked hours through the edit route also requires **Track time**.
-
-Without **View billing**, responses omit `hourly_price`, `total_price`, and `payment_status`, and the settings routes return only the timer preferences. Sending any of those billing fields when creating or editing a task requires both **View billing** and **Manage billing**. Otherwise the request returns HTTP 403. Administrator keys with access to all sites keep full access, including tasks for deleted or suspended sites.
+A key limited to some sites sees only tasks whose sites are all in its list. Clients appear when at least one of their sites is in the list, and client responses list only those sites. Records outside that scope are treated as not found. Changing a task's timer state or tracked hours through the edit route also requires **Track time**.
 
 ---
 

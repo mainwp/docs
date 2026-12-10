@@ -27,7 +27,7 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 ## Permissions
 
-Each ability requires the Dashboard Abilities API permission and the Time Tracker permissions below. Administrators using Application Password or session authentication need `manage_options`. Team Control staff can run all twelve abilities, as described in [Team Control staff access](#team-control-staff-access). A permitted MainWP REST API key with explicit Team Control site grants can use the scoped-key path without that broad capability. Every request also checks the user's current access to the task's client and to every site attached to the task.
+In Time Tracker 5.3 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use all twelve abilities with an Application Password or a Dashboard session. Each call checks Time Tracker Add-on access, the operation permissions below, and the user's access to the relevant client and sites. The scoped REST API key path still requires a permitted key with explicit site grants.
 
 | Ability | Required Time Tracker permissions |
 |---------|-----------------------------------|
@@ -36,27 +36,14 @@ Each ability requires the Dashboard Abilities API permission and the Time Tracke
 | Replace task | View tasks, Edit task |
 | Archive task | View tasks, Delete task |
 | List buckets | View buckets |
-| Create bucket, replace bucket | View buckets, Create bucket or Edit bucket, Manage billing |
-| Archive bucket | View buckets, Delete bucket |
+| Create bucket, replace bucket | View buckets, Create bucket or Edit bucket, Manage billing. Staff restricted to selected sites also need View billing. |
+| Archive bucket | View buckets, Delete bucket. Staff restricted to selected sites also need Edit bucket, View billing, and Manage billing to move tasks to a replacement bucket. |
 | Start timer, pause timer | View tasks, Track time |
 | Complete task | View tasks, Track time |
 
 Bucket lists return `rate_minor` and `currency` as `null` unless the user also has **View billing**.
 
-### Team Control staff access
-
-In Time Tracker 5.3 and later, staff whose [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) role has **Use MainWP abilities and MCP** and access to the Time Tracker extension can run all twelve abilities with their own Application Password. Each call applies the role's Time Tracker permissions from the table above and its **Allowed Sites**.
-
-Staff limited to some sites also need these permissions:
-
-- Create bucket and replace bucket require both **View billing** and **Manage billing**.
-- Archiving a bucket with a `replacement_bucket_ref` moves its tasks, so it also requires **Edit bucket**, **View billing**, and **Manage billing**.
-
-Users with access to all sites don't need these extra permissions.
-
-General buckets stay visible to staff limited to some sites, but list only the clients they can access. Listing tasks or buckets with a `client_ref` or `site_id` the user can't access returns an empty list instead of an error.
-
-Any user with access to a task and **Track time** can pause its timer or complete it, even when another user started the timer. When staff limited to some sites complete a task without both **View billing** and **Manage billing**, Time Tracker keeps the task's existing total price instead of recalculating it, and the result omits rates and amounts. Previews and stored retry results stay tied to the user who requested them.
+In Time Tracker 5.3 and later, general buckets stay visible to staff restricted to selected sites, but list only the clients they can access. Listing tasks or buckets with a `client_ref` or `site_id` the user can't access returns an empty list instead of an error.
 
 ## Available Abilities
 
@@ -284,12 +271,14 @@ The response contains `mode`, `request_id`, `task_ref`, `duration_seconds`, `bil
 
 Completion records a price but does not send an invoice or mark payment as received. Only one billing snapshot is allowed per task, even if the task is later reopened elsewhere.
 
+In Time Tracker 5.3 and later, staff restricted to selected sites can complete a task they can access without billing permissions. If they lack **View billing** or **Manage billing**, completion keeps the task's saved total instead of recalculating it.
+
 ## Handle Errors and Retries
 
 | Error code | HTTP status | Next step |
 |------------|-------------|-----------|
 | `invalid_input` | 400 | Check required fields, types, limits, and extra properties |
-| `access_denied` | 403 | Check administrator access and Time Tracker permissions |
+| `access_denied` | 403 | Check Dashboard Abilities API, Time Tracker, client, and site permissions |
 | `task_not_found`, `client_not_found` | 404 | Check the reference and your client and site access |
 | `confirmation_required` | 409 | Set `dry_run` or `confirm` |
 | `active_timer_conflict` | 409 | Read the task; start requires a paused task and pause requires the active session |
