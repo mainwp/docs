@@ -114,8 +114,13 @@ Click the stopwatch icon in the header actions, then select **New Task** to open
 </Step>
 </Steps>
 
+In Time Tracker 5.3.1 and later, you can also open the same form from the Time Tracker **Logs** page by clicking **New task** above the tasks table. The button appears only for users who can view tasks, create tasks, and track time.
 
-![Time Tracker start a new task](/images/add-ons/time-tracker-start-task.gif) You can now dismiss the popup modal by clicking the X icon in the top right of the modal and continue with your work. When you are ready to **finish tracking** this task, navigate to the Time Tracker **Logs** page, locate the running task, and from the ellipsis menu, select **Continue**, then from the popup modal, select **Stop and Submit**. ![Complete time tracker task](/images/add-ons/time-tracker-working-task.png)
+If the client you select has no buckets, the form shows a **Create bucket** button. Click it to open the bucket form with that client already selected. After you save the bucket, the task form selects the new bucket and keeps the sites and details you already entered. The button appears only for users who can create buckets and manage billing.
+
+On pages without the bucket form, **Create bucket** opens the **Buckets** tab in a new browser tab and changes to **Load new bucket**. Save the bucket in the new tab, then click **Load new bucket** to add it to the task form without losing your draft. If the bucket isn't saved yet, the button stays and shows "No new bucket yet. Save it in the other tab, then try again."
+
+![Time Tracker start a new task](/images/add-ons/time-tracker-start-task.gif) You can now dismiss the popup modal by clicking the X icon in the top right of the modal and continue with your work. The modal closes right away and the timer keeps running. To reopen the running timer, click the stopwatch icon in the header actions and select the task. When you are ready to **finish tracking** this task, navigate to the Time Tracker **Logs** page, locate the running task, and from the ellipsis menu, select **Continue**, then from the popup modal, select **Stop and Submit**. ![Complete time tracker task](/images/add-ons/time-tracker-working-task.png)
 
 ### View Task details
 
@@ -146,6 +151,8 @@ Navigate to the Time Tracker **Logs** page, locate the running task, and from th
 ## Widgets and table information
 
 The extension provides widgets on the individual site overview and client overview pages, displaying tasks related to the selected site or client. ![Time Tracker widget](/images/add-ons/time-tracker-widget.webp) It also adds a **Tasks** column to the Manage Sites and Manage Clients tables that shows in-progress and completed task counts. The in-progress count includes both paused and working tasks. ![Time tracker table column](/images/add-ons/time-tracker-table-column.webp)
+
+On the [Dashboard Insights](/dashboard/overview/dashboard-insights) page, the **Tasks Overview** widget shows **Completed**, **Time logged**, **Total earned**, and **Total refunded** for the selected period. In Time Tracker 5.3.1 and later, **Time logged** replaces the earlier **Billed hours** label and is the rounded time of completed tasks, including unbilled ones. Hover over a value's trend icon to see the metric with its value for this period and the previous period, for example `Time logged: 03:15:00 this period, 00:30:00 previous period.` Users without the **View billing** permission see only **Completed** and **Time logged**.
 
 ## Database Health Check
 
