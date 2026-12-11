@@ -25,13 +25,13 @@ Use an [Application Password](/api-reference/rest-api/application-passwords) or 
 
 Team Control restrictions also apply. Both abilities check the user's access to the WP Rocket Integration. The list returns only sites the user can access, and the settings read checks access to the requested site.
 
-Team Control staff without `manage_options` can also run both abilities. This needs MainWP Dashboard 6.5 or later and a WP Rocket Integration build that supports Team Control. The staff role needs **Use MainWP abilities and MCP**, the WP Rocket Integration permission, and access to the site. Your Dashboard checks each site before it reads any stored WP Rocket data:
+Team Control staff without `manage_options` can also run both abilities. This needs MainWP Dashboard 6.5 or later and WP Rocket Integration 5.3 or later. The staff role needs **Use MainWP abilities and MCP**, the WP Rocket Integration permission, and access to the site. Your Dashboard checks each site before it reads any stored WP Rocket data:
 
 - A list without `site_id` returns only the role's sites.
 - A `site_id` outside the role's sites is refused, usually with 404 `mainwp_site_not_found`, otherwise with 403 `mainwp_permission_denied`.
 - Without the WP Rocket Integration permission, both abilities return 403 `mainwp_permission_denied`.
 
-On older Dashboards, users without `manage_options` are denied even if Team Control grants them the Add-on. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
+On older Dashboards or WP Rocket Integration versions before 5.3, users without `manage_options` are denied even if Team Control grants them the Add-on. See [Abilities and MCP Permissions](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions).
 
 ## Available Abilities
 
