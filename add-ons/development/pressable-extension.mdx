@@ -194,6 +194,14 @@ The current integration does not provide a **Go to phpMyAdmin** shortcut or back
 
 The [Pressable Abilities API](/api-reference/abilities-api/pressable) can read cached status, manage the connection and mappings, refresh hosting information, change site state, create or delete sites, and restore backups. Changes require a preview and confirmation. Queued work returns an operation ID so your tool can check completion.
 
+## Database health check
+
+The Pressable Integration supplies its tables and expected column definitions to the database checks in your MainWP Dashboard. These tables store your synced Pressable site data, plus the account, site mapping and queued operation records used by Pressable hosting actions.
+
+With MainWP Dashboard 6.2 or later and Pressable Integration 5.2 or later active, open **MainWP > Info > Server** and review the **Database** section. Search for `mainwp_pressable` to find all Pressable tables. Check the results for a missing table, missing columns, or incorrect column definitions.
+
+See [Database Health Check](/dashboard/overview/mainwp-database-health-check) for interpreting the results and preparing a support report. These checks report the database structure on your Dashboard site. They do not repair tables, reload Pressable data, or change anything in your Pressable account.
+
 ---
 
 ## Related Resources
