@@ -114,9 +114,11 @@ Click the stopwatch icon in the header actions, then select **New Task** to open
 </Step>
 </Steps>
 
-You can also open the same form from the Time Tracker **Logs** page by clicking **New task** above the tasks table. The button appears only for users who can view tasks, create tasks, and track time.
+In Time Tracker 5.3.1 and later, you can also open the same form from the Time Tracker **Logs** page by clicking **New task** above the tasks table. The button appears only for users who can view tasks, create tasks, and track time.
 
 If the client you select has no buckets, the form shows a **Create bucket** button. Click it to open the bucket form with that client already selected. After you save the bucket, the task form selects the new bucket and keeps the sites and details you already entered. The button appears only for users who can create buckets and manage billing.
+
+On pages without the bucket form, **Create bucket** opens the **Buckets** tab in a new browser tab and changes to **Load new bucket**. Save the bucket in the new tab, then click **Load new bucket** to add it to the task form without losing your draft. If the bucket isn't saved yet, the button stays and shows "No new bucket yet. Save it in the other tab, then try again."
 
 ![Time Tracker start a new task](/images/add-ons/time-tracker-start-task.gif) You can now dismiss the popup modal by clicking the X icon in the top right of the modal and continue with your work. The modal closes right away and the timer keeps running. To reopen the running timer, click the stopwatch icon in the header actions and select the task. When you are ready to **finish tracking** this task, navigate to the Time Tracker **Logs** page, locate the running task, and from the ellipsis menu, select **Continue**, then from the popup modal, select **Stop and Submit**. ![Complete time tracker task](/images/add-ons/time-tracker-working-task.png)
 
@@ -150,7 +152,7 @@ Navigate to the Time Tracker **Logs** page, locate the running task, and from th
 
 The extension provides widgets on the individual site overview and client overview pages, displaying tasks related to the selected site or client. ![Time Tracker widget](/images/add-ons/time-tracker-widget.webp) It also adds a **Tasks** column to the Manage Sites and Manage Clients tables that shows in-progress and completed task counts. The in-progress count includes both paused and working tasks. ![Time tracker table column](/images/add-ons/time-tracker-table-column.webp)
 
-On the [Dashboard Insights](/dashboard/overview/dashboard-insights) page, the **Tasks Overview** widget shows **Completed**, **Time logged**, **Total earned**, and **Total refunded** for the selected period. **Time logged** is the rounded time of completed tasks, including unbilled ones. Hover over a value's trend icon to see the metric with its value for this period and the previous period, for example `Time logged: 03:15:00 this period, 00:30:00 previous period.` Users without the **View billing** permission see only **Completed** and **Time logged**.
+On the [Dashboard Insights](/dashboard/overview/dashboard-insights) page, the **Tasks Overview** widget shows **Completed**, **Time logged**, **Total earned**, and **Total refunded** for the selected period. In Time Tracker 5.3.1 and later, **Time logged** replaces the earlier **Billed hours** label and is the rounded time of completed tasks, including unbilled ones. Hover over a value's trend icon to see the metric with its value for this period and the previous period, for example `Time logged: 03:15:00 this period, 00:30:00 previous period.` Users without the **View billing** permission see only **Completed** and **Time logged**.
 
 ## Database Health Check
 
@@ -158,9 +160,15 @@ Time Tracker 5.2 and later supply their tables and their expected column definit
 
 Run this check when tasks, buckets, or timer durations fail to load or save, or when MainWP Support asks for a system report. See [Database Health Check](/dashboard/overview/mainwp-database-health-check) for interpreting the results and preparing a support report. These checks report the Dashboard database structure. They do not repair tables, restore tracked time, or check Child Site databases.
 
+## Staff Access and Billing
+
+In Time Tracker 5.3 and later, the **Tasks**, **Buckets**, **Settings**, reports, and widgets show records and controls allowed by the user's role and site access. A staff member can work on a shared client's tasks for their assigned sites. Task and bucket actions still require the corresponding Time Tracker permissions.
+
+**View billing** shows rates, amounts, and payment status. To change billing values, grant both **View billing** and **Manage billing**. A staff member can edit allowed task details without changing billing values when the billing fields are unavailable.
+
 ## Time Tracker REST API
 
-The Time Tracker extension supports REST API for integration with the MainWP Browser Extension, allowing for seamless time tracking and management across platforms. All MainWP REST API calls, including full documentation and examples, are now publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Version 1 registers routes under `wp-json/mainwp/v1/time-tracker/...` when the MainWP REST API is enabled. Version 2 registers routes under `wp-json/mainwp/v2/time-tracker/...` for tasks, settings, clients, sites, and buckets. For authentication and key management, see [REST API Overview](/api-reference/rest-api/overview).
+The Time Tracker extension supports REST API for integration with the MainWP Browser Extension, allowing for seamless time tracking and management across platforms. All MainWP REST API calls, including full documentation and examples, are now publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Version 1 registers routes under `wp-json/mainwp/v1/time-tracker/...` when the MainWP REST API is enabled. Version 2 registers routes under `wp-json/mainwp/v2/time-tracker/...` for tasks, settings, clients, sites, and buckets. For REST v2 access and billing rules, see [Time Tracker REST endpoints](/api-reference/rest-api/extensions#time-tracker).
 
 ---
 
@@ -168,7 +176,7 @@ The Time Tracker extension supports REST API for integration with the MainWP Bro
 
 Time Tracker 5.2 adds twelve abilities to the MainWP Abilities API. Use them to list, create, edit, and archive tasks and buckets, start and pause timers, and complete tasks from scripts, AI agents, or the [MainWP MCP Server](/mcp-server/overview).
 
-Each ability requires Dashboard Abilities API access and the matching Time Tracker permission, such as **Track time** for timers or **Manage billing** for buckets and task completion. Requests also check access to the task's client and sites. Changes to tasks, buckets, and completion support a preview step before they're applied.
+Each ability requires Dashboard Abilities API access and the matching Time Tracker permissions. Timer actions and task completion require **Track time**. Creating or replacing buckets requires **Manage billing**. Requests also check access to the task's client and sites. Changes to tasks, buckets, and completion support a preview step before they're applied.
 
 See [Time Tracker Abilities](/api-reference/abilities-api/time-tracker) for inputs, examples, and error codes.
 

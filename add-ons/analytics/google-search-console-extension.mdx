@@ -231,6 +231,10 @@ When you upgrade to version 6.4, the add-on attempts to set existing valid Servi
 
 After correcting the file, go to **MainWP > Add-ons > Analytics > Google Search Console > Manage Properties** (`/wp-admin/admin.php?page=Extensions-Mainwp-Google-Search-Console-Extension&tab=accounts`) and click **Retry Refresh**. If the key is missing or invalid, [upload a valid JSON key](#option-b-connect-a-service-account-json-file) and check the connection again.
 
+If the permissions change again after you correct them, check whether your host resets file permissions automatically. On GridPane, add the absolute path of the stored JSON file to your Dashboard site's `custom.perms` file. Scope the exception to that single file. See [GridPane's custom permissions guide](https://gridpane.com/kb/custom-permissions-filter-setting-custom-file-permissions/).
+
+The exception makes GridPane skip that file during permission resets. Set the file mode to `0600` separately and make sure PHP can read it. If the file mode was the only issue, click **Retry Refresh** in **Manage Properties** to continue using the existing key and property assignments.
+
 ### JSON connection fails after updating to 6.3
 
 If **Refresh Data** shows "Data refresh connection fail." or previously assigned properties disappear from the selector after updating to 6.3, check the stored Service Account JSON file's permissions.
