@@ -26,7 +26,7 @@ addonType: extension
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="extension"
-  data-version="5.2.1"
+  data-version="5.3"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-team-control-extension/"
   data-owned-by="Jestart LLC"
@@ -369,7 +369,7 @@ If any users currently have that role, choose a replacement role for each user i
 
 ## Per-Staff Child Site Logins
 
-This section applies to Team Control builds that show **Child site logins** under a user on the **Dashboard Users** tab.
+Team Control 5.3 adds per-staff Child site logins. Team Control shows the **Child Site Logins** column on the **Dashboard Users** tab only on MainWP Dashboard 7.0 or later, including its release candidates. On older Dashboards, the column doesn't appear and every user keeps using the shared administrator.
 
 Without a mapping, every Dashboard user reaches a Child site as the shared administrator account the site was connected with. Team Control can map each staff member to their own WordPress account on Child sites. With a mapping in place:
 
@@ -397,8 +397,8 @@ Using the same username on every site lets one default username cover all of the
 </Step>
 <Step title="Open Team Control and go to the Dashboard Users tab">
 </Step>
-<Step title="Expand Child site logins under the staff member's username">
-The table lists only the Child sites that person can access.
+<Step title="Click Manage in the Child Site Logins column for the staff member">
+A modal opens with that person's settings. Its table lists only the Child sites that person can access. If they can't access any Child sites, the modal says that this user has no assigned child sites.
 </Step>
 <Step title="Enter the Default WordPress username on child sites">
 Every site set to **Use the default username** uses this account. If you leave it empty, that option reads **Use the default username (none set)** and those sites use the shared administrator.
@@ -414,7 +414,7 @@ Choose **Use a different username** and enter the account in the field that appe
 
 After you save, Team Control checks each site in the table once and shows the result with the date and time of the check, in your Dashboard site's date and time format. It looks for an account with that username; a partial match such as `jane2` for `jane` doesn't count. The check never blocks the save: the mapping is saved even when some sites report a problem.
 
-Each result describes the site at the time of the check. Nothing rechecks automatically, so an account deleted later still shows its old result. Click **Check Again** on a site to rerun its check, for example after you create a missing account. **Check Again** is unavailable while the form has unsaved changes.
+Each result describes the site at the time of the check. Nothing rechecks automatically, so an account deleted later still shows its old result. Click **Check Again** in a site's row to rerun its check, for example after you create a missing account. **Check Again** is unavailable while the form has unsaved changes.
 
 | Result | What it means | What to do |
 |---|---|---|
@@ -424,6 +424,12 @@ Each result describes the site at the time of the check. Nothing rechecks automa
 | **MainWP Child too old. Update it to run this check.** | The site runs a MainWP Child version without this feature. | Update MainWP Child on the site, then click **Check Again**. |
 | **Check failed** | The Dashboard couldn't complete the check. The cause follows the label, for example that the Child site did not respond. This doesn't mean the account is missing. | Fix the connection to the site, then click **Check Again**. |
 | **Uses the shared administrator** | The site is set to **Use the shared administrator**, or it uses the default and no default username is set. | Nothing. |
+
+### If the Saved Login Settings Can't Be Read
+
+If Team Control can't read a staff member's saved login settings, it blocks that person's access to Child sites instead of falling back to the shared administrator. **Go to WP Admin**, syncs, and updates they start stop with this message: "Child site access is blocked because the saved login settings could not be read. Ask a Team Control owner to review and save this user’s Child Site Logins."
+
+To restore access, a Team Control owner opens **Manage** for that user. The modal shows a warning and hides **Check Again**. Review the default username and each site's choice, then click **Save**. Team Control saves the settings and runs the setup check again.
 
 ### Sites with an Older MainWP Child
 
@@ -437,7 +443,7 @@ A site running an older MainWP Child can fall back to the shared administrator i
 
 ## Team Control Abilities
 
-Team Control 5.2 registers 12 abilities in the `mainwp-team-control` category. Builds with Child login mapping add a thirteenth. They let an authenticated owner list available permissions, read and manage roles and users, update user notes, and reconcile roles that need recovery. These abilities require the WordPress Abilities API and MainWP Dashboard's abilities integration.
+Team Control 5.2 registers 12 abilities in the `mainwp-team-control` category. Team Control 5.3 adds a thirteenth on MainWP Dashboard 7.0 or later, for Child site logins. They let an authenticated owner list available permissions, read and manage roles and users, update user notes, and reconcile roles that need recovery. These abilities require the WordPress Abilities API and MainWP Dashboard's abilities integration.
 
 Management access remains restricted to registered owners. Assigning **Use MainWP abilities and MCP** to a custom role does not authorize its users to manage Team Control.
 
@@ -462,7 +468,7 @@ On MainWP Dashboard 7.0 or later, including compatible 7.0 release candidates, w
 | `request_ref` | A UUID for this replacement. Reuse it for the preview and confirmation of the same request. |
 | `dry_run`, `confirm`, `preview_token` | For preview, send `true`, `false`, and `null` respectively. For confirmation, send `false`, `true`, and the token returned by the preview, with the same mapping inputs. |
 
-The confirmed response reports `mode: "completed"`, the user reference, and the new mapping revision. If the mapping changes after the preview, read it again and start a new preview. To check whether the mapped account exists and is an administrator, use **Check Again** under [Child site logins](#read-the-setup-check).
+The confirmed response reports `mode: "completed"`, the user reference, and the new mapping revision. If the mapping changes after the preview, read it again and start a new preview. To check whether the mapped account exists and is an administrator, use **Check Again** in the [Child Site Logins](#read-the-setup-check) modal.
 
 ## Related Resources
 
