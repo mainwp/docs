@@ -16,6 +16,7 @@ Dashboard Insights uses this same data source to provide analytics summaries, wh
 - Where to access Network Activity and its shared settings page
 - Where the Network Activity widget appears
 - How to filter activity by source, site, event, date, and user context
+- How to keep AI agent changes separate from your team's
 - How to dismiss events with required confirmation
 - How to configure logging, auto-archiving, and retention
 - How to view only Non-MainWP Changes
@@ -104,6 +105,17 @@ Filter selections are saved for your user account until you reset them.
 </Note>
 
 In MainWP Dashboard 6.5 and later, select **MainWP MCP** in the **Agent** filter to review actions recorded with that label. It identifies Application Password-authenticated requests to abilities in the `mainwp/` namespace, so direct API clients can also appear. Requests to abilities in other namespaces fall outside this classification. The **User** column shows the authenticated Dashboard user alongside **via MainWP MCP**. Combine this filter with a date range, site, or user, and save the selection as a segment to use it again. Choose **All Agents** to include activity from every agent.
+
+## Keep Agent Changes Separate From Your Team's
+
+Network Activity records the WordPress account a change was made with. It can't tell whether a person or an AI agent was using that account. If an agent signs in to WP Admin with a team member's username and password, its changes are recorded as that team member's.
+
+To keep agent changes attributable:
+
+- **Connect agents through MainWP.** Changes made through MainWP MCP Server are labeled **via MainWP MCP**, and you can select them with the **Agent** filter.
+- **Give an agent its own WordPress user when it has to work on a child site directly.** Use the lowest role that covers the work. Its changes then appear under that user, and you can remove its access without affecting anyone else.
+- **Create a separate Application Password for each tool.** Name it after the tool, so you can revoke one tool's access without breaking the others.
+- **Don't share a team member's login with an agent.** Once its changes are recorded under that person's name, Network Activity can't separate them later.
 
 ---
 
