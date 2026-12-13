@@ -60,7 +60,7 @@ The [per-user ownership rules](/api-reference/rest-api/overview#permission-scope
 | POST, PUT, PATCH | `/sites/{id_or_domain}/check` | Run check for one site | `id_or_domain` |
 | DELETE | `/sites/{id_or_domain}/remove` | Remove site from Dashboard | `id_or_domain` |
 
-`non-mainwp-changes` returns changes made outside MainWP when `source` is omitted or `wpadmin`. `dashboard` returns Dashboard rows and `all` returns every row. Any other value returns an empty list. In MainWP Dashboard 7.0 and later, any `source` other than `wpadmin` also needs the Team Control **Manage Insights Actions** right, because those rows include Dashboard and AI agent activity. A key whose user lacks it gets a `403` response with the code `mainwp_insufficient_right`. Administrators are not affected.
+`non-mainwp-changes` returns changes made outside MainWP when `source` is omitted or `wpadmin`. `dashboard` returns Dashboard rows and `all` returns every row. Any other value returns no rows. `dashboard` leaves out AI agent rows; `all` includes them. Every request needs the Team Control **Access Insights Dashboard** or **Access Site Overview** right. In MainWP Dashboard 7.0 and later, any `source` other than `wpadmin` also needs **Manage Insights Actions**. A key whose user lacks a required right gets a `403` response with the code `mainwp_insufficient_right`. Administrators are not affected.
 
 ### Site Relationship Routes
 

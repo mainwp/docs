@@ -7565,8 +7565,8 @@ paths:
         - name: source
           in: query
           description: Which changes to list. `wpadmin` lists changes made outside MainWP, `dashboard` lists Dashboard
-            rows, and `all` lists every row. Any other value returns an empty list. In MainWP Dashboard 7.0 and later,
-            values other than `wpadmin` need the Team Control Manage Insights Actions right.
+            rows without AI agent rows, and `all` lists every row. Any other value returns no rows. In MainWP Dashboard
+            7.0 and later, values other than `wpadmin` need the Team Control Manage Insights Actions right.
           required: false
           schema:
             type: string
@@ -7623,8 +7623,8 @@ paths:
               schema:
                 $ref: '#/components/schemas/Error'
         '403':
-          description: The key's user lacks the Manage Insights Actions right needed for a `source` other than `wpadmin`
-            (code `mainwp_insufficient_right`).
+          description: The key's user lacks Access Insights Dashboard or Access Site Overview, or lacks Manage Insights
+            Actions for a `source` other than `wpadmin` (code `mainwp_insufficient_right`).
           content:
             application/json:
               schema:
