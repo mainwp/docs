@@ -7564,10 +7564,17 @@ paths:
             default: view
         - name: source
           in: query
-          description: Limit the list to one change source.
+          description: Which changes to list. `wpadmin` lists changes made outside MainWP, `dashboard` lists Dashboard
+            rows, and `all` lists every row. Any other value returns an empty list. In MainWP Dashboard 7.0 and later,
+            values other than `wpadmin` need the Team Control Manage Insights Actions right.
           required: false
           schema:
             type: string
+            enum:
+              - wpadmin
+              - dashboard
+              - all
+            default: wpadmin
         - name: actions
           in: query
           description: Comma separated actions to include.
@@ -7611,6 +7618,13 @@ paths:
         '401':
           description: The API key is missing, malformed, or disabled, or does not carry the permission this method
             needs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: The key's user lacks the Manage Insights Actions right needed for a `source` other than `wpadmin`
+            (code `mainwp_insufficient_right`).
           content:
             application/json:
               schema:

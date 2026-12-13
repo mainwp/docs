@@ -52,13 +52,15 @@ The [per-user ownership rules](/api-reference/rest-api/overview#permission-scope
 | POST, PUT, PATCH | `/sites/{id_or_domain}/themes/activate` | Activate a theme | `slug` |
 | DELETE | `/sites/{id_or_domain}/themes/delete` | Delete theme(s) | `slug` |
 | GET | `/sites/{id_or_domain}/themes/abandoned` | List abandoned themes | Standard list filters |
-| GET | `/sites/{id_or_domain}/non-mainwp-changes` | Show external/non-MainWP changes | `id_or_domain`, optional `source`, `actions`, `contexts`, `total_count`, `page`, `per_page` |
+| GET | `/sites/{id_or_domain}/non-mainwp-changes` | Show external/non-MainWP changes | `id_or_domain`, optional `source` (`wpadmin`, `dashboard`, or `all`), `actions`, `contexts`, `total_count`, `page`, `per_page` |
 | POST, PUT, PATCH | `/sites/{id_or_domain}/reconnect` | Reconnect one site | `id_or_domain` |
 | POST, PUT, PATCH | `/sites/{id_or_domain}/disconnect` | Disconnect one site | `id_or_domain` |
 | POST, PUT, PATCH | `/sites/{id_or_domain}/suspend` | Suspend one site | `id_or_domain` |
 | POST, PUT, PATCH | `/sites/{id_or_domain}/unsuspend` | Unsuspend one site | `id_or_domain` |
 | POST, PUT, PATCH | `/sites/{id_or_domain}/check` | Run check for one site | `id_or_domain` |
 | DELETE | `/sites/{id_or_domain}/remove` | Remove site from Dashboard | `id_or_domain` |
+
+`non-mainwp-changes` returns changes made outside MainWP when `source` is omitted or `wpadmin`. `dashboard` returns Dashboard rows and `all` returns every row. Any other value returns an empty list. In MainWP Dashboard 7.0 and later, any `source` other than `wpadmin` also needs the Team Control **Manage Insights Actions** right, because those rows include Dashboard and AI agent activity. A key whose user lacks it gets a `403` response with the code `mainwp_insufficient_right`. Administrators are not affected.
 
 ### Site Relationship Routes
 
