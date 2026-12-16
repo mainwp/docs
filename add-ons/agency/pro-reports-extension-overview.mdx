@@ -275,6 +275,32 @@ Automation clients can [read a run and its per-site deliveries](/api-reference/a
 
 Keep WordPress cron or your existing server cron runner working so queued generation and delivery can continue. Background report tasks appear in your Dashboard's cron schedule list.
 
+### Review Scheduled Delivery Results
+
+A recurring report sends once per scheduled period. If a period is interrupted or overlaps another run, Pro Reports continues only with the sites that have not received the report yet. Sites that already received the report for that period do not get it again.
+
+On **MainWP Dashboard > Add-ons > Pro Reports > Reports**, the **Last Sent** column shows how many sites ended each period with each result:
+
+| Result | Meaning |
+|--------|---------|
+| Success | The report was generated and handed to the mail system |
+| Send failed | The mail system rejected the message |
+| Delivery uncertain | Sending started, but the outcome was not recorded |
+| Generate failed | The report content could not be generated |
+| Generating | Report generation stopped before it finished |
+| Missing email | The recipient email is missing or invalid |
+| Retry limit reached | Pro Reports stopped retrying the site for this period |
+| Disabled | Sending was disabled for the site |
+| Skipped | Sending was skipped for the site |
+
+The counts include only sites you have access to.
+
+When a finished period has problems, the Reports page shows a **Scheduled reports that need attention** notice. Each line names the report, the site ID, and what went wrong. If delivery progress could not be recorded safely, the notice says the report stopped instead. Fix the cause, such as a missing recipient email, before the next scheduled period.
+
+For **Delivery uncertain** results or stopped reports, check your mail log before resending, because the client may already have the report. To resend a missed period manually, follow [How to send a missed recurring Pro Report](/add-ons/agency/how-to-send-a-missed-recurring-pro-report).
+
+Click **Dismiss** to hide the notice. Dismissing applies only to your user account and only to the problems currently listed. The notice appears again if the results for that period change or a later period has problems.
+
 ### Review Existing Reports After an Update
 
 Existing report templates, sharing, and schedules are retained. An older report can still use the editor and its schedule without appearing in the Abilities definition list. Saving or scheduling it explicitly can create its automation definition.
