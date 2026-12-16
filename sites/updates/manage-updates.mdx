@@ -608,10 +608,10 @@ The hold also applies to updates requested through the Abilities API, MCP, and R
 
 After an automatic update run finishes, MainWP Dashboard sends an **Auto Updates Email**. The email is processed in the background, so it may arrive after the updates finish.
 
-What the email contains depends on **Safe Updates: check sites before and after automatic updates** in **MainWP Settings > General Settings > Updates Settings**:
+What the email contains depends on **Check sites before and after automatic updates** under the **Safe Updates** heading in **MainWP Settings > General Settings**:
 
-- **On** (the default in MainWP Dashboard X): each automatic update pass records at most one Safe Updates run for the sites it updates, and the email for that run uses the Safe Updates summary. A pass with nothing eligible to update creates no run and sends no email. It includes failed and skipped sites with their reasons, each site's items, and a link to the run with the full check results. See [Safe Updates](/sites/updates/does-mainwp-have-safe-updates#summary-email).
-- **Off**: the email summarizes successful updates only, grouped by child site. It is not a complete report of failed or skipped updates, and no summary is sent when the run has no successful updates to report.
+- **On**: each automatic update pass records at most one Safe Updates run for the sites it updates, and the email for that run uses the Safe Updates summary. A pass with nothing eligible to update creates no run and sends no email. It includes failed and skipped sites with their reasons, each site's items, and a link to the run with the full check results. See [Safe Updates](/sites/updates/does-mainwp-have-safe-updates#summary-email).
+- **Off** (the default): the email summarizes successful updates only, grouped by child site. It is not a complete report of failed or skipped updates, and no summary is sent when the run has no successful updates to report.
 
 Auto Updates Email is separate from Daily Digest and does not wait for the next digest.
 
@@ -629,7 +629,7 @@ See [Email Settings](/sites/management/mainwp-dashboard-settings#manage-email-no
 
 ## Safe Updates / Rollback
 
-Click **Safe Update** on an update tab of the Updates page, or use **Safe Update Everything** in Manage Sites, to update with checks. MainWP checks each site, backs it up first when your settings require it, applies the updates, and checks the site again. When a check fails after the update, you can roll a plugin or theme back to its previous version from the run page, or let MainWP find which update caused the failure. See [Safe Updates](/sites/updates/does-mainwp-have-safe-updates) for the full guide.
+Click **Safe Update All** (or **Safe Update Selected** when rows are ticked) on an update tab of the Updates page, or use **Safe Update Everything** in Manage Sites, to update with checks. MainWP checks each site, backs it up first when your settings require it, applies the updates, and checks the site again. When a check fails after the update, you can roll a plugin or theme back to its previous version from the run page, or let MainWP find which update caused the failure. See [Safe Updates](/sites/updates/does-mainwp-have-safe-updates) for the full guide.
 
 ### How Rollback Works
 
@@ -659,7 +659,7 @@ For an item Safe Updates cannot roll back, you can install an earlier version yo
 - [ ] Theme updates work for individual and bulk operations
 - [ ] Auto updates are configured for trusted items
 - [ ] Ignored updates no longer appear in update lists
-- [ ] **Safe Update** starts a run and the run page lists each site with a result
+- [ ] **Safe Update All** starts a run and the run page lists each site with a result
 - [ ] **Roll back** is offered for updated plugins and themes that have a kept copy, on sites with MainWP Child X and WordPress 6.3 or later
 
 ---
