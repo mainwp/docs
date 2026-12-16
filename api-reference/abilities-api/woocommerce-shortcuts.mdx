@@ -18,12 +18,14 @@ WooCommerce Shortcuts 5.1 registers one read-only ability in the `mainwp-woocomm
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` example below
 - WooCommerce Shortcuts 5.1 or later, active in MainWP Dashboard
-- An authenticated user with `manage_options`
+- An authenticated WordPress user
 - Access to the WooCommerce Shortcuts Add-on, the selected site, and the **Jump to WP Admin** operation
 
 Team Control restrictions apply. The ability checks the same extension and Child site WordPress admin operation permissions used by the shortcut widget, as well as the user's allowed sites and permission for the exact selected site. Read-only access does not bypass those checks.
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
+
+In WooCommerce Shortcuts 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use this read for their authorized sites with the permissions above.
 
 ## Available Ability
 

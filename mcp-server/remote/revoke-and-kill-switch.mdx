@@ -5,52 +5,52 @@ description: >-
   End one AI app connection, all of yours or every connection on the Dashboard, and force remote AI connections off from wp-config.php or a plugin.
 ---
 
-You can end AI app connections at several levels, from one connection to the whole connector. All of them are in **MainWP > AI > MainWP MCP > Connect directly**, except the kill switch, which works without the panel.
+You can end AI app connections at several levels, from one connection to the whole connector. All of them are in **MainWP > AI > MainWP MCP > Connect an app**, except the kill switch, which works without the panel.
 
 ## Choose the right tool
 
 | You want to | Use | Who can |
 | --- | --- | --- |
 | End one connection or connection token | **Revoke** on its row | The connection's owner, or an administrator without Team Control limits |
-| Keep a connection but stop its changes | **Change to view only** on its row | The connection's owner |
-| End all of your own connections | **Disconnect all my AI apps** | Any user of the panel |
-| End every connection on the Dashboard | **Disconnect all AI apps** | Administrators without Team Control limits |
-| Stop remote connections and end them all | **Turn off and end every connection** | Administrators without Team Control limits |
+| Keep a connection but stop its changes | **View only** on its row, then **Change to View only** | The connection's owner |
+| End all of your own connections | **Disconnect… > My connections** | Any user of the panel |
+| End every connection on the Dashboard | **Disconnect… > Everyone's connections** | Administrators without Team Control limits |
+| Stop remote connections and end them all | The **Enable remote AI connections** switch, then **Turn off** | Administrators without Team Control limits |
 | Force the connector off without the panel, and restore it later | The `MAINWP_DISABLE_REMOTE_MCP` constant or the `mainwp_remote_mcp_force_disabled` filter | Whoever can edit `wp-config.php` or install a plugin |
 
 Ending a connection cancels its waiting approvals and Dashboard-managed background jobs. Extension-managed work stops only if the extension checks that the connection is still authorized before each dispatch. See [Queued and Deferred Work](/mcp-server/remote/extension-developers#queued-and-deferred-work).
 
 ## Revoke one connection
 
-Under **Connections**, click **Revoke** next to the connection. The panel confirms with "The connection was revoked. The app is signed out on its next request."
+Under **Connected apps**, click **Revoke** next to the connection, then **Revoke** again to confirm. The panel shows "Revoked. The app is signed out the next time it tries."
 
 You see and revoke your own connections and connection tokens. Administrators without Team Control limits see every user's connections and can revoke any of them, but they can't change another user's access or policy.
 
 The email you get for each new connection includes a link to the panel with that connection highlighted. The link only opens the panel; you still click **Revoke** to end it.
 
-To keep the connection but stop it from making changes, click **Change to view only**. The panel confirms with "This connection is now view only. Its next request uses the new access." Allowing changes again needs a new connection.
+To keep the connection but stop it from making changes, click **View only** on its row, then **Change to View only** to confirm. The panel shows "This connection is now view only, starting with its next request." Allowing changes again needs a new connection.
 
-## Disconnect all my AI apps
+## End your connections
 
-Click **Disconnect all my AI apps** below the connections table. Every connection and connection token you own ends, and the panel shows "All your AI app connections have ended." Other users' connections are untouched.
+Above the **Connected apps** table, open **Disconnect…**, choose **My connections** and confirm with **End my connections**. Every connection and connection token you own ends, and the panel shows "All your connections have ended." Other users' connections are untouched.
 
-## Disconnect all AI apps
+## End everyone's connections
 
-Administrators without Team Control limits also see **Disconnect all AI apps**. It replaces the Dashboard's signing secret, so every connection of every user ends at once. The panel shows "Every AI app connection on this Dashboard has ended."
+Administrators without Team Control limits also see **Everyone's connections** in the **Disconnect…** menu, confirmed with **End every connection**. It replaces the Dashboard's signing secret, so every connection of every user ends at once. The panel shows "Every connection on this Dashboard has ended."
 
 Apps on your computer and web apps stay set up. Their users sign in again and approve a new connection.
 
 ## Turn the connector off
 
-Click **Turn off and end every connection** in **Remote AI connections**. The panel shows "Remote AI connections are off, and every connection has ended." While it is off, AI apps cannot use the Dashboard's built-in remote connector. The local MCP server uses a separate Application Password and remains available; revoke that credential separately to end its access. Turning it back on doesn't restore the old connections; each app signs in again.
+Switch off **Enable remote AI connections** and confirm with **Turn off**. The panel shows "Remote AI connections are off, and every connection has ended." While it is off, AI apps cannot use the Dashboard's built-in remote connector. The local MCP server uses a separate Application Password and remains available; revoke that credential separately to end its access. Turning it back on doesn't restore the old connections; each app signs in again.
 
 If ending the connections doesn't fully complete, the panel shows "Remote AI connections are off. Ending every connection didn't fully complete; turn them off again to retry."
 
 ## Remove an app or a web app
 
-- **Apps on this computer**: **Remove** ends every user's connections through that app and deletes its registration. The app then shows "This app needs to be added again" when it tries to sign in. Removing an app is for administrators without Team Control limits, because other users may use the same registration.
-- **Web apps**: switching one off, **Reissue secret** and **Delete** each end every connection through that app. See [Open WebUI](/mcp-server/remote/connect-apps#open-webui).
-- **Cursor and Gemini CLI**: switching off the Cursor (`mainwp-cursor`) or Gemini CLI (`mainwp-gemini-cli`) row under **Which apps can connect** ends every connection that uses that client ID. Switching it back on doesn't restore them, so each app has to connect again.
+- **Apps that registered themselves**: **Remove** ends every user's connections through that app and deletes its registration. The app then shows "This app needs to be added again" when it tries to sign in. Removing an app is for administrators without Team Control limits, because other users may use the same registration.
+- **Web apps you added**: switching one off, **New secret** and **Delete** each end every connection through that app. See [Open WebUI](/mcp-server/remote/connect-apps#open-webui).
+- **Cursor and Gemini CLI**: switching off the Cursor (`mainwp-cursor`) or Gemini CLI (`mainwp-gemini-cli`) row in **Advanced > Allowed Apps** ends every connection that uses that client ID. Switching it back on doesn't restore them, so each app has to connect again.
 
 ## Connections that end on their own
 
@@ -99,4 +99,4 @@ Any return value other than `false` counts as off, so a filter that returns some
 
 The kill switch revokes nothing. Connections, tokens and the signing secret stay as they were and are unusable while it's on. Remove the constant or the filter, and the connector returns to the panel's setting with existing connections working again.
 
-If you also want every connection ended, for example because you think a token leaked, click **Disconnect all AI apps**. It stays available while the kill switch is on. **Turn off and end every connection** is hidden while the kill switch is on, so use it before you set the constant or filter.
+If you also want every connection ended, for example because you think a token leaked, use **Disconnect… > Everyone's connections**. It stays available while the kill switch is on. The **Enable remote AI connections** switch is disabled while the kill switch is on, so turn the connector off before you set the constant or filter.

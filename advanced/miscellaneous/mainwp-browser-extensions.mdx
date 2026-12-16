@@ -86,7 +86,7 @@ In MainWP Dashboard, go to **MainWP > API Access > Add API Keys**.
 <Step title="Create the API key">
 Enter an API key name, such as `Browser Extension`, and keep the key enabled.
 
-For update and Cost Tracker monitoring, **Read** permission is enough. If you want to start, pause, stop, or create Time Tracker tasks from the extension, also enable the write-capable permission option, currently labeled **Write & Delete** for v2 keys.
+Use **Read** permission for update monitoring. For cost monitoring, check the [Cost Tracker access requirements](#cost-tracker) for your extension build. If you want to start, pause, stop, or create Time Tracker tasks from the extension, also enable the write-capable permission option, currently labeled **Write & Delete** for v2 keys.
 </Step>
 
 <Step title="Copy the Bearer token">
@@ -180,7 +180,7 @@ The Cost Tracker view summarizes costs across your portfolio:
 License alerts use two thresholds. Licenses inside seven days are urgent. Licenses inside thirty days are warnings. Cost data refreshes daily in the background and is cached locally in the browser.
 
 <Note>
-Cost Tracker requires the [Cost Tracker](/clients/cost-tracker) feature to be available in MainWP Dashboard. If the required endpoint is unavailable, the browser extension shows an unavailable message for Cost Tracker.
+Cost Tracker requires the [Cost Tracker](/clients/cost-tracker) feature to be available in your MainWP Dashboard. Chrome extension 3.0.0 checks the [Cost Tracker settings endpoint](/api-reference/rest-api/settings#cost-tracker-settings) first. If your key can read costs but cannot read those settings, this build may show Cost Tracker as unavailable. Chrome builds that check the [cost list endpoint](/api-reference/rest-api/costs#route-matrix) can show Cost Tracker with a key that can read costs alone.
 </Note>
 
 ---

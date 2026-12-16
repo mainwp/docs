@@ -153,9 +153,15 @@ Time Tracker 5.2 and later supply their tables and their expected column definit
 
 Run this check when tasks, buckets, or timer durations fail to load or save, or when MainWP Support asks for a system report. See [Database Health Check](/dashboard/overview/mainwp-database-health-check) for interpreting the results and preparing a support report. These checks report the Dashboard database structure. They do not repair tables, restore tracked time, or check Child Site databases.
 
+## Staff Access and Billing
+
+In Time Tracker 5.3 and later, the **Tasks**, **Buckets**, **Settings**, reports, and widgets show records and controls allowed by the user's role and site access. A staff member can work on a shared client's tasks for their assigned sites. Task and bucket actions still require the corresponding Time Tracker permissions.
+
+**View billing** shows rates, amounts, and payment status. To change billing values, grant both **View billing** and **Manage billing**. A staff member can edit allowed task details without changing billing values when the billing fields are unavailable.
+
 ## Time Tracker REST API
 
-The Time Tracker extension supports REST API for integration with the MainWP Browser Extension, allowing for seamless time tracking and management across platforms. All MainWP REST API calls, including full documentation and examples, are now publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Version 1 registers routes under `wp-json/mainwp/v1/time-tracker/...` when the MainWP REST API is enabled. Version 2 registers routes under `wp-json/mainwp/v2/time-tracker/...` for tasks, settings, clients, sites, and buckets. For authentication and key management, see [REST API Overview](/api-reference/rest-api/overview).
+The Time Tracker extension supports REST API for integration with the MainWP Browser Extension, allowing for seamless time tracking and management across platforms. All MainWP REST API calls, including full documentation and examples, are now publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Version 1 registers routes under `wp-json/mainwp/v1/time-tracker/...` when the MainWP REST API is enabled. Version 2 registers routes under `wp-json/mainwp/v2/time-tracker/...` for tasks, settings, clients, sites, and buckets. For REST v2 access and billing rules, see [Time Tracker REST endpoints](/api-reference/rest-api/extensions#time-tracker).
 
 ---
 
@@ -163,7 +169,7 @@ The Time Tracker extension supports REST API for integration with the MainWP Bro
 
 Time Tracker 5.2 adds twelve abilities to the MainWP Abilities API. Use them to list, create, edit, and archive tasks and buckets, start and pause timers, and complete tasks from scripts, AI agents, or the [MainWP MCP Server](/mcp-server/overview).
 
-Each ability requires Dashboard Abilities API access and the matching Time Tracker permission, such as **Track time** for timers or **Manage billing** for buckets and task completion. Requests also check access to the task's client and sites. Changes to tasks, buckets, and completion support a preview step before they're applied.
+Each ability requires Dashboard Abilities API access and the matching Time Tracker permissions. Timer actions and task completion require **Track time**. Creating or replacing buckets requires **Manage billing**. Requests also check access to the task's client and sites. Changes to tasks, buckets, and completion support a preview step before they're applied.
 
 See [Time Tracker Abilities](/api-reference/abilities-api/time-tracker) for inputs, examples, and error codes.
 

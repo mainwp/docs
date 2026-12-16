@@ -19,12 +19,14 @@ MainWP Cache Control 5.3 registers eight abilities in the `mainwp-cache-control`
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - Cache Control 5.3 or later, active on MainWP Dashboard
-- An authenticated WordPress user with `manage_options`, access to Cache Control, and access to the target sites
+- An authenticated WordPress user with access to Cache Control and access to the target sites
 - A configured cache plugin or Cloudflare integration on each site you want to purge
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Team Control permissions also apply. Status and purge-outcome reads require `see_server_information`; global settings and credential validation require `manage_dashboard_settings`; site policy changes and purges require `edit_sites`. Site-specific calls also check access to that site, and the status list omits sites the user cannot access.
+
+In Cache Control 5.4 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can read and list site cache status, set site policy, purge a site's cache, and read the last purge outcome. Global configuration, global policy changes, and Cloudflare credential validation require an administrator when you use an Application Password or a Dashboard session.
 
 ## Available Abilities
 
@@ -232,8 +234,10 @@ Legacy credentials awaiting migration can return `malformed` here. Review and sa
 This requests a purge using the configuration already applied on MainWP Child. It does not first sync newly saved Dashboard settings.
 
 <Warning>
-This call starts a real cache purge immediately. It accepts only `site_id`; there is no `dry_run` or `confirm` parameter. Although marked destructive, it uses POST because it is not marked idempotent.
+This call starts a real cache purge immediately. It accepts only `site_id` and has no `dry_run` or `confirm` parameter.
 </Warning>
+
+Starting with Cache Control 5.3.3, the ability is classified as a non-destructive write (`readonly: false`, `destructive: false`, `idempotent: false`). It still uses POST. Earlier builds classified it as destructive.
 
 ```bash
 curl -X POST -u 'USERNAME:APPLICATION_PASSWORD' \

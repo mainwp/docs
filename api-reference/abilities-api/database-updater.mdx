@@ -25,7 +25,7 @@ Use them to check which supported plugins on a child site have a pending databas
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
-Team Control permissions also apply. Every call checks access to the extension, the `update_plugins` right, and access to the requested site. Application Password and session authentication require `manage_options`. A permitted MainWP REST API key with explicit Team Control site grants can use the scoped-key path without that broad capability.
+Team Control permissions also apply. Every call checks access to the extension, the `update_plugins` right, and access to the requested site. In Database Updater 5.3 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use all three abilities for their authorized sites with an Application Password or a Dashboard session. The scoped REST API key path still requires a permitted key with explicit site grants.
 
 ## Available Abilities
 

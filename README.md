@@ -54,7 +54,7 @@ mint dev
 ## Resources
 
 - [MainWP Website](https://mainwp.com/)
-- [MainWP Support](https://mainwp.com/support/)
+- [MainWP Support](https://mainwp.com/mainwp-support/)
 
 ### Mintlify Platform
 

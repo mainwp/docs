@@ -155,7 +155,7 @@ With an Abilities-enabled White Label release, you can read general settings and
 - `mainwp/get-white-label-settings-v1` returns general flags and the accessible override count.
 - `mainwp/list-white-label-sites-v1` returns stored per-site flags, override status, and pagination.
 
-Both require an authenticated Dashboard administrator with `manage_options` and access to White Label. Team Control site restrictions apply. They do not save settings or contact Child sites, and they omit support emails, messages, custom CSS, image URLs, and credentials. See [White Label Abilities](/api-reference/abilities-api/white-label) for permissions, parameters, and response fields.
+Both require access to White Label. In White Label 5.2 and later, staff with the Team Control abilities permission can list sites they can access. The general settings ability requires `manage_options`. They do not save settings or contact Child sites, and they omit support emails, messages, custom CSS, image URLs, and credentials. See [White Label Abilities](/api-reference/abilities-api/white-label) for permissions, parameters, and response fields.
 
 ## WordPress Options
 

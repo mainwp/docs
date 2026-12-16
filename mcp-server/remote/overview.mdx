@@ -25,12 +25,12 @@ Both can be used side by side. If your app can't connect remotely, the local ser
 
 ## Requirements
 
-- **MainWP Dashboard 6.5 or later.** Earlier versions do not have the **Connect an app** view on the MainWP MCP page.
+- **MainWP Dashboard 6.5 or later.** Find **Connect an app** on the **MainWP MCP** page.
 - **HTTPS site address.** The Dashboard's site address must start with `https://`. With an `http://` address the connector can't be turned on.
 - **PHP 8.3 or newer**, as required by MainWP Dashboard 6.5.
 - **WordPress 6.9 or newer.** The connector uses the WordPress Abilities API.
 - **The activity log turned on.** AI apps can only make changes, or use tools MainWP hasn't reviewed, while each call is recorded, so the connector can't be turned on until **Enable Network Activity logging** is on under **MainWP Settings > Network Activity Settings**. If you turn the log off later, the Dashboard refuses those calls until you turn it back on. The read tools MainWP has reviewed keep running, but they aren't recorded while the log is off.
-- **An administrator account.** Managing the panel and connecting an app both need the `manage_options` capability. Turning the connector on or off, and the switches under **Tools** and **Which apps can connect**, also need an administrator without Team Control limits.
+- **An administrator account.** Managing the panel and connecting an app both need the `manage_options` capability. Turning the connector on or off, and the switches on the **Allowed Tools** and **Allowed Apps** tabs under **Advanced**, also need an administrator without Team Control limits.
 - **A web server that passes two addresses to WordPress:** `/.well-known/oauth-authorization-server` and `/.well-known/openid-configuration`. Apps read them to learn how to sign in. The self-test checks this for you.
 
 Port 443 is the safe choice. If your site address uses another port, the self-test warns that remote AI apps may not reach it.
@@ -95,7 +95,7 @@ After the app's first sign-in completes, you get an email titled "New AI app con
 
 **The app acts as you.** Each connection belongs to the user who approved it. The app gets your WordPress permissions and your Team Control limits, never more. If you lose the `manage_options` capability, change your password or are deleted, your connections end.
 
-**You choose the access.** **View only** lets the app read data and list tools. **View and make changes** also lets it call tools that change sites, each one through an approval tier. You can change a connection to view only in the panel at any time. Allowing changes again needs a new connection.
+**You choose the access.** **View only** lets the app read data and list tools. **View and change** also lets it call tools that change sites, each one through an approval tier. You can change a connection to view only in the panel at any time. Allowing changes again needs a new connection.
 
 **The Dashboard enforces approvals.** Every tool has a tier. **Read** and **Write** tools run directly. A **Confirm** tool runs only after a confirmation in the chat that is bound to a preview. A **Dashboard** tool waits until you approve it on a page of your Dashboard, signed in as yourself.
 
