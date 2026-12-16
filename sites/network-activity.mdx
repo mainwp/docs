@@ -147,7 +147,7 @@ The **Actor** column classifies each change. It shows how the change was made an
 
 | Actor | Meaning |
 |---|---|
-| **Human** | A change made with a signed-in account and no AI attribution, in the Dashboard or in WP Admin on the site. Scheduled WP-Cron tasks also show as **Human** |
+| **Human** | A change made with a signed-in account and no AI attribution, in the Dashboard or in WP Admin on the site. Scheduled WP-Cron tasks also show as **Human**, except when they finish work an AI tool started, such as a queued sync or a safety backup |
 | **AI** with a provider, such as **AI · Claude** | An AI tool working through MainWP MCP Server, a remote MCP connection, the MainWP AI Assistant, or an Agent Bridge request. The AI tool, such as Claude Code, appears below. The AI app reports the provider and tool names itself, so they are not verified. The model appears in brackets when it was recorded |
 | **App password** | The change reached the site through the REST API with an application password |
 | **Command line** | The change was made with WP-CLI on the site's server |
