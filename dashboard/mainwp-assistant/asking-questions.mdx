@@ -120,7 +120,7 @@ Some actions, such as updates across many sites, run as batch jobs on the Dashbo
 
 ### Step Limit
 
-Sites mode works through a request in steps, up to 20 for one answer. If a request needs more, the answer starts with "The Assistant reached its step limit before finishing this request." It lists the actions that already ran under **Completed actions**, and the ones it would take next under **Next proposed actions**.
+Sites mode works through a request in steps, up to 20 for one answer. If a request needs more, the answer starts with "The Assistant reached its step limit before finishing this request." It lists the actions that already ran under **Completed actions**, or says "No actions were completed." Then it gives the results so far and what is left to do.
 
 Click **Continue** under that answer to pick up where it stopped. The Assistant sends "Continue the unfinished request." as your next message, and any change it proposes still asks for your approval. With conversation history turned off, there is no **Continue**, and the chat says that the Assistant stopped before finishing the request.
 
