@@ -84,7 +84,7 @@ To change the key later, click **Replace key**. If the site already sets a Googl
 
 ### Option 2: Use Another Provider
 
-Click **Manage AI Connectors** to open **Settings > Connectors** in WP Admin. While no AI provider has a key in Connectors, **AI Access Policies** also shows the link **Add an AI provider key in Settings → Connectors.** Install the provider's plugin, such as one for OpenAI or Anthropic, and add its API key there. Return to **AI Connection** and check that **Sites mode** reads **Ready**.
+Click **Manage AI Connectors** to open **Settings > Connectors** in WP Admin. While no AI provider has a key in Connectors and you have no connected ChatGPT plan, **AI Access Policies** also shows the link **Add an AI provider key in Settings → Connectors.** Install the provider's plugin, such as one for OpenAI or Anthropic, and add its API key there. Return to **AI Connection** and check that **Sites mode** reads **Ready**.
 
 ### Preferred Model
 
@@ -121,7 +121,7 @@ Sites mode costs depend on your AI provider's prices. The Assistant estimates sp
 
 | Setting | Default | What it does |
 |---|---|---|
-| **Approximate daily AI spend limit (USD)** | $2.00 | A Dashboard-wide cap. When the day's estimated spend reaches it, Sites mode requests are blocked until the next day. Set `0` for no limit. |
+| **Approximate daily AI spend limit (USD)** | $2.00 | A Dashboard-wide cap. When the day's estimated spend reaches it, Sites mode requests that use an API key are blocked until the next day. Set `0` for no limit. |
 | **Approximate per-user daily AI spend limit (USD)** | $0.00 (no limit) | A cap for each user on top of the Dashboard-wide limit, so one user can't spend the whole budget |
 
 Under each field, the page shows about how much was used today, for example "About $0.40 of $2.00 used today. MainWP estimates this from token counts and published prices. It may count higher than your provider bills." If a request used a model MainWP has no price for, the page also says how many such requests ran today.
