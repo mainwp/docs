@@ -22,11 +22,11 @@ Safe Updates is part of MainWP Dashboard and needs no add-on. The plain update b
 
 - MainWP Dashboard 7.0 or later
 - A Dashboard administrator account, or a Team Control user, with an update right for the item types you want to update (**Update Plugins**, **Update Themes**, **Update Translations**, or **Update WordPress**)
-- For rollback: child sites running WordPress 6.3 or later and MainWP Child X or later
+- For rollback: child sites running WordPress 6.3 or later and MainWP Child 7.0 or later
 - For a backup before updating: [Built-In Backups](/sites/backups/manage-backups) with **Require a backup before an update** turned on
 - For the Regression test check: the [Regression Testing](/add-ons/security/regression-testing-extension) add-on, version X or later, on a Dashboard running WordPress 6.9 or later
 
-Updates and site checks use the same requests as ordinary updates and work with current MainWP Child versions. Only rollback needs MainWP Child X.
+Updates and site checks use the same requests as ordinary updates and work with current MainWP Child versions. Only rollback needs MainWP Child 7.0.
 
 ---
 
@@ -270,7 +270,7 @@ When **Roll back** is not available, the item says why. Common reasons:
 
 | Reason | Meaning |
 |--------|---------|
-| **Needs MainWP Child X** | No copy was kept, for example because the child site runs an older MainWP Child |
+| **Needs MainWP Child 7.0** | No copy was kept, for example because the child site runs an older MainWP Child |
 | **Needs WordPress 6.3** | The child site runs WordPress older than 6.3 |
 | **Kept version expired** | More than 14 days have passed |
 | **Replaced by a later update** | The item was updated again after this run |
@@ -413,7 +413,7 @@ To undo database changes, which rollback cannot do, choose a snapshot and restor
 - [ ] **Safe Update All** appears on the Updates page update tabs
 - [ ] The preview shows the expected backup status for each site
 - [ ] A finished run lists each site with a result
-- [ ] **Roll back** is offered on updated plugins and themes that have a kept copy, on sites with MainWP Child X and WordPress 6.3 or later
+- [ ] **Roll back** is offered on updated plugins and themes that have a kept copy, on sites with MainWP Child 7.0 and WordPress 6.3 or later
 - [ ] Automatic update runs appear in the run list with the source **Automatic updates**
 
 ---
