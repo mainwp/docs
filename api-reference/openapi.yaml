@@ -7566,8 +7566,9 @@ paths:
           in: query
           description: Which source to list. `wpadmin` lists rows with the Outside MainWP source, `dashboard` lists rows
             with the Dashboard source (which can include actions by an AI tool through MainWP MCP Server), and `all`
-            lists rows from every source, including AI agent. Any other value returns no rows. In MainWP Dashboard 7.0
-            and later, values other than `wpadmin` need the Team Control Manage Insights Actions right.
+            lists rows from every source, including AI agent. An empty value lists the same rows as `wpadmin`. Any other
+            value returns no rows. In MainWP Dashboard 7.0 and later, values other than `wpadmin` need the Team Control
+            Manage Insights Actions right.
           required: false
           schema:
             type: string

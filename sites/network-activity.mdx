@@ -73,7 +73,7 @@ You can use the **Network Activity** widget in:
 
 Replace `<site-id>` with the child site ID.
 
-In MainWP Dashboard 7.0 and later, **View All Changes** on a site's **Overview** page opens Network Activity filtered to that site. On a client's **Overview** page, the link reads **View all changes for** followed by the client name and filters the page to that client.
+In MainWP Dashboard 7.0 and later, **View All Changes** on a site's **Overview** page opens Network Activity filtered to that site. The page opens only for users with the **Manage Insights Actions** right. On a client's **Overview** page, the link reads **View all changes for** followed by the client name and filters the page to that client.
 
 ## Understand Activity Sources
 
@@ -167,7 +167,7 @@ An Agent Bridge request records several rows, such as its approval and its outco
 
 Click the label on an Agent Bridge row other than the outcome, such as the approval, to list only that request's rows. The page shows **Showing one request.** and ignores your other filters while it does. Click **Show all activity** to return.
 
-Changes the child site records while it runs the request are matched to that request. They show the AI tool as the actor and **AI agent** as the source. The site's changes reach the Dashboard at the next sync.
+Changes the child site records while it runs the request are matched to that request. They show the AI tool as the actor and **AI agent** as the source. They reach the Dashboard when a site sync imports them. Sync leaves them out while **Non-MainWP changes data** is unchecked under **Select data to sync** in **Advanced Settings**, and a site with many new changes can take more than one sync.
 
 ## Open a row's details
 
@@ -206,7 +206,7 @@ These links open Network Activity with filters already set:
 - **View All Changes** in a site's **Network Activity** widget filters the page to that site and opens the first page of results.
 - **View changes** on a plugin row in **MainWP > Plugins > Manage Plugins** filters the page to that site and that plugin. A **Plugin** chip shows the plugin name; remove the chip to see all of the site's changes. The plugin filter matches the plugin's exact name, and **Export CSV** and **Dismiss all** follow it.
 
-These links don't change your saved filters. A link that names only sites you can't open shows no rows.
+These links don't change your saved filters. Network Activity opens only for users with **Manage Insights Actions**, even when the link shows in a widget. A link that names only sites you can't open shows no rows.
 
 ## Who can use Network Activity
 
@@ -226,7 +226,7 @@ Users who can open only some sites see only those sites' rows: on the page, in w
 
 Requires MainWP Dashboard 7.0 or later.
 
-`GET /wp-json/mainwp/v2/sites/{id_or_domain}/non-mainwp-changes` returns rows with the **Outside MainWP** source by default (`source=wpadmin`). `source=dashboard` returns rows with the **Dashboard** source, which can include actions by an AI tool through MainWP MCP Server, and `source=all` returns rows from every source, including **AI agent**. Every request needs **Access Insights Dashboard** or **Access Site Overview**. Any `source` other than `wpadmin` also needs **Manage Insights Actions**. A key whose user lacks a required right gets a `403` response with the code `mainwp_insufficient_right`. See [Sites Endpoints](/api-reference/rest-api/sites).
+`GET /wp-json/mainwp/v2/sites/{id_or_domain}/non-mainwp-changes` returns rows with the **Outside MainWP** source when `source` is omitted, empty, or `wpadmin`. `source=dashboard` returns rows with the **Dashboard** source, which can include actions by an AI tool through MainWP MCP Server, and `source=all` returns rows from every source, including **AI agent**. Every request needs **Access Insights Dashboard** or **Access Site Overview**. Any `source` other than `wpadmin` also needs **Manage Insights Actions**. A key whose user lacks a required right gets a `403` response with the code `mainwp_insufficient_right`. See [Sites Endpoints](/api-reference/rest-api/sites).
 
 ## Ask the AI Assistant or an MCP client about activity
 
@@ -288,7 +288,7 @@ Choose **Non-MainWP Changes** to show WP Admin-originated events only. In MainWP
 Go to **MainWP > Sites > Network Activity** (`admin.php?page=InsightsManage`).
 </Step>
 <Step title="Set source filter">
-In the **Source** filter, select **WP Admin**. In MainWP Dashboard 7.0 and later, select **Outside MainWP**, or click the **Outside MainWP** quick view above the table instead.
+In the **Source** filter, select **WP Admin**. In MainWP Dashboard 7.0 and later, select **Outside MainWP**. The **Outside MainWP** quick view above the table also lists these rows, but it applies on top of the **Source** filter, so it shows nothing while that filter is set to other sources only.
 </Step>
 <Step title="Apply the filter">
 Click **Filter** to show only Non-MainWP Changes.
