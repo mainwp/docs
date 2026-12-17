@@ -21,7 +21,7 @@ Use them when an AI assistant, the [MainWP MCP Server](/mcp-server/overview), or
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - The [Virusdie Integration](/add-ons/security/mainwp-virusdie-extension), active in MainWP Dashboard, in a version that includes Abilities support
-- An authenticated WordPress user with `manage_options` and access to the Virusdie Add-on
+- An authenticated WordPress user with access to the Virusdie Add-on
 - Access to the selected MainWP site for site-specific calls
 
 The abilities are registered only when the Dashboard provides the WordPress Abilities API and MainWP Abilities support. On older WordPress or Dashboard versions, the Add-on runs without them.
@@ -42,6 +42,8 @@ Every call checks the Dashboard's base Abilities permission and access to the Vi
 - `mainwp/list-virusdie-sites-v1` silently excludes sites you can't access. The `total` count reflects only accessible sites.
 - The three site-specific abilities check access to the requested `site_id` before reading any stored data.
 - `mainwp/get-virusdie-report-v1` also verifies that the report belongs to the requested site.
+
+In Virusdie 5.3 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use all four reads for sites they are allowed to access.
 
 ## Available Abilities
 
@@ -203,7 +205,7 @@ A report that doesn't exist, or that belongs to a different site, returns `mainw
 
 | Error code | HTTP status | Next step |
 |------------|-------------|-----------|
-| `mainwp_permission_denied` | 403 | Check that the user has Dashboard Abilities permission (`manage_options`) |
+| `mainwp_permission_denied` | 403 | Check Dashboard Abilities API permission and Virusdie Add-on access |
 | `mainwp_virusdie_access_denied` | 403 | Check that the Virusdie Add-on is active and the user has access to it |
 | `mainwp_access_denied` | 403 | Check that the user can access the requested site |
 | `mainwp_virusdie_not_found` | 404 | Verify the site ID, or list the site's reports to find a valid `report_id` |
