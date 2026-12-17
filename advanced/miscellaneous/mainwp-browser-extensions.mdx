@@ -22,6 +22,7 @@ The MainWP Browser Extension adds MainWP Dashboard visibility to your browser to
 - Requirements and installation options
 - How to connect the extension to MainWP Dashboard
 - How the Updates, Time Tracker, Cost Tracker, and Settings views work
+- What's different in [version 3.1](#browser-extension-3-1)
 - How to migrate from earlier extension versions
 - How to troubleshoot common connection problems
 
@@ -86,7 +87,7 @@ In MainWP Dashboard, go to **MainWP > API Access > Add API Keys**.
 <Step title="Create the API key">
 Enter an API key name, such as `Browser Extension`, and keep the key enabled.
 
-For update and Cost Tracker monitoring, **Read** permission is enough. If you want to start, pause, stop, or create Time Tracker tasks from the extension, also enable the write-capable permission option, currently labeled **Write & Delete** for v2 keys.
+Use **Read** permission for update monitoring. For cost monitoring, check the [Cost Tracker access requirements](#cost-tracker) for your extension build. If you want to start, pause, stop, or create Time Tracker tasks from the extension, also enable the write-capable permission option, currently labeled **Write & Delete** for v2 keys.
 </Step>
 
 <Step title="Copy the Bearer token">
@@ -117,6 +118,49 @@ Click **Connect Dashboard**. Chrome prompts you to grant the extension permissio
 On the **Connected Successfully!** screen, choose which data to sync: WordPress updates, plugin updates, theme updates, translation updates, and Non-MainWP changes. Choose a sync frequency and theme, then click **Start Monitoring**.
 </Step>
 </Steps>
+
+---
+
+## Browser Extension 3.1
+
+Check your installed version in **Settings > About**. This section applies to 3.1. The toolbar, Updates, Time Tracker, Cost Tracker, and Settings sections that follow describe 3.0.
+
+### Find updates, timers, and costs
+
+Open the extension and use the **Home**, **Updates**, **Time**, and **Costs** tabs. The gear in the header opens **Settings**, where preferences save as you change them. The timer strip stays under the header while a timer is running or paused.
+
+- **Home** shows summaries for updates, changes made outside MainWP, time tracked today, and monthly costs. Use **Start Quick Timer** to start a local timer when Time Tracker is available.
+- **Updates** lists pending updates. The **Outside MainWP** row opens the corresponding view in your Dashboard. In 3.0 this category is labeled **Non-MainWP Changes**.
+- **Time** shows tasks and paused timers. Use the timer strip to pause, resume, or stop the active timer.
+- **Costs** shows cost totals, license alerts, and the breakdown by category with site names.
+
+### Read the toolbar badge
+
+The badge shows the first applicable status.
+
+1. A connection error (`!`).
+2. The elapsed time for a running or paused timer.
+3. AI requests awaiting approval (for example, `!3`).
+4. The number of available updates (`99+` when the count exceeds 99).
+5. A dot for changes made outside MainWP.
+
+### Get AI approval and down-site alerts
+
+On a Dashboard that supports AI approvals, Dashboard administrators can see pending requests in **Home > AI approvals**. Click **Review in Dashboard** to open the request. The extension can also show the pending count on its badge and send a desktop notification.
+
+**Home** also lists sites the Dashboard reports as down. To control desktop alerts, open **Settings > Notifications** and select **AI requests waiting for approval** or **Sites go down**.
+
+### Recover a timer that is waiting to sync
+
+If a pause, resume, or stop cannot reach your Dashboard, the extension keeps the change and uses retry delays of 1, 5, 15, 60, and 240 minutes. Open **Time** and click **Retry** in the sync notice to try sooner. A manual retry leaves the scheduled retry allowance available.
+
+If a retried pause or stop records more than five extra minutes on the Dashboard, the extension can send a **Check Dashboard timer** notification with the extra time. Open the task in the Dashboard's [Time Tracker Logs](/add-ons/client/mainwp-time-tracker-extension#edit-a-task) and correct the recorded time. Also check the Dashboard entry if you restart a timer and see a warning that its previous stop was still waiting to sync.
+
+Discarding a paused Dashboard timer removes it from the popup. Any time already recorded stays on the Dashboard.
+
+### Restore access to your Dashboard
+
+If Chrome removes the extension's access to your Dashboard, open the popup and click **Connect Dashboard** to grant access again. If the Dashboard rejects an older Consumer Key and Consumer Secret pair, reconnect with an active Bearer token. If you need a new token, create one in **MainWP > API Access**.
 
 ---
 
@@ -180,7 +224,7 @@ The Cost Tracker view summarizes costs across your portfolio:
 License alerts use two thresholds. Licenses inside seven days are urgent. Licenses inside thirty days are warnings. Cost data refreshes daily in the background and is cached locally in the browser.
 
 <Note>
-Cost Tracker requires the [Cost Tracker](/clients/cost-tracker) feature to be available in MainWP Dashboard. If the required endpoint is unavailable, the browser extension shows an unavailable message for Cost Tracker.
+Cost Tracker requires the [Cost Tracker](/clients/cost-tracker) feature to be available in your MainWP Dashboard. Chrome extension 3.0.0 checks the [Cost Tracker settings endpoint](/api-reference/rest-api/settings#cost-tracker-settings) first. If your key can read costs but cannot read those settings, this build may show Cost Tracker as unavailable. Chrome builds that check the [cost list endpoint](/api-reference/rest-api/costs#route-matrix) can show Cost Tracker with a key that can read costs alone.
 </Note>
 
 ---
@@ -189,7 +233,7 @@ Cost Tracker requires the [Cost Tracker](/clients/cost-tracker) feature to be av
 
 Open Settings from the gear icon in the popup. Settings are grouped into five sections.
 
-**Connection** stores the MainWP Dashboard URL and credentials, the **I have saved the API Key in my Dashboard** confirmation checkbox, and **Disconnect Dashboard**.
+**Connection** stores your MainWP Dashboard URL and credentials, the **I have saved the API Key in my Dashboard** confirmation checkbox, and **Disconnect Dashboard**.
 
 **Appearance** lets you choose **Light**, **Dark**, or **System (Auto)**.
 
@@ -256,7 +300,7 @@ Only use these paths if you are specifically troubleshooting the deprecated Fire
 
 ### HTTP Basic Auth conflict
 
-The browser extension is not compatible with HTTP Basic Auth on the MainWP Dashboard site. Use the [Dashboard Lock extension](/add-ons/security/dashboard-lock-extension) instead. It provides equivalent protection without blocking REST API requests.
+The browser extension is not compatible with HTTP Basic Auth on your MainWP Dashboard site. Use the [Dashboard Lock extension](/add-ons/security/dashboard-lock-extension) instead. It provides equivalent protection without blocking REST API requests.
 
 ### Inspect the service worker
 
@@ -272,9 +316,11 @@ The Chrome extension requests three core permissions:
 - `storage` for settings, cached counts, timer state, and Cost Tracker cache
 - `notifications` for desktop alerts
 
-Host permissions are requested at runtime for the MainWP Dashboard URL you enter. The extension does not get access to every website at install time.
+Host permissions are requested at runtime for the URL you enter for your MainWP Dashboard. The extension does not get access to every website at install time.
 
-API traffic goes from your browser to your MainWP Dashboard over HTTPS. Credentials are stored in `chrome.storage.local` and are not synced through Chrome Sync. Non-sensitive preferences and cached update counts may use `chrome.storage.sync`; if Chrome Sync is enabled, Chrome may sync those values through Google's standard Chrome Sync infrastructure.
+API traffic goes from your browser to your MainWP Dashboard over HTTPS. The extension saves current credentials in `chrome.storage.local`. In 3.1, the URL and key you enter while connecting can also be held briefly in Chrome's in-memory session storage (`chrome.storage.session`) so setup can finish if the permission prompt closes the popup. Chrome keeps session storage on the device and clears it when the browser closes.
+
+If you upgraded from extension version 1.x, the Consumer Key and Consumer Secret saved by that version can remain in Chrome Sync until you reconnect to your Dashboard or use **Clear All Data** in Settings. In 3.1, find this button under **Danger zone**. It also removes local tasks, cached data, and preferences, including settings synced to your other browsers. Current non-sensitive preferences and cached update counts may use `chrome.storage.sync`.
 
 The extension does not send API data to MainWP servers, analytics services, telemetry endpoints, or external CDNs.
 

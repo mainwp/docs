@@ -130,6 +130,10 @@ The Service Account can be added as a Viewer to the entire Google Analytics acco
 
 If you added property-level access, repeat for each GA4 property you want to use.
 
+<Note>
+If Google Analytics won’t add the service account, check that you copied the exact email address from Google Cloud and that you have the **Administrator** role for the account or property where you’re granting access. [Google Analytics users have reported that valid service-account emails can be rejected](https://support.google.com/analytics/thread/437038278/can-t-add-service-account-email-to-google-analytics-using-iam-gserviceaccount-com-email?hl=en). If you just created the service account, wait a little and try again. This step happens in Google Analytics, before MainWP receives the JSON file, so creating another key for the same service account won’t fix it. You can also use [Sign In with Google](#option-a-sign-in-with-google) with a Google account that already has access to the property.
+</Note>
+
 **Step 4 - Connect the JSON key in MainWP**
 
 1. In your MainWP Dashboard, go to **MainWP > Add-ons > Google Analytics > Add Account > Import JSON File**.
@@ -197,7 +201,7 @@ If automatic fetching is disabled, visiting MainWP Dashboard pages does not refr
 
 The Abilities-enabled Google Analytics build registers nine abilities in the `mainwp-google-analytics` category. Use them to read connections and cached properties, manage site mappings and refresh settings, read cached aggregate analytics, and request background refreshes.
 
-The abilities require WordPress 6.9 or later on the MainWP Dashboard site, MainWP Dashboard with Abilities API support, and a Google Analytics build that registers them. Authenticate with a WordPress Application Password. Add-on and site permissions still apply. Mapping changes, refresh-policy changes, and refresh requests require a preview token before confirmation.
+The abilities require WordPress 6.9 or later on your MainWP Dashboard site, MainWP Dashboard with Abilities API support, and a Google Analytics build that registers them. Authenticate with a WordPress Application Password. Add-on and site permissions still apply. Mapping changes, refresh-policy changes, and refresh requests require a preview token before confirmation.
 
 See [Google Analytics Abilities](/api-reference/abilities-api/google-analytics) for discovery, permissions, request examples, response fields, and retry handling. Read abilities return stored Dashboard data; request and track a refresh when you need new data from Google.
 
@@ -209,7 +213,7 @@ If you see this message:
 
 > MainWP Google Analytics could not add its encryption key to wp-config.php.
 
-The add-on could not safely write its encryption key to the MainWP Dashboard site's `wp-config.php` file. This is separate from the Google Service Account JSON key. File mode `0644` does not always allow the update: only the file owner has write access, so the update fails when PHP runs as a different user. File or directory ownership and other server security controls can also prevent a safe update.
+The add-on could not safely write its encryption key to your MainWP Dashboard site's `wp-config.php` file. This is separate from the Google Service Account JSON key. File mode `0644` does not always allow the update: only the file owner has write access, so the update fails when PHP runs as a different user. File or directory ownership and other server security controls can also prevent a safe update.
 
 Before generating a key, check whether this Dashboard previously used `MAINWP_GA_ENCRYPTION_KEY`. If it did, restore the original definition from your secure configuration backup. A new key cannot decrypt credentials saved with the previous key. Follow [Recover an existing encryption key](#recover-an-existing-encryption-key) if the notice says saved Google credentials cannot be read.
 
@@ -248,7 +252,7 @@ Do not make `wp-config.php` world-writable or grant PHP permission to change fil
 
 A file ending in `.mainwp-lock` may be created while the add-on coordinates an automatic update. It is a lock file, not the cause of the warning and not a replacement for `wp-config.php`. Add the definition to the active `wp-config.php` file.
 
-If Google Search Console shows a similar warning, follow the instructions in the [Google Search Console troubleshooting section](/add-ons/analytics/google-search-console-extension#cannot-update-wp-configphp-automatically) and generate a separate key for its constant.
+If Google Search Console shows a similar warning, follow the instructions in the [Google Search Console troubleshooting section](/add-ons/analytics/google-search-console-extension#cannot-update-wp-config-php-automatically) and generate a separate key for its constant.
 
 ### Recover an existing encryption key
 
@@ -281,11 +285,9 @@ The extension performs a pre-flight check on your Dashboard's WordPress REST API
 
 ### Corrupted or missing site secret (Reset Now)
 
-If the site secret used to authenticate with MainWP Bridge becomes corrupted or goes missing, the extension shows the following notice on its pages:
+Google Analytics 6.2 keeps working MainWP Bridge connections during an upgrade. It can show **Reset Now** for a legacy pairing that never finished or when MainWP Bridge confirms that the saved site secret is invalid. If Bridge is temporarily unavailable and you see no reset notice, try the operation again after service returns.
 
-> The lost secret for the MainWP Google Analytics Extension is corrupted. You need to recover it to be able to use the extension.
-
-Click **Reset Now** in the notice to regenerate the site secret. After the reset completes, reconnect any affected Sign In accounts from **MainWP > Add-ons > Google Analytics > Manage Accounts** using **Reconnect Account**.
+Click **Reset Now** in the recovery notice to regenerate the site secret. After the reset completes, open **MainWP > Add-ons > Google Analytics > Manage Accounts** and click **Reconnect Account** for each affected Sign In account. Then use **Refresh Data** to check the connection.
 
 ### Sign-in account needs verification/reconnection
 
@@ -302,7 +304,7 @@ This can happen on low-traffic MainWP Dashboard sites, cached sites, or hosting 
 To keep OAuth accounts connected:
 
 1. Update the MainWP Google Analytics Extension to the latest version.
-2. Make sure scheduled tasks are running on the MainWP Dashboard site.
+2. Make sure scheduled tasks are running on your MainWP Dashboard site.
 3. Make sure WP-Cron is triggered reliably every 5 to 15 minutes.
 
 The simplest fix is to keep WP-Cron enabled and trigger it directly. If you can add one server cron job, use:
@@ -317,7 +319,7 @@ If you cannot configure a server cron job, configure your uptime monitor to ping
 https://yourdashboard.com/wp-cron.php?doing_wp_cron
 ```
 
-Advanced users can disable WP-Cron and configure individual cron jobs manually, but that is usually not necessary for this issue. See [Disable WP-Cron](/customization/disable-wp-cron) only if you intentionally manage MainWP schedules through server-side cron jobs.
+Advanced users can disable WP-Cron and configure individual cron jobs manually, but that is usually not necessary for this issue. See [Disable WP-Cron](/customization/disable-wp-cron) only if you intentionally manage your Dashboard schedules through server-side cron jobs.
 
 After cron is running reliably, reconnect any affected accounts once from **MainWP > Add-ons > Google Analytics > Manage Accounts** using **Reconnect Account**, then click **Refresh Data** and generate a test Pro Report.
 

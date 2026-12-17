@@ -20,7 +20,7 @@ Earlier Google Analytics builds may not register these abilities. Discover the c
 
 ## Prerequisites
 
-- WordPress 6.9 or later on the MainWP Dashboard site
+- WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples
 - An active Google Analytics build that registers these abilities
 - An authenticated user permitted by the Dashboard Abilities API, with access to the Google Analytics Add-on
@@ -30,6 +30,8 @@ Earlier Google Analytics builds may not register these abilities. Discover the c
 Authenticate with a [WordPress Application Password](/api-reference/rest-api/application-passwords). MainWP REST API keys do not authenticate Abilities API requests.
 
 Global connection and property lists, policy reads and changes, mapping changes, and connection-catalog refreshes require `manage_options`. Site calls also require the `edit_sites` Dashboard permission, access to the selected site, and a connected Child site. Team Control restrictions apply. Refresh-status reads require Add-on access and either ownership of the job or `manage_options`.
+
+With an Add-on build that supports [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions), staff can read a site's mapping and stored observation, request a `site_cache` refresh, and read the status of their own site-cache jobs. Job reads still require current access to the target site. Use an administrator account for connection-catalog refreshes.
 
 ## Available Abilities
 

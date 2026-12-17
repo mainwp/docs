@@ -141,6 +141,26 @@ Click **Save Settings**.
   </Accordion>
 </AccordionGroup>
 
+## Add Client Report Notes
+
+If your Pro Reports build includes **Client report notes**, you can add a client-visible note to each site's report. Use this field for information you intend to share with the client. Private MainWP site notes stay in your Dashboard.
+
+<Steps>
+<Step title="Set a default note for a site">
+In **MainWP > Sites > Manage Sites**, open the site's **Edit** screen. Enter a note in the `[client.report.notes]` field under **Pro Reports Tokens Settings**, then click **Save Settings**.
+</Step>
+<Step title="Set a note for a specific report">
+Open the report's **Custom Content** tab. Under **Client report notes**, enter a note for each site that needs different text, then save the report. If the site fields have not appeared yet, save the report with its sites, tags, or clients selected and reopen it.
+</Step>
+<Step title="Preview the note for the intended site">
+Preview the report for the intended site and confirm that it contains the note you want to share. The report uses the site's report-specific note when present. Leave the field blank to use its default note. Bundled report templates display the **Notes** section when the site has a note. Add `[client.report.notes]` to the body of a custom report or email template where you want the note to appear.
+</Step>
+</Steps>
+
+Recurring reports reuse the saved report-specific note. Update or clear it before the next send when the note applies to only one reporting period.
+
+If the editor says **Automatic notes are unavailable**, check whether an existing custom token already uses `[client.report.notes]`.
+
 ## Report Types
 
 Pro Reports offers two report formats. Recurring reports run on a schedule you define. One-time reports cover a specific date range you select manually.
@@ -259,6 +279,40 @@ Select sites in the right-hand metabox. Preview as HTML or download the PDF for 
   </Accordion>
 </AccordionGroup>
 
+## Check Scheduled Report Delivery
+
+After a scheduled run, go to **MainWP > Add-ons > Pro Reports > Reports** and look for **Scheduled reports that need attention**. Builds that show this notice identify reports and affected sites with outcomes such as **Mail was rejected**, **Report generation failed**, or **Recipient email is missing or invalid**. Review the affected sites and correct the reported problem before sending again.
+
+If the notice says delivery is uncertain or that Pro Reports could not record delivery progress safely, check your mail log first. A message may already have been handed off for delivery. **Dismiss** hides the notice for your user account.
+
+## Background Delivery and Recovery
+
+<Note>
+This section applies to a Pro Reports build that includes background delivery and the Pro Reports Abilities API. Earlier builds use the existing report workflow. Check [ability discovery](/api-reference/abilities-api/pro-reports#access-and-availability) before using automation.
+</Note>
+
+### Check Each Site's Result
+
+A report request can be accepted before generation and sending finish. The progress dialog follows the background run and reports results for each selected site. Check those results before starting another send. One failed site does not mean every site failed.
+
+**Accepted for sending** means the local mail system accepted the message. It does not confirm delivery to the client's inbox. If the dialog reports an unknown or uncertain email outcome, sending may already have happened. Pro Reports does not automatically retry an unknown handoff. Check your mail delivery records before requesting another send.
+
+Automation clients can [read a run and its per-site deliveries](/api-reference/abilities-api/pro-reports#check-a-run) without sending again. Reuse the original request reference for an identical retry after a lost response; a new reference can start another send.
+
+Keep WordPress cron or your existing server cron runner working so queued generation and delivery can continue. Background report tasks appear in your Dashboard's cron schedule list.
+
+### Review Existing Reports After an Update
+
+Existing report templates, sharing, and schedules are retained. An older report can still use the editor and its schedule without appearing in the Abilities definition list. Saving or scheduling it explicitly can create its automation definition.
+
+If a report shows **Needs review**, open it and check its recipients, selected sites, and schedule before saving. If it shows **Paused** because site access could not be confirmed, verify access to the selected sites and save the schedule to resume automatic reports.
+
+### Resolve Delivery Storage or Permission Notices
+
+If you see **Report abilities are unavailable because delivery storage is not ready**, ask your database administrator to check that the report tables and WordPress options table use InnoDB. Existing legacy reports can still be previewed, downloaded, and sent through the existing interface. Pro Reports does not automatically convert existing tables.
+
+Report changes, generation, sending, schedule changes, and run management require **Pro Reports Management**, in addition to Pro Reports access and access to the report's sites. If an action is refused, have the Dashboard administrator review those permissions in [Team Control](/add-ons/agency/team-control-extension).
+
 ## Pro Reports Dashboard
 
 ![MainWP Child Reports Overview](/images/add-ons/pro-reports-child-dashboard.png)
@@ -350,6 +404,8 @@ See all available tokens: [Available Pro Reports Tokens](/add-ons/agency/availab
 
 Client tokens display data set in the Individual Child site Edit tab. Set values for tokens you plan to use in reports.
 
+For `[client.report.notes]`, a report-specific note takes priority over that site's default. See [Add Client Report Notes](#add-client-report-notes).
+
 ![Site token values](/images/add-ons/pro-reports-site-tokens.png)
 
 Use `[client.email]` in the **Send email to** field to send reports to multiple clients automatically.
@@ -424,7 +480,11 @@ Click the Actions Menu, select **Duplicate**, enter a new title, configure Send 
 
 ## PDF Storage
 
-PDFs generated by Pro Reports are saved on the Dashboard site in `/wp-content/uploads/mainwp_pro_reports/`.
+Earlier Pro Reports builds save PDFs on the Dashboard site in `/wp-content/uploads/mainwp_pro_reports/`. Builds with background delivery keep run artifacts in private storage and serve previews and downloads through authorized report actions. Use the report controls instead of relying on a direct file URL.
+
+## Pro Reports Abilities API
+
+Use the [Pro Reports Abilities reference](/api-reference/abilities-api/pro-reports) to discover eleven abilities for report definitions, catalogs, generation, sending, schedules, and delivery outcomes. Changes use a preview and confirmation; accepted background work must be checked for completion.
 
 ## Pro Reports REST API
 
@@ -438,3 +498,4 @@ All MainWP REST API calls, including documentation and examples, are available o
 - [Create a custom Pro Reports email template](/add-ons/agency/create-a-custom-pro-reports-email-template) - Copy and customize a built-in email template
 - [Available Pro Reports Tokens](/add-ons/agency/available-pro-reports-tokens) - Token reference
 - [Agency Add-ons](/add-ons/agency) - Browse agency add-ons
+
