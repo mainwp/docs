@@ -48,7 +48,9 @@ For tools that use local confirmation, the server rejects a destructive call wit
 
 This includes `delete_site_v1`, `delete_client_v1`, `delete_tag_v1`, `delete_site_plugins_v1`, and `delete_site_themes_v1`. On Dashboard 6.3 and later it also covers the update tools and `unignore_site_updates_v1`. See [Updates Abilities](/api-reference/abilities-api/updates#confirmation-and-update-holds-in-6-3) for the Dashboard's preview and confirmation requirements. The server treats abilities without an explicit non-destructive annotation as destructive. Agent Bridge site writes that use Dashboard approval follow a separate flow.
 
-In MCP Server 1.10.0 and later, the AI can get the preview for these tools through `preview_change_v1` instead of calling the tool itself. It takes the name and arguments of the tool that makes the change and returns the same confirmation token, with the preview when the tool has one. `preview_change_v1` is marked read-only, so AI apps that ask before every call that can change something can run the preview without asking you. Whether an app does that is up to the app. The change itself still runs only through the tool that makes it, after your approval, with that token.
+In MCP Server 1.10.0 and later, the AI can get the preview for these tools through [`preview_change_v1`](/mcp-server/reference/tools#preview-a-change) instead of calling the tool itself. It takes the name and arguments of the tool that makes the change and returns the same confirmation token, with the preview when the tool has one. `preview_change_v1` is marked read-only, so AI apps that ask before every call that can change something can run the preview without asking you. Whether an app does that is up to the app. The change itself still runs only through the tool that makes it, after your approval, with that token.
+
+Client developers should follow the preview reply when it asks for `preview_token: null` on the confirmed call.
 
 When one request needs several previews, for example update calls for different items on different sites, previews shown together can be approved in one explicit reply. Each still runs with its own token, and approval never covers anything you were not shown.
 
@@ -86,7 +88,9 @@ If you want destructive operations off the table completely, enable safe mode:
 }
 ```
 
-Destructive calls then fail with `SAFE_MODE_BLOCKED` without ever reaching your Dashboard. We recommend running your first sessions in safe mode: you can verify the connection and learn how the AI behaves while the dangerous tool classes stay blocked.
+Safe Mode blocks destructive execution with `SAFE_MODE_BLOCKED` before the call reaches your Dashboard. It also blocks the Agent Bridge tool `run_site_ability_write_v1`, including for site abilities classified as non-destructive, in MCP Server builds that include the site-write restriction. The 1.10.0 release predates that restriction. Where the restriction applies, Safe Mode blocks the call before Dashboard approval.
+
+We recommend running your first sessions in Safe Mode to verify your connection with these operations blocked.
 
 <Warning>
 Safe mode still allows site syncing. On Dashboards before 6.4.1, plugin activation, plugin deactivation, and theme activation also work. On Dashboards before 6.3, updates do too, and a bad update can break a site. To limit the client to read tools, see [Set up read-only access](/mcp-server/guides/restrict-tools#set-up-read-only-access).

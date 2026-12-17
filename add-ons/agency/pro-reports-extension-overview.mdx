@@ -141,6 +141,26 @@ Click **Save Settings**.
   </Accordion>
 </AccordionGroup>
 
+## Add Client Report Notes
+
+If your Pro Reports build includes **Client report notes**, you can add a client-visible note to each site's report. Use this field for information you intend to share with the client. Private MainWP site notes stay in your Dashboard.
+
+<Steps>
+<Step title="Set a default note for a site">
+In **MainWP > Sites > Manage Sites**, open the site's **Edit** screen. Enter a note in the `[client.report.notes]` field under **Pro Reports Tokens Settings**, then click **Save Settings**.
+</Step>
+<Step title="Set a note for a specific report">
+Open the report's **Custom Content** tab. Under **Client report notes**, enter a note for each site that needs different text, then save the report. If the site fields have not appeared yet, save the report with its sites, tags, or clients selected and reopen it.
+</Step>
+<Step title="Preview the note for the intended site">
+Preview the report for the intended site and confirm that it contains the note you want to share. The report uses the site's report-specific note when present. Leave the field blank to use its default note. Bundled report templates display the **Notes** section when the site has a note. Add `[client.report.notes]` to the body of a custom report or email template where you want the note to appear.
+</Step>
+</Steps>
+
+Recurring reports reuse the saved report-specific note. Update or clear it before the next send when the note applies to only one reporting period.
+
+If the editor says **Automatic notes are unavailable**, check whether an existing custom token already uses `[client.report.notes]`.
+
 ## Report Types
 
 Pro Reports offers two report formats. Recurring reports run on a schedule you define. One-time reports cover a specific date range you select manually.
@@ -259,6 +279,28 @@ Select sites in the right-hand metabox. Preview as HTML or download the PDF for 
   </Accordion>
 </AccordionGroup>
 
+## Check Scheduled Report Delivery
+
+After a scheduled run, go to **MainWP > Add-ons > Pro Reports > Reports** and look for **Scheduled reports that need attention**. Builds that show this notice identify reports and affected sites with outcomes such as **Mail was rejected**, **Report generation failed**, or **Recipient email is missing or invalid**. Review the affected sites and correct the reported problem before sending again.
+
+If the notice says delivery is uncertain or that Pro Reports could not record delivery progress safely, check your mail log first. A message may already have been handed off for delivery. **Dismiss** hides the notice for your user account. The notice appears again if the listed results for that period change or a later period has problems. To resend a missed period manually, follow [How to send a missed recurring Pro Report](/add-ons/agency/how-to-send-a-missed-recurring-pro-report).
+
+A recurring report sends once per scheduled period. If a period is interrupted or overlaps another run, Pro Reports continues only with the sites that have no delivery result for that period yet. Sites that already received the report for that period do not get it again.
+
+The **Last Sent** column can also show how many sites ended the period with each result. This per-site summary is off by default. A developer can turn it on with the `mainwp_pro_reports_table_show_completed_site_ids` filter, for example `add_filter( 'mainwp_pro_reports_table_show_completed_site_ids', '__return_true' );`. The counts include only sites you have access to.
+
+| Result | Meaning |
+|--------|---------|
+| Success | The report was generated and handed to the mail system |
+| Send failed | The mail system rejected the message |
+| Delivery uncertain | Sending started, but the outcome was not recorded |
+| Generate failed | The report content could not be generated |
+| Generating | Report generation stopped before it finished |
+| Missing email | The recipient email is missing or invalid |
+| Retry limit reached | Pro Reports stopped retrying the site for this period |
+| Disabled | Sending was disabled for the site |
+| Skipped | Sending was skipped for the site |
+
 ## Background Delivery and Recovery
 
 <Note>
@@ -274,32 +316,6 @@ A report request can be accepted before generation and sending finish. The progr
 Automation clients can [read a run and its per-site deliveries](/api-reference/abilities-api/pro-reports#check-a-run) without sending again. Reuse the original request reference for an identical retry after a lost response; a new reference can start another send.
 
 Keep WordPress cron or your existing server cron runner working so queued generation and delivery can continue. Background report tasks appear in your Dashboard's cron schedule list.
-
-### Review Scheduled Delivery Results
-
-A recurring report sends once per scheduled period. If a period is interrupted or overlaps another run, Pro Reports continues only with the sites that have not received the report yet. Sites that already received the report for that period do not get it again.
-
-On **MainWP Dashboard > Add-ons > Pro Reports > Reports**, the **Last Sent** column shows how many sites ended each period with each result:
-
-| Result | Meaning |
-|--------|---------|
-| Success | The report was generated and handed to the mail system |
-| Send failed | The mail system rejected the message |
-| Delivery uncertain | Sending started, but the outcome was not recorded |
-| Generate failed | The report content could not be generated |
-| Generating | Report generation stopped before it finished |
-| Missing email | The recipient email is missing or invalid |
-| Retry limit reached | Pro Reports stopped retrying the site for this period |
-| Disabled | Sending was disabled for the site |
-| Skipped | Sending was skipped for the site |
-
-The counts include only sites you have access to.
-
-When a finished period has problems, the Reports page shows a **Scheduled reports that need attention** notice. Each line names the report, the site ID, and what went wrong. If delivery progress could not be recorded safely, the notice says the report stopped instead. Fix the cause, such as a missing recipient email, before the next scheduled period.
-
-For **Delivery uncertain** results or stopped reports, check your mail log before resending, because the client may already have the report. To resend a missed period manually, follow [How to send a missed recurring Pro Report](/add-ons/agency/how-to-send-a-missed-recurring-pro-report).
-
-Click **Dismiss** to hide the notice. Dismissing applies only to your user account and only to the problems currently listed. The notice appears again if the results for that period change or a later period has problems.
 
 ### Review Existing Reports After an Update
 
@@ -403,6 +419,8 @@ See all available tokens: [Available Pro Reports Tokens](/add-ons/agency/availab
 ### Client Tokens
 
 Client tokens display data set in the Individual Child site Edit tab. Set values for tokens you plan to use in reports.
+
+For `[client.report.notes]`, a report-specific note takes priority over that site's default. See [Add Client Report Notes](#add-client-report-notes).
 
 ![Site token values](/images/add-ons/pro-reports-site-tokens.png)
 
