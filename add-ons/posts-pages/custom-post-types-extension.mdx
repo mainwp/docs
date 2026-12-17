@@ -150,6 +150,8 @@ The extension provides four abilities for integrations using the WordPress Abili
 | `mainwp/list-site-custom-taxonomy-terms-v1` | GET | `site_id`, `post_type`; optional `page` and `per_page` | Terms from the last taxonomy snapshot stored on the Dashboard. This is cached information, not a live child-site lookup. |
 | `mainwp/publish-custom-post-type-to-site-v1` | POST | `site_id`, `post_id`; optional `dry_run` or `confirm` | A local publication preview, or a publication to one child site. |
 
+In Custom Post Types 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use `mainwp/list-site-custom-taxonomy-terms-v1` for sites they can access. The other three abilities require administrator authority when using an Application Password or Dashboard session.
+
 For paginated requests, `page` defaults to `1` and accepts `1-1000`; `per_page` defaults to `50` and accepts `1-100`.
 
 For publication, first request `dry_run: true` to inspect the local intent without contacting the child site. To execute, send the same site and Dashboard post IDs with `confirm: true`, omitting `dry_run`. Do not send both flags as true. Omitting both flags also executes a publication, so integrations should set their intended mode explicitly. A preview does not confirm that the child site is ready.
