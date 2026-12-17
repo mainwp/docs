@@ -141,47 +141,29 @@ Click **Save Settings**.
   </Accordion>
 </AccordionGroup>
 
-### Client Report Notes
+## Add Client Report Notes
 
-Client report notes add a client-facing message to one site's report, such as work you completed that month or upcoming maintenance. Each note appears only in the report generated for that site, so one client never sees another client's note. Client report notes are separate from private MainWP site notes. Pro Reports does not read or send private site notes.
-
-You can set a note in two places:
-
-| Location | Where to set it | Applies to |
-|----------|-----------------|------------|
-| Site default | The `[client.report.notes]` field in the **Pro Reports Tokens Settings** section of the site's Edit page | Every report for that site, unless a report sets its own note |
-| Report note | The **Client report notes** field on the report's **Custom Content** tab, with one field per selected site | Only that report |
-
-When a report generates, Pro Reports uses the report note for that site. If the report note is blank, it uses the site default. If both are blank, the report has no note.
-
-#### Add a Note to a Report
+If your Pro Reports build includes **Client report notes**, you can add a client-visible note to each site's report. Use this field for information you intend to share with the client. Private MainWP site notes stay in your Dashboard.
 
 <Steps>
-<Step title="Open the report">
-Go to **MainWP Dashboard > Add-ons > Pro Reports**, then create a report or edit an existing one.
+<Step title="Set a default note for a site">
+In **MainWP > Sites > Manage Sites**, open the site's **Edit** screen. Enter a note in the `[client.report.notes]` field under **Pro Reports Tokens Settings**, then click **Save Settings**.
 </Step>
-<Step title="Select sites and save">
-Select the sites, tags, or clients for the report and click **Save Draft**. The per-site note fields appear after the report is saved with its sites.
+<Step title="Set a note for a specific report">
+Open the report's **Custom Content** tab. Under **Client report notes**, enter a note for each site that needs different text, then save the report. If the site fields have not appeared yet, save the report with its sites, tags, or clients selected and reopen it.
 </Step>
-<Step title="Write the notes">
-On the **Custom Content** tab, find **Client report notes** and enter a note for each site that needs one. Leave a field blank to use that site's default note, if it has one.
-</Step>
-<Step title="Save the report">
-Click **Save Draft**, **Schedule Report**, or **Send Now**.
+<Step title="Preview the note for the intended site">
+Preview the report for the intended site and confirm that it contains the note you want to share. The report uses the site's report-specific note when present. Leave the field blank to use its default note. Bundled report templates display the **Notes** section when the site has a note. Add `[client.report.notes]` to the body of a custom report or email template where you want the note to appear.
 </Step>
 </Steps>
 
-#### Where Notes Appear
-
-The bundled report templates show a **Notes** section after the introduction. The section is hidden when the site has no note. Custom or copied templates do not show notes automatically. Add the `[client.report.notes]` token where you want the note to appear.
-
-Email messages do not include the note automatically. To include it in the email body, add `[client.report.notes]` to the **Email message** field.
+Recurring reports reuse the saved report-specific note. Update or clear it before the next send when the note applies to only one reporting period.
 
 Notes support basic formatting: paragraphs, line breaks, bold, italic, links, bulleted and numbered lists, headings, and horizontal rules. Pro Reports removes other HTML, such as images and scripts.
 
-<Note>
-A recurring report reuses the same notes every period until you change or clear them. Update the report notes before each scheduled send if the message is specific to one period. Pro Reports deletes a report's notes when you delete the report, and deletes a site's notes when you remove the site from your Dashboard.
-</Note>
+Pro Reports deletes a report's notes when you delete the report. When you remove a site from your Dashboard, Pro Reports deletes that site's default note and its report notes.
+
+If the editor says **Automatic notes are unavailable**, check whether an existing custom token already uses `[client.report.notes]`.
 
 ## Report Types
 
@@ -217,7 +199,7 @@ Go to **MainWP Dashboard > Add-ons > Pro Reports > Create Report**.
 
 | Tab | Purpose |
 |-----|---------|
-| Custom Content | Set the report heading shown on the first page and write the introduction and closing message. All three fields support tokens, and the introduction and closing message use the visual editor so you can add formatted client-facing copy. You can also add [client report notes](#client-report-notes) for each selected site. |
+| Custom Content | Set the report heading shown on the first page and write the introduction and closing message. All three fields support tokens, and the introduction and closing message use the visual editor so you can add formatted client-facing copy. You can also add [client report notes](#add-client-report-notes) for each selected site. |
 | Report Data | Control which sections appear in the report and whether each one is set to **Show**, **Hide**, or **Hide if empty**. This includes core report areas such as WordPress, plugin and theme updates, posts, pages, users, comments, and uptime, plus any compatible add-on data currently active on your Dashboard such as backups, analytics, monitoring, security, performance, and maintenance sections. The **Backups** section appears when at least one selected site uses [API Backups](/sites/backups/api-backups) or has a supported backup add-on active (BackWPup, BackupWordPress, Solid Backups, or UpdraftPlus). |
 | Custom Branding | Upload your logo and an optional first-page header image, then set the first-page background, page background, text, accent, link, and table colors. Use this tab to match the PDF layout to your brand. |
 | Custom Titles | Rename or translate report titles, subtitles, and table headings for the sections included in the report. These overrides are saved per report, which lets you keep different client-facing wording or language versions. It changes the labels in the report, but not the actual data values returned by WordPress, themes, plugins, or other integrations. |
@@ -262,7 +244,7 @@ Go to **MainWP Dashboard > Add-ons > Pro Reports > Create Report**.
 
 | Tab | Purpose |
 |-----|---------|
-| Custom Content | Set the report heading shown on the first page and write the introduction and closing message. All three fields support tokens, and the introduction and closing message use the visual editor so you can add formatted client-facing copy. You can also add [client report notes](#client-report-notes) for each selected site. |
+| Custom Content | Set the report heading shown on the first page and write the introduction and closing message. All three fields support tokens, and the introduction and closing message use the visual editor so you can add formatted client-facing copy. You can also add [client report notes](#add-client-report-notes) for each selected site. |
 | Report Data | Control which sections appear in the report and whether each one is set to **Show**, **Hide**, or **Hide if empty**. This includes core report areas such as WordPress, plugin and theme updates, posts, pages, users, comments, and uptime, plus any compatible add-on data currently active on your Dashboard such as backups, analytics, monitoring, security, performance, and maintenance sections. The **Backups** section appears when at least one selected site uses [API Backups](/sites/backups/api-backups) or has a supported backup add-on active (BackWPup, BackupWordPress, Solid Backups, or UpdraftPlus). |
 | Custom Branding | Upload your logo and an optional first-page header image, then set the first-page background, page background, text, accent, link, and table colors. Use this tab to match the PDF layout to your brand. |
 | Custom Titles | Rename or translate report titles, subtitles, and table headings for the sections included in the report. These overrides are saved per report, which lets you keep different client-facing wording or language versions. It changes the labels in the report, but not the actual data values returned by WordPress, themes, plugins, or other integrations. |
@@ -300,6 +282,12 @@ Select sites in the right-hand metabox. Preview as HTML or download the PDF for 
     </CardGroup>
   </Accordion>
 </AccordionGroup>
+
+## Check Scheduled Report Delivery
+
+After a scheduled run, go to **MainWP > Add-ons > Pro Reports > Reports** and look for **Scheduled reports that need attention**. Builds that show this notice identify reports and affected sites with outcomes such as **Mail was rejected**, **Report generation failed**, or **Recipient email is missing or invalid**. Review the affected sites and correct the reported problem before sending again.
+
+If the notice says delivery is uncertain or that Pro Reports could not record delivery progress safely, check your mail log first. A message may already have been handed off for delivery. **Dismiss** hides the notice for your user account.
 
 ## Background Delivery and Recovery
 
@@ -419,6 +407,8 @@ See all available tokens: [Available Pro Reports Tokens](/add-ons/agency/availab
 ### Client Tokens
 
 Client tokens display data set in the Individual Child site Edit tab. Set values for tokens you plan to use in reports.
+
+For `[client.report.notes]`, a report-specific note takes priority over that site's default. See [Add Client Report Notes](#add-client-report-notes).
 
 ![Site token values](/images/add-ons/pro-reports-site-tokens.png)
 
