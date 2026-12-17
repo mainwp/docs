@@ -141,6 +141,26 @@ Click **Save Settings**.
   </Accordion>
 </AccordionGroup>
 
+## Add Client Report Notes
+
+If your Pro Reports build includes **Client report notes**, you can add a client-visible note to each site's report. Use this field for information you intend to share with the client. Private MainWP site notes stay in your Dashboard.
+
+<Steps>
+<Step title="Set a default note for a site">
+In **MainWP > Sites > Manage Sites**, open the site's **Edit** screen. Enter a note in the `[client.report.notes]` field under **Pro Reports Tokens Settings**, then click **Save Settings**.
+</Step>
+<Step title="Set a note for a specific report">
+Open the report's **Custom Content** tab. Under **Client report notes**, enter a note for each site that needs different text, then save the report. If the site fields have not appeared yet, save the report with its sites, tags, or clients selected and reopen it.
+</Step>
+<Step title="Preview the note for the intended site">
+Preview the report for the intended site and confirm that it contains the note you want to share. The report uses the site's report-specific note when present. Leave the field blank to use its default note. Bundled report templates display the **Notes** section when the site has a note. Add `[client.report.notes]` to the body of a custom report or email template where you want the note to appear.
+</Step>
+</Steps>
+
+Recurring reports reuse the saved report-specific note. Update or clear it before the next send when the note applies to only one reporting period.
+
+If the editor says **Automatic notes are unavailable**, check whether an existing custom token already uses `[client.report.notes]`.
+
 ## Report Types
 
 Pro Reports offers two report formats. Recurring reports run on a schedule you define. One-time reports cover a specific date range you select manually.
@@ -258,6 +278,12 @@ Select sites in the right-hand metabox. Preview as HTML or download the PDF for 
     </CardGroup>
   </Accordion>
 </AccordionGroup>
+
+## Check Scheduled Report Delivery
+
+After a scheduled run, go to **MainWP > Add-ons > Pro Reports > Reports** and look for **Scheduled reports that need attention**. Builds that show this notice identify reports and affected sites with outcomes such as **Mail was rejected**, **Report generation failed**, or **Recipient email is missing or invalid**. Review the affected sites and correct the reported problem before sending again.
+
+If the notice says delivery is uncertain or that Pro Reports could not record delivery progress safely, check your mail log first. A message may already have been handed off for delivery. **Dismiss** hides the notice for your user account.
 
 ## Background Delivery and Recovery
 
@@ -377,6 +403,8 @@ See all available tokens: [Available Pro Reports Tokens](/add-ons/agency/availab
 ### Client Tokens
 
 Client tokens display data set in the Individual Child site Edit tab. Set values for tokens you plan to use in reports.
+
+For `[client.report.notes]`, a report-specific note takes priority over that site's default. See [Add Client Report Notes](#add-client-report-notes).
 
 ![Site token values](/images/add-ons/pro-reports-site-tokens.png)
 

@@ -21,12 +21,14 @@ Use them to check Lighthouse configuration and audit freshness, or to pull store
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - A Lighthouse Add-on release with Abilities support, active in MainWP Dashboard
-- An authenticated user with `manage_options` and access to the Lighthouse Add-on
+- An authenticated user with access to the Lighthouse Add-on
 - Dashboard access to each site you want to read
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Both abilities check permissions again when they run. Results include only sites that the Dashboard site list returns and that the current user is allowed to access. Sites the user cannot access are left out of the overview totals and the results list.
+
+In Lighthouse 5.5 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use `mainwp/list-lighthouse-site-results-v1` for their authorized sites. `mainwp/get-lighthouse-overview-v1` requires `manage_options`.
 
 ## Available Abilities
 
@@ -166,7 +168,7 @@ The response does not include site URLs, API keys, notification emails, or raw a
 
 | Error code | HTTP status | Next step |
 |------------|-------------|-----------|
-| `mainwp_permission_denied` | 403 | Check `manage_options` and Lighthouse Add-on access |
+| `mainwp_permission_denied` | 403 | Check Dashboard Abilities API permission and Lighthouse Add-on access. The overview also requires `manage_options` |
 | `mainwp_access_denied` | 403 | Check that the user can access the requested `site_id` |
 | `mainwp_site_not_found` | 404 | Verify the `site_id` exists in MainWP Dashboard |
 | `mainwp_lighthouse_invalid_input` | 400 | Use positive integer `page`, `per_page` (up to 100), and `site_id` values, with no other properties |
