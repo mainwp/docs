@@ -43,6 +43,10 @@ In Time Tracker 5.3 and later, [Team Control](/add-ons/agency/team-control-exten
 
 Bucket lists return `rate_minor` and `currency` as `null` unless the user also has **View billing**.
 
+In Time Tracker 5.3 and later, staff with access to selected sites can still see general buckets. The `client_count` for each general bucket includes only clients they can access.
+
+For these staff members, filtering by an inaccessible `client_ref` returns an empty task or bucket list. The task list also returns an empty result for an inaccessible `site_id`. The bucket list accepts only the client filter.
+
 ## Available Abilities
 
 | Ability | Method | Purpose |
@@ -245,7 +249,7 @@ The response contains `request_id`, `task_ref`, `session_ref`, `state` (`working
 **Ability:** `mainwp/pause-time-tracker-timer-v1`<br />
 **Method:** POST
 
-Required inputs are `task_ref`, `session_ref` from the start response or task read, the current `task_revision`, and `request_ref`. Only the user who started the timer can pause it through this ability.
+Required inputs are `task_ref`, `session_ref` from the start response or task read, the current `task_revision`, and `request_ref`. In Time Tracker 5.3 and later, you can pause a timer another user started if you have access to the task and both **View tasks** and **Track time**.
 
 The response contains `request_id`, `task_ref`, `session_ref`, `segment_ref`, `segment_seconds`, the total `duration_seconds`, `state` (`paused`), and the new `revision`.
 

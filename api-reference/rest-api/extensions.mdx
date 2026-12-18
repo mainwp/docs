@@ -163,6 +163,24 @@ In Time Tracker 5.3 and later, REST v2 applies the Time Tracker permissions and 
 | GET | `/time-tracker/buckets` | List buckets | Optional filters |
 | GET | `/time-tracker/buckets/{bucket_id}` | Get one bucket | `bucket_id` |
 
+If the API key's user lacks access to the Time Tracker Add-on, Time Tracker returns HTTP 403. Check the user's permissions for the requested operation.
+
+| REST v2 operation | Required Time Tracker permissions |
+|---|---|
+| List tasks, including tasks for a client or site, or get one task | View tasks |
+| Create a task | View tasks and Create task |
+| Edit a task | View tasks and Edit task |
+| Start, pause, or stop a timer | View tasks and Track time |
+| List buckets, including buckets for a client, or get one bucket | View buckets |
+
+For users restricted to selected sites, every site on a task must be accessible. A client is visible if the user can access at least one of its sites. The client response includes only those sites. Creating or editing a task also requires **Track time** if the request changes its timer state or hours, or includes time logs.
+
+The settings and client routes use these access rules.
+
+- `GET /time-tracker/settings` requires Add-on access. Without **View billing**, the response includes only timer preferences.
+- `GET /time-tracker/clients` also requires the `manage_clients` Dashboard permission.
+- `GET /time-tracker/clients/{id_or_email}` and `GET /time-tracker/clients/{id_or_email}/settings` also require either `manage_clients` or `access_client_dashboard`.
+
 ---
 
 ## Representative Requests
