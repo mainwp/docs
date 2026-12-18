@@ -283,7 +283,23 @@ Select sites in the right-hand metabox. Preview as HTML or download the PDF for 
 
 After a scheduled run, go to **MainWP > Add-ons > Pro Reports > Reports** and look for **Scheduled reports that need attention**. Builds that show this notice identify reports and affected sites with outcomes such as **Mail was rejected**, **Report generation failed**, or **Recipient email is missing or invalid**. Review the affected sites and correct the reported problem before sending again.
 
-If the notice says delivery is uncertain or that Pro Reports could not record delivery progress safely, check your mail log first. A message may already have been handed off for delivery. **Dismiss** hides the notice for your user account.
+If the notice says delivery is uncertain or that Pro Reports could not record delivery progress safely, check your mail log first. A message may already have been handed off for delivery. **Dismiss** hides the notice for your user account. The notice appears again if the listed results for that period change or a later period has problems. To resend a missed period manually, follow [How to send a missed recurring Pro Report](/add-ons/agency/how-to-send-a-missed-recurring-pro-report).
+
+A recurring report sends once per scheduled period. If a period is interrupted or overlaps another run, Pro Reports continues only with the sites that have no delivery result for that period yet. Sites that already received the report for that period do not get it again.
+
+The **Last Sent** column can also show how many sites ended the period with each result. This per-site summary is off by default. A developer can turn it on with the `mainwp_pro_reports_table_show_completed_site_ids` filter, for example `add_filter( 'mainwp_pro_reports_table_show_completed_site_ids', '__return_true' );`. The counts include only sites you have access to.
+
+| Result | Meaning |
+|--------|---------|
+| Success | The report was generated and handed to the mail system |
+| Send failed | The mail system rejected the message |
+| Delivery uncertain | Sending started, but the outcome was not recorded |
+| Generate failed | The report content could not be generated |
+| Generating | Report generation stopped before it finished |
+| Missing email | The recipient email is missing or invalid |
+| Retry limit reached | Pro Reports stopped retrying the site for this period |
+| Disabled | Sending was disabled for the site |
+| Skipped | Sending was skipped for the site |
 
 ## Background Delivery and Recovery
 
