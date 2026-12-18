@@ -16,6 +16,10 @@ Dashboard Insights uses this same data source to provide analytics summaries, wh
 - Where to access Network Activity and its shared settings page
 - Where the Network Activity widget appears
 - How to filter activity by source, site, event, date, and user context
+- How to tell whether a person, an AI tool, or an app password made a change
+- How to open a row's details, copy a summary for a client, and export activity to CSV
+- Which Team Control rights Network Activity uses
+- How to keep AI agent changes separate from your team's
 - How to dismiss events with required confirmation
 - How to configure logging, auto-archiving, and retention
 - How to view only Non-MainWP Changes
@@ -69,6 +73,8 @@ You can use the **Network Activity** widget in:
 
 Replace `<site-id>` with the child site ID.
 
+In MainWP Dashboard 7.0 and later, **View All Changes** on a site's **Overview** page opens Network Activity filtered to that site. The page opens only for users with the **Manage Insights Actions** right. On a client's **Overview** page, the link reads **View all changes for** followed by the client name and filters the page to that client.
+
 ## Understand Activity Sources
 
 Network Activity includes events from two sources:
@@ -77,6 +83,16 @@ Network Activity includes events from two sources:
 |---|---|---|
 | Dashboard | Actions initiated from MainWP Dashboard | Bulk plugin updates, tag edits, user management |
 | WP Admin (Non-MainWP Changes) | Actions made directly in child site WP Admin | Direct content edits, settings updates, manual plugin/theme actions |
+
+In MainWP Dashboard 7.0 and later, the **Source** column and filter use three labels:
+
+| Source | Meaning |
+|---|---|
+| **Dashboard** | Actions run from MainWP Dashboard, including abilities called through MainWP MCP Server or the MainWP AI Assistant |
+| **AI agent** | Steps of an Agent Bridge request, and site changes recorded during that request |
+| **Outside MainWP** | Changes made on the child site itself. A second line says how the change reached the site: **WP Admin**, **REST API**, **WP-CLI**, or **method not recorded** |
+
+The site records the method only when it runs MainWP Child 7.0 or later. Older rows, and rows from older Child versions, show **method not recorded**.
 
 ---
 
@@ -94,8 +110,9 @@ Use filters on the Network Activity page to narrow results by:
 - Tags
 - Clients
 - Users
-- Source (`Dashboard` or `WP Admin`)
-- Agent (`All Agents` or `MainWP MCP`)
+- Source (`Dashboard` or `WP Admin`; in MainWP Dashboard 7.0 and later, `Dashboard`, `AI agent`, or `Outside MainWP`)
+- Agent (`All Agents` or `MainWP MCP`; in MainWP Dashboard 7.0 and later, also `Human`, `All AI`, `Claude`, `ChatGPT`, `Gemini`, and `Other AI`)
+- AI tool and Key (MainWP Dashboard 7.0 and later)
 - Sites
 - Events
 
@@ -103,7 +120,142 @@ Use filters on the Network Activity page to narrow results by:
 Filter selections are saved for your user account until you reset them.
 </Note>
 
+The AI provider and tool names come from the AI app, which reports them itself. The Dashboard user and the key are verified.
+
 In MainWP Dashboard 6.5 and later, select **MainWP MCP** in the **Agent** filter to review actions recorded with that label. It identifies Application Password-authenticated requests to abilities in the `mainwp/` namespace, so direct API clients can also appear. Requests to abilities in other namespaces fall outside this classification. The **User** column shows the authenticated Dashboard user alongside **via MainWP MCP**. Combine this filter with a date range, site, or user, and save the selection as a segment to use it again. Choose **All Agents** to include activity from every agent.
+
+### Quick views
+
+Requires MainWP Dashboard 7.0 or later.
+
+Buttons above the table switch between four views:
+
+- **All** lists every row your filters match.
+- **People** lists rows classified as **Human** in the **Actor** column.
+- **AI agents** lists rows classified as **AI**. The AI tool names are reported by the app, not verified.
+- **Outside MainWP** lists changes made on the child sites themselves.
+
+A view narrows the filters you have set; it does not replace them or change your saved filters. The **AI agents** view leaves out changes made with an app password or WP-CLI, because WordPress can't tell whether an AI tool made them. Click **See changes made outside MainWP** in that view's note to list them.
+
+The three-dot menu of the **Network Activity** widget offers the same four views to users with **Manage Insights Actions**. Without that right, a site's widget offers only **Outside MainWP**.
+
+## See who made a change
+
+Requires MainWP Dashboard 7.0 or later. The **App password**, **Command line**, and likely AI tool details, and matching site changes to an AI request, also need MainWP Child 7.0 or later on the site.
+
+The **Actor** column classifies each change. It shows how the change was made and which account or tool reported it, not a verified identity:
+
+| Actor | Meaning |
+|---|---|
+| **Human** | A change made with a signed-in account and no AI attribution, in the Dashboard or in WP Admin on the site. Scheduled WP-Cron tasks also show as **Human**, except when they finish work an AI tool started, such as a queued sync or a safety backup |
+| **AI** with a provider, such as **AI · Claude** | An AI tool working through MainWP MCP Server, a remote MCP connection, the MainWP AI Assistant, or an Agent Bridge request. The AI tool, such as Claude Code, appears below. The AI app reports the provider and tool names itself, so they are not verified. The model appears in brackets when it was recorded |
+| **App password** | The change reached the site through the REST API with an application password |
+| **Command line** | The change was made with WP-CLI on the site's server |
+| **Not recorded** | No user was recorded for the change |
+
+The **User** column shows the WordPress account. Its second line says how the change was made, such as **via MainWP MCP**, **via Remote MCP**, **via AI Assistant**, or, for changes made outside MainWP, `app password "Office laptop"`, **WP-CLI on the server**, or **signed in to WP Admin**.
+
+### App password and Command line rows
+
+**App password** and **Command line** name the way in, not the person or tool. WordPress can't tell whether a person or an AI tool used the application password or ran the command, so these rows never count as AI. They stay out of the **AI agents** view and the **All AI** filter.
+
+When the site recognizes a known AI tool from how the request identified itself, the **Source** column adds a line such as **Likely Claude Code**. This is a guess. A tool that doesn't identify itself leaves no mark, and the row details then say that an AI tool may still have made the change.
+
+### Follow one AI request
+
+An Agent Bridge request records several rows, such as its approval and its outcome. Each Agent Bridge row shows a label with the kind of request and its number of steps, for example **PHP request · 3 steps**. The outcome row also counts the site changes matched to the request, for example **PHP request · 3 steps, 1 change**.
+
+Click the label on an Agent Bridge row other than the outcome, such as the approval, to list only that request's rows. The page shows **Showing one request.** and ignores your other filters while it does. Click **Show all activity** to return.
+
+Changes the child site records while it runs the request are matched to that request. They show the AI tool as the actor and **AI agent** as the source. They reach the Dashboard when a site sync imports them. Sync leaves them out while **Non-MainWP changes data** is unchecked under **Select data to sync** in **Advanced Settings**, and a site with many new changes can take more than one sync.
+
+## Open a row's details
+
+Requires MainWP Dashboard 7.0 or later.
+
+Click the arrow at the start of a row to open its details. They include:
+
+- **What changed on the site**: the event, the object, and the site, with the title before a rename and before-and-after values for WooCommerce price, stock, and order status changes. Rows for a created or revoked application password show the password's name.
+- **Steps**: on the outcome row of an AI request, the steps of that request.
+- **Who and how**: for an AI request, the AI tool, who it was working for, how it connected, the IP address it came from, what allowed it (a person's approval, an approval rule, or a task approval), and the safety backup state. For other rows, the user, the method, and the IP address.
+
+Buttons below the details:
+
+- **Copy summary for client** copies a plain-text summary of the row. See [Share activity with a client](#share-activity-with-a-client).
+- **Filter by this key** or **Filter by this user** sets the page's filters to that key or user.
+- **Reason and code** opens the request on the **Agent approvals** page of the Agent Bridge add-on. It appears on the outcome row of an AI request when the Agent Bridge add-on lets you open that request.
+
+If an AI request's outcome row shows no site changes yet, the details say why. For example, the site may need a newer MainWP Child, or Network Activity logging may be off. When the changes should arrive with the next sync, users who can sync sites also see a **Sync Site** button.
+
+## Share activity with a client
+
+Requires MainWP Dashboard 7.0 or later.
+
+Two tools take activity out of the Dashboard.
+
+**Copy summary for client** is in a row's details. It copies a short plain-text summary you can paste into an email: when the change happened, what changed on which site, who made it, and who approved it, when an approver is recorded. For a row that belongs to an AI request, the summary covers that request's rows, up to the first 500 you can open. The summary leaves out IP addresses, application password and key names, request IDs, safety backup details, and the code and reasoning behind an AI request. It does name people, the AI tool, and the site.
+
+**Export CSV** is in the toolbar next to **Show Filters**. It downloads the rows the table lists for your current filters, search, and view, up to 5,000 rows, as `network-activity-YYYY-MM-DD.csv`. If more rows match, a notice says how many were exported; narrow the filters to export the rest. Dismissed rows are not exported. The CSV includes the IP address, key, request ID, and the **Likely AI tool (guess)** column, so review it before you send it to anyone outside your team.
+
+## Open Network Activity for one site or plugin
+
+Requires MainWP Dashboard 7.0 or later.
+
+These links open Network Activity with filters already set:
+
+- **View All Changes** in a site's **Network Activity** widget filters the page to that site and opens the first page of results.
+- **View changes** on a plugin row in **MainWP > Plugins > Manage Plugins** filters the page to that site and that plugin. A **Plugin** chip shows the plugin name; remove the chip to see all of the site's changes. The plugin filter matches the plugin's exact name, and **Export CSV** and **Dismiss all** follow it.
+
+These links don't change your saved filters. Network Activity opens only for users with **Manage Insights Actions**, even when the link shows in a widget. A link that names only sites you can't open shows no rows.
+
+## Who can use Network Activity
+
+Requires MainWP Dashboard 7.0 or later.
+
+Administrators can use all of Network Activity. For a Team Control role, these rights decide what the user sees:
+
+- **Manage Insights Actions**, in the **Sites Changes** group, opens the Network Activity page, row details, **Copy summary for client**, and **Export CSV**. The same right is needed for the activity abilities that the MainWP AI Assistant and MCP clients use.
+- A site's **Network Activity** widget is on the site's **Overview** page, which needs **Access Site Overview** in the **Sites** group.
+- The REST API returns one site's changes made outside MainWP to a user with **Access Insights Dashboard** (in the **Sites Changes** group) or **Access Site Overview**.
+
+Without **Manage Insights Actions**, a user who can open a site's **Overview** page sees only the **Outside MainWP** view in its widget. Widgets that cover several sites, on **MainWP > Operations** and client **Overview** pages, show a message that you can't view the activity and which right to ask an administrator for.
+
+Users who can open only some sites see only those sites' rows: on the page, in widgets, in CSV exports and client summaries, and through the activity abilities.
+
+### REST API
+
+Requires MainWP Dashboard 7.0 or later.
+
+`GET /wp-json/mainwp/v2/sites/{id_or_domain}/non-mainwp-changes` returns rows with the **Outside MainWP** source when `source` is omitted, empty, or `wpadmin`. `source=dashboard` returns rows with the **Dashboard** source, which can include actions by an AI tool through MainWP MCP Server, and `source=all` returns rows from every source, including **AI agent**. Every request needs **Access Insights Dashboard** or **Access Site Overview**. Any `source` other than `wpadmin` also needs **Manage Insights Actions**. A key whose user lacks a required right gets a `403` response with the code `mainwp_insufficient_right`. See [Sites Endpoints](/api-reference/rest-api/sites).
+
+## Ask the AI Assistant or an MCP client about activity
+
+Requires MainWP Dashboard 7.0 or later.
+
+The MainWP AI Assistant and MCP clients read Network Activity through the `mainwp/query-activity-v1` and `mainwp/get-activity-summary-v1` abilities. Both accept a `plugin_name` filter:
+
+- Use the plugin's name as **Manage Plugins** shows it, for example `WooCommerce`. The name must match exactly; plugins whose names only contain it are left out.
+- Leave the `context` filter empty when you use `plugin_name`.
+- The results match the rows the plugin's **View changes** link lists for the same site and date range. The abilities cover the last 30 days unless you pass dates, and at most 90 days; the **View changes** link has no date limit.
+
+Both abilities need **Manage Insights Actions** for Team Control roles and return only rows from sites the user can open.
+
+## Use Network Activity on a phone
+
+Requires MainWP Dashboard 7.0 or later.
+
+The Network Activity table fits phone screens. Each row shows the date, the event and object, and one line with who made the change and the site, for example `Claude Code for Dana · Sunny Side Bakery`. The **User**, **Actor**, **AI tool**, **Website**, and **Source** columns are hidden; open a row's details to see them. The row checkboxes stay, so **Bulk actions** still work, and the quick view buttons wrap onto two lines.
+
+## Keep Agent Changes Separate From Your Team's
+
+Network Activity records the WordPress account a change was made with. For changes made through MainWP, it also records the AI tool that reported itself. For changes made on the site, it can't tell whether a person or an AI agent was using the account. If an agent signs in to WP Admin with a team member's username and password, its changes are recorded as that team member's.
+
+To keep agent changes attributable:
+
+- **Connect agents through MainWP.** Changes made through MainWP MCP Server are labeled **via MainWP MCP**, and you can select them with the **Agent** filter. In MainWP Dashboard 7.0 and later, they also show as AI in the **Actor** column, with the AI tool.
+- **Give an agent its own WordPress user when it has to work on a child site directly.** Use the lowest role that covers the work. Its changes then appear under that user, and you can remove its access without affecting anyone else.
+- **Create a separate Application Password for each tool.** Name it after the tool, so you can revoke one tool's access without breaking the others. With MainWP Dashboard 7.0 and MainWP Child 7.0 or later, Network Activity shows the password's name on changes the site records with it.
+- **Don't share a team member's login with an agent.** Once its changes are recorded under that person's name, Network Activity can't separate them later.
 
 ---
 
@@ -123,7 +275,7 @@ Open **MainWP > Operations**, an individual child site **Overview**, or an indiv
 In the **Network Activity** widget, click the three-dot menu.
 </Step>
 <Step title="Select Non-MainWP Changes">
-Choose **Non-MainWP Changes** to show WP Admin-originated events only.
+Choose **Non-MainWP Changes** to show WP Admin-originated events only. In MainWP Dashboard 7.0 and later, this choice is named **Outside MainWP**.
 </Step>
 </Steps>
 
@@ -136,7 +288,7 @@ Choose **Non-MainWP Changes** to show WP Admin-originated events only.
 Go to **MainWP > Sites > Network Activity** (`admin.php?page=InsightsManage`).
 </Step>
 <Step title="Set source filter">
-In the **Source** filter, select **WP Admin**.
+In the **Source** filter, select **WP Admin**. In MainWP Dashboard 7.0 and later, select **Outside MainWP**. The **Outside MainWP** quick view above the table also lists these rows, but it applies on top of the **Source** filter, so it shows nothing while that filter is set to other sources only.
 </Step>
 <Step title="Apply the filter">
 Click **Filter** to show only Non-MainWP Changes.
@@ -147,15 +299,17 @@ Click **Filter** to show only Non-MainWP Changes.
 
 ## Dismiss Events in Bulk or Per Row
 
-Network Activity supports three dismissal actions:
+In MainWP Dashboard 7.0 and later, Network Activity supports three dismissal actions. **Dismiss all** and **Dismiss selected** are in the **Bulk actions** menu above the table.
 
 - **Dismiss** archives the event on that row.
-- **Dismiss Selected Changes** archives only the rows you select using their checkboxes.
-- **Dismiss All Changes** archives all active Network Activity logs across your Dashboard, including logs excluded by the current filters or not displayed on the current page.
+- **Dismiss selected** archives only the rows you select using their checkboxes.
+- **Dismiss all** archives every row that matches the current filters, search text, quick view, and plugin filter, on every page of results. It doesn't touch rows the filters leave out, or rows from sites you can't open.
 
-To dismiss only specific logs, select their checkboxes and use **Dismiss Selected Changes**. Filters do not limit **Dismiss All Changes**.
+Check the filters and date range before you use **Dismiss all**; the confirmation reads "You are about to dismiss all changes that match the current filters." **Dismiss all** isn't offered while the page shows a single AI request. **Dismiss** refuses a row from a site you can't open.
 
-Dismissal removes logs from the active activity list; it does not undo the original changes on your sites. All dismiss actions require confirmation before execution.
+Before MainWP Dashboard 7.0, the buttons are named **Dismiss Selected Changes** and **Dismiss All Changes**, and **Dismiss All Changes** archives all active logs across your Dashboard, whatever the filters.
+
+Dismissal archives logs and removes them from the active activity list; it does not undo the original changes on your sites. All dismiss actions require confirmation before execution.
 
 <Info>
 Dismissal actions are available on the Network Activity page. The Network Activity widget has no dismissal controls; click **View All Changes** to open the page and dismiss events.
