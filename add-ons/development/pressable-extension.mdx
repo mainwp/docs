@@ -112,18 +112,20 @@ The Settings tab shows whether credentials are configured. The Client ID and Cli
 
 To disconnect, select **Clear the configured Pressable credentials** and click **Save Settings**. This clears the saved connection and synced site data. It does not delete sites at Pressable.
 
-## Empty-state placeholders
-
-The Dashboard tab shows contextual placeholders when there is nothing to display:
-
-- **No credentials saved** — a *Pressable API Credentials Required* placeholder links you to the Settings tab to add a Client ID and Client Secret.
-- **Credentials saved but no mapped sites** — a *No Mapped Pressable Sites* placeholder explains: "Sites appear here when they are mapped to a site in this MainWP Dashboard."
-
-These replace the previous empty table so the next step is always clear.
-
 ## Integration Dashboard Page
 
-This page contains all of the features or shortcuts to the features of the Pressable Integration. ![Pressable Dashboard showing connected sites with CDN, State, and Environment columns](/images/add-ons/pressable-dashboard-overview.png) This table will contain all sites from the Pressable account you connected in the integration settings that are also added to this MainWP Dashboard. Sites from the Pressable account that are not mapped to a child site in your MainWP Dashboard will NOT be shown here. Sites that Pressable returns for other accounts, such as sites shared with you as a collaborator, are excluded. Only sites owned by the connected account are managed.
+Go to **MainWP > Add-ons > Pressable > Dashboard**. In Pressable Integration 5.2, the table lists sites that the connected Pressable account owns and that are mapped to child sites you can access in your MainWP Dashboard. Sites shared with you as a collaborator are excluded.
+
+![Pressable Dashboard showing connected sites with CDN, State, and Environment columns](/images/add-ons/pressable-dashboard-overview.png)
+
+### If the Site List Is Empty
+
+- **Pressable API Credentials Required**. Open **Settings** and enter your Pressable Client ID and Client Secret.
+- **No Mapped Pressable Sites**. Check that the connected account owns the site and that you have access to the corresponding child site. Click **Reload Pressable API Data** to refresh the list.
+
+The **Dashboard** tab in version 5.2 has no controls for applying URL matches. If you manage mappings through the Abilities API, see [Replace a Site Mapping](/api-reference/abilities-api/pressable#replace-a-site-mapping).
+
+### Read the Site Table
 
 Backup and creation timestamps in the table show a human-readable elapsed time (for example, *2 days ago*) on hover, and sort by their underlying date.
 
