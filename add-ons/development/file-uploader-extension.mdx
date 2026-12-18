@@ -26,7 +26,7 @@ addonType: extension
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="extension"
-  data-version="5.0.2"
+  data-version="5.1.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-file-uploader-extension/"
   data-owned-by="Jestart LLC"
@@ -83,6 +83,8 @@ When the upload path is inside `wp-content/uploads`, `wp-content/languages`, `wp
 - Staged files are limited to 50 MiB each, 100 files, and 500 MiB in total per Dashboard user.
 - Uploading to `wp-content/plugins`, `wp-content/themes`, or `wp-content/mu-plugins` requires the plugin or theme editing capabilities. Setting `DISALLOW_FILE_EDIT` on the Dashboard blocks these destinations.
 - In `wp-content/uploads`, File Uploader refuses server-executable and server-configuration files such as `.php` or `.htaccess`.
+
+If you click **Remove File** on a staged file that a pending deployment or rollback is still using, File Uploader keeps the file and shows this message below it: "An active deployment is using this file. Try again when it finishes." Remove the file again after the deployment completes. If your Dashboard cannot confirm the removal, the file stays listed with an error message. Refresh the page to check whether it is still there.
 
 ## Abilities API
 
