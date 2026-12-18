@@ -17,7 +17,7 @@ thirdPartyPlugin: Matomo
   data-addon-type="integration"
   data-version="5.3"
   data-developer="MainWP"
-  data-changelog-url="https://mainwp.com/changelog/mainwp-matomo-piwik-extension/"
+  data-changelog-url="https://mainwp.com/changelog/mainwp-matomo-extension/"
   data-integrates-with="Matomo"
   data-owned-by="InnoCraft"
   data-privacy-url="https://matomo.org/privacy-policy/"
@@ -128,44 +128,34 @@ If you change the Matomo server or replace its token, review your site assignmen
 
 ## Refresh Visitor Data
 
-Your Dashboard caches each site's Matomo analytics and reuses that data for the rest of the day. To fetch current figures for one site:
+With Matomo Integration 5.3 or later, you can refresh one site's analytics even if your MainWP Dashboard already has data for today. You need access to the Matomo Add-on and the site, plus the WordPress `manage_options` capability.
 
-<Steps>
-  <Step title="Open Visitor Data">
-    Go to **MainWP > Add-ons > Matomo > Visitor Data**.
-  </Step>
-  <Step title="Select the site">
-    Choose the site in the **Select website** dropdown.
-  </Step>
-  <Step title="Fetch the data">
-    Click **Fetch Latest Data**.
-  </Step>
-</Steps>
+1. Open **MainWP > Add-ons > Matomo > Visitor Data**.
+2. Choose a site from **Select website**.
+3. Click **Fetch Latest Data**.
 
-In Matomo Integration 5.3 and later, **Fetch Latest Data** reloads the Matomo property list, then fetches the selected site's analytics again, even if your Dashboard already cached data for that site today. The page stays on the selected site and shows the result:
+The Add-on reloads the Matomo property list, then requests analytics for the selected site. If no site is selected, it refreshes only the property list.
 
-| Message | Meaning |
-|---------|---------|
-| Visitor data refreshed for this site. | All reports were fetched and saved. |
-| Visitor data refreshed for this site. Some Matomo reports are unavailable. | The visit and pageview totals were saved, but one or more other reports failed. Widgets reuse earlier values for the same property and period where available. |
-| Another refresh saved visitor data for this site. | A different refresh saved data first. The widgets show those results. |
-| The reporting day changed during the refresh. | The refresh crossed midnight. Reload **Visitor Data** to fetch the new date range. |
-| Matomo did not return a usable visitor summary for this site. | Matomo did not return the visit totals, so your Dashboard kept the previously cached data. |
-| Visitor data could not be refreshed. | Check site access, the Dashboard connection to the site, and its Matomo property assignment. |
+### Check the Refresh Result
 
-If no site is selected, **Fetch Latest Data** reloads only the property list and shows **Matomo property list refreshed.**
+| Message | What to do |
+|---------|------------|
+| Visitor data refreshed for this site. | Review the updated widgets for the selected site. |
+| Visitor data refreshed for this site. Some Matomo reports are unavailable. | Check the MainWP log for missing reports. Widgets can show earlier values for the same property and period, including pageviews. |
+| Another refresh saved visitor data for this site. | Review the results saved by the other refresh. |
+| The reporting day changed during the refresh. | Reload **Visitor Data** to fetch the new date range. |
+| Matomo did not return a usable visitor summary for this site. | Check the Matomo connection and try again. The Add-on keeps any previously cached data. |
+| Visitor data could not be refreshed. | Check your access to the site, its connection to your Dashboard, and its Matomo property assignment. |
 
-When some reports are missing, your Dashboard tries again for only those reports on a later page load, at most once every 15 minutes. The Matomo entries in the MainWP log name the reports that were unavailable.
+After a partial refresh, the Add-on waits at least 15 minutes before retrying missing reports on a page load. You can click **Fetch Latest Data** to request all reports again sooner.
 
-### Unavailable Values
+### Read the Widgets
 
-In Matomo Integration 5.3 and later, the widgets mark missing data instead of showing zeros:
+The **Summary** widget compares the selected period with the previous period of the same length. The **Pageviews** column uses Matomo's pageview count, which can differ from the total number of actions. Select **Visits** in the graph menu to see visits over time.
 
-- A summary value that Matomo did not return shows **Unavailable**, and no percentage change is shown for it.
-- A widget whose report is missing shows **Report unavailable**.
-- If the visit totals are missing, the **Summary** widget shows **Visitor summary unavailable**.
-
-The **Summary** widget compares the current reporting period with the previous period of the same length. Its **Pageviews** column uses Matomo's pageview count rather than the total number of actions. The first graph option is now labeled **Visits** instead of **Views**.
+- **Unavailable** means a summary value is missing. If either period lacks a value, the widget omits the percentage change.
+- **Report unavailable** means the widget has no data for that report.
+- **Visitor summary unavailable** means the visit total is missing.
 
 ## After Updating to Matomo 5.2
 
