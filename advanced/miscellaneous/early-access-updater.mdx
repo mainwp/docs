@@ -188,9 +188,20 @@ When enabled, and after you give nightly consent, all child sites receive nightl
 
 Click **Update to Nightly Build** to update MainWP Child to the latest nightly build from mainwp.com on all eligible sites after you confirm the action. A site is eligible when you gave nightly consent and Early Access is enabled for it, either through the global Child setting or its own setting. The Dashboard prepares sites for the update only when you start this action. Invalid site selections don't start the preparation.
 
-A modal window then lists each site with a **Pending** status. The progress bar starts at zero and counts up to the total number of prepared sites as your Dashboard reports site-by-site results.
+A modal window then lists each site with a **Pending** status. The progress bar starts at zero and counts each site your Dashboard finishes processing. Sites that never start don't advance it.
 
-Your Dashboard updates one site first and stops the rollout if that site fails. After the first site succeeds, two failures stop the Dashboard from starting new updates. Updates already in progress can finish, and the dialog lists the sites the Dashboard skipped. After each nightly install, the Dashboard verifies that MainWP Child is active and running the expected version.
+Before it installs anything, your Dashboard checks the MainWP Child version on each site. A site that already runs the target nightly build and has MainWP Child active is marked **Already current** and is left unchanged.
+
+Your Dashboard updates one site first. If any site fails before the first successful installation, the rollout stops. An **Already current** site doesn't count as that first success. After the first successful installation, two failures stop your Dashboard from starting new updates. Updates already in progress can finish, and sites that never started show **Not updated: the rollout stopped**. After each nightly install, your Dashboard verifies that the site reports the requested MainWP Child version and that the plugin is active before it reports success.
+
+When the rollout finishes or stops, a message at the top of the modal shows:
+
+- Why the rollout stopped, if it did: **The rollout stopped before the first successful installation.** or **The rollout stopped after two failures.**
+- Each failed site with its error message
+- Counts for **Updated**, **Failed**, **Already current**, and **Untouched** sites
+- A **Not started:** list naming the untouched sites
+
+If your Dashboard shows **Reload this page before starting a nightly Child rollout.**, reload the page and start the rollout again. This happens when the open page doesn't match the installed Early Access Extension version, for example after you update the extension. If a new nightly build becomes available during a rollout, your Dashboard doesn't install it. Sites that start after the change fail with **The nightly Child build changed. Start a new rollout to use the new build.** Start a new rollout to install the new build.
 
 ### Check for Updates
 
