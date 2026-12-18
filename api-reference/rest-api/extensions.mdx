@@ -163,23 +163,23 @@ In Time Tracker 5.3 and later, REST v2 applies the Time Tracker permissions and 
 | GET | `/time-tracker/buckets` | List buckets | Optional filters |
 | GET | `/time-tracker/buckets/{bucket_id}` | Get one bucket | `bucket_id` |
 
-A key without access to the Time Tracker extension receives HTTP 403 on every route. The task, timer, and bucket routes require these Time Tracker permissions:
+If the API key's user lacks access to the Time Tracker Add-on, Time Tracker returns HTTP 403. Check the user's permissions for the requested operation.
 
-| Routes | Required Time Tracker permissions |
+| REST v2 operation | Required Time Tracker permissions |
 |---|---|
-| `GET /time-tracker`, `GET /time-tracker/tasks/{task_id}`, client and site task lists | View tasks |
-| `POST /time-tracker/tasks/add` | View tasks, Create task |
-| `PUT /time-tracker/tasks/{task_id}/edit` | View tasks, Edit task |
-| `POST /time-tracker/tasks/{task_id}/start`, `pause`, and `stop` | View tasks, Track time |
-| `GET /time-tracker/buckets`, `GET /time-tracker/buckets/{bucket_id}`, client bucket lists | View buckets |
+| List tasks, including tasks for a client or site, or get one task | View tasks |
+| Create a task | View tasks and Create task |
+| Edit a task | View tasks and Edit task |
+| Start, pause, or stop a timer | View tasks and Track time |
+| List buckets, including buckets for a client, or get one bucket | View buckets |
 
-The settings and client routes have no matching Time Tracker permission, so they use your Dashboard's page rights instead:
+For users restricted to selected sites, every site on a task must be accessible. A client is visible if the user can access at least one of its sites. The client response includes only those sites. Creating or editing a task also requires **Track time** if the request changes its timer state or hours, or includes time logs.
 
-- `GET /time-tracker/settings` requires access to the Time Tracker extension. Without **View billing**, it returns only the timer preferences.
-- `GET /time-tracker/clients` also requires the `manage_clients` right.
-- `GET /time-tracker/clients/{id_or_email}` and `GET /time-tracker/clients/{id_or_email}/settings` also require `manage_clients` or `access_client_dashboard`.
+The settings and client routes use these access rules.
 
-A key limited to some sites sees only tasks whose sites are all in its list. Clients appear when at least one of their sites is in the list, and client responses list only those sites. Records outside that scope are treated as not found. Changing a task's timer state or tracked hours through the edit route also requires **Track time**.
+- `GET /time-tracker/settings` requires Add-on access. Without **View billing**, the response includes only timer preferences.
+- `GET /time-tracker/clients` also requires the `manage_clients` Dashboard permission.
+- `GET /time-tracker/clients/{id_or_email}` and `GET /time-tracker/clients/{id_or_email}/settings` also require either `manage_clients` or `access_client_dashboard`.
 
 ---
 
