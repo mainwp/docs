@@ -88,6 +88,8 @@ If you want destructive operations off the table completely, enable safe mode:
 }
 ```
 
+In MCP Server 1.10.0 and earlier, safe mode allows site syncing, activating or deactivating plugins and switching themes on Dashboards before 6.4.1, and applying updates on Dashboards before 6.3.
+
 Starting with the next MCP Server release, safe mode refuses to run tools the Dashboard has not explicitly marked as both read-only and non-destructive. This includes site syncing. Blocked calls return `SAFE_MODE_BLOCKED` before reaching your Dashboard. Supported update tools can still return a plan without applying updates.
 
 We recommend running your first sessions in Safe Mode to verify your connection with these operations blocked.
