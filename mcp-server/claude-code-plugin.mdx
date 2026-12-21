@@ -74,7 +74,7 @@ Claude Desktop can make WordPress site changes through MainWP when the required 
 | **Blocked** | Claude cannot call the tool. Change the permission before asking it to apply that operation. |
 | **Always allow** | Claude can call that tool without asking for Desktop approval each time. Your MCP server's policies still apply. |
 
-Desktop approval does not override your MCP server's settings. A read-only tool allowlist removes write tools; safe mode blocks operations classified as destructive. Safe mode alone is not read-only because some permitted operations still change sites. Keep your MCP server's `requireUserConfirmation` enabled. See [Safety & Permissions](/mcp-server/safety) and [Restrict Tools](/mcp-server/guides/restrict-tools).
+Desktop approval does not override your MCP server's settings. A read-only tool allowlist removes write tools. Starting with the next MCP Server release, safe mode blocks changes, including site syncing, while keeping otherwise available write tools listed. Keep your MCP server's `requireUserConfirmation` enabled. See [Safety & Permissions](/mcp-server/safety) and [Restrict Tools](/mcp-server/guides/restrict-tools).
 
 For the Desktop bundle, put `safeMode`, `allowedTools`, `blockedTools`, and `requireUserConfirmation` in `~/.config/mainwp-mcp/settings.json`. The bundle's **Configure** form has only the three connection fields. Turn the extension off and on after changing the file; see the [configuration file instructions](/mcp-server/reference/configuration#configuration-file).
 
@@ -141,12 +141,12 @@ Installing the plugin does not make your MainWP Dashboard read-only. What Claude
 | Configuration | What you can do in Claude Code |
 | ------------- | ----------------------------- |
 | Read-only tool allowlist | Inspect sites, diagnose problems, and prepare reports or plans. Claude cannot apply changes because the write tools are unavailable. |
-| Safe mode (`safeMode: true`) | Read data and use operations the Dashboard classifies as non-destructive. Plugin and theme activation and site syncing can still change your sites. Destructive calls are blocked, including updates on Dashboard 6.3 and later. |
+| Safe mode (`safeMode: true`) | Starting with the next MCP Server release, safe mode refuses to run tools the Dashboard has not explicitly marked as both read-only and non-destructive. This includes site syncing. Supported update tools can still return a plan with `dry_run: true` without applying updates. |
 | Normal operation (`safeMode: false`, the default) | Ask Claude to make changes through the available tools. Destructive operations require the server's confirmation flow when `requireUserConfirmation` is enabled, as it is by default. |
 
-For strictly read-only access, use the [read-only tool allowlist](/mcp-server/guides/restrict-tools#ready-made-configurations). Safe mode alone is not read-only; on Dashboards before 6.3, it also permits updates.
+To hide write tools, use the [read-only tool allowlist](/mcp-server/guides/restrict-tools#ready-made-configurations). Safe mode keeps otherwise available write tools listed.
 
-To carry out a change, the tool for that operation must be available: include it if you use `allowedTools`, and make sure `blockedTools` does not exclude it. Safe mode must be off for a destructive operation. Keep `requireUserConfirmation` enabled, review the preview or confirmation request, and approve the specific operation before Claude executes it. Approval cannot override safe mode, tool filters, or WordPress permissions. See [Safety & Permissions](/mcp-server/safety).
+To carry out a change, the tool for that operation must be available: include it if you use `allowedTools`, and make sure `blockedTools` does not exclude it. Keep `requireUserConfirmation` enabled, review the preview or confirmation request, and approve the specific operation before Claude executes it. Approval cannot override safe mode, tool filters, or WordPress permissions. See [Safety & Permissions](/mcp-server/safety).
 
 Most `/mainwp:*` commands below inspect data or prepare a plan. For example, `/mainwp:update-workflow` prepares an update plan for review; it does not apply updates automatically. Ask Claude to carry out the changes you want after reviewing the plan. In a read-only session, you must first change the server configuration to expose the required write tools and restart Claude Code.
 
@@ -165,7 +165,7 @@ The plugin ships no `env` map by design. Preserve those values in the launching 
 
 ## The agent skill
 
-The `mainwp-dashboard` skill loads automatically when a task involves managing sites through MainWP. It teaches the agent how this server behaves: the tool catalog comes from your Dashboard at runtime and varies with version, add-ons, and filtering; destructive operations stop for user confirmation; safe mode blocks destructive calls at execution, tool filtering can remove tools on purpose, and the agent reports either rather than working around it.
+The `mainwp-dashboard` skill loads automatically when a task involves managing sites through MainWP. It teaches the agent how this server behaves: the tool catalog comes from your Dashboard at runtime and varies with version, add-ons, and filtering; destructive operations stop for user confirmation; safe mode can block calls at execution, tool filtering can remove tools on purpose, and the agent reports either rather than working around it.
 
 ## Workflow commands
 

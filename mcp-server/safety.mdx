@@ -88,20 +88,20 @@ If you want destructive operations off the table completely, enable safe mode:
 }
 ```
 
-Safe Mode blocks destructive execution with `SAFE_MODE_BLOCKED` before the call reaches your Dashboard. It also blocks the Agent Bridge tool `run_site_ability_write_v1`, including for site abilities classified as non-destructive, in MCP Server builds that include the site-write restriction. The 1.10.0 release predates that restriction. Where the restriction applies, Safe Mode blocks the call before Dashboard approval.
+Starting with the next MCP Server release, safe mode refuses to run tools the Dashboard has not explicitly marked as both read-only and non-destructive. This includes site syncing. Blocked calls return `SAFE_MODE_BLOCKED` before reaching your Dashboard. Supported update tools can still return a plan without applying updates.
 
 We recommend running your first sessions in Safe Mode to verify your connection with these operations blocked.
 
 <Warning>
-Safe mode still allows site syncing. On Dashboards before 6.4.1, plugin activation, plugin deactivation, and theme activation also work. On Dashboards before 6.3, updates do too, and a bad update can break a site. To limit the client to read tools, see [Set up read-only access](/mcp-server/guides/restrict-tools#set-up-read-only-access).
+Safe mode keeps otherwise available write tools listed. To hide them, see [Set up read-only access](/mcp-server/guides/restrict-tools#set-up-read-only-access).
 </Warning>
 
-| | Safe mode | Confirmation flow |
+| | Safe mode (next MCP Server release) | Confirmation flow |
 | --- | --- | --- |
-| Purpose | Block all destructive operations | Allow them with your approval |
+| Purpose | Allow execution only for tools marked both read-only and non-destructive, with an exception for supported update previews | Allow destructive operations with your approval |
 | Good for | Testing, demos, training, first-time setup | Day-to-day production use |
 | Deletions | Blocked | Allowed after preview and confirmation |
-| Updates (Dashboard 6.3 and later) | Execution blocked. MainWP MCP Server 1.6.0 and later can still preview supported updates with `dry_run: true` when you omit `user_confirmed` | Allowed after preview and confirmation |
+| Updates (Dashboard 6.3 and later) | Blocked. To get a plan without applying updates, use `dry_run: true` and omit `user_confirmed` on supported update tools. | Allowed after preview and confirmation |
 | Plugin activation and deactivation, and theme activation (Dashboard 6.4.1 and later) | Blocked | Allowed after preview and confirmation |
 | You experience | AI says "I can't do that" | AI shows a preview and asks |
 | Default | Off | On |
@@ -114,7 +114,7 @@ The server marks dangerous tools, instructs the AI to preview before executing, 
 
 The server-side gates above cannot be talked around: a deletion without a valid token does not execute. If you do not trust the AI client in front of them, add layers it cannot see past:
 
-- **Safe mode** blocks destructive execution at the server.
+- **Safe mode** applies the [execution restrictions above](#safe-mode-block-deletions-entirely) at the server.
 - **`blockedTools`** removes dangerous tools from the AI's view entirely, so there is nothing to misuse.
 
 ```json
