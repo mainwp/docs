@@ -7,7 +7,9 @@ description: >-
 
 Each app below connects to your Dashboard's MCP address. Before you start, turn on remote AI connections and run the self-test, as described in the [overview](/mcp-server/remote/overview#turn-on-remote-ai-connections).
 
-The examples on this page use `https://your-dashboard.com`. The **Which app are you connecting?** section of **MainWP > AI > MainWP MCP > Connect an app** shows the same configurations with your Dashboard's real address, so copy from there when you can.
+In **MainWP > AI > MainWP MCP > Connect an app**, find **Connect your app** and open the tab for [Claude](#claude), [Claude Code](#claude-code), [ChatGPT](#chatgpt), [Cursor](#cursor), [VS Code](#vs-code) or [Codex CLI](#codex-cli). For other apps, open **More apps** and use **Select an app**.
+
+If your app only needs an address, click **Copy** beside the shared **Server URL** at the top of the page. If the tab shows a command or settings, copy those from the tab. They already contain your Dashboard's address. The examples below use `https://your-dashboard.com`.
 
 <Note>
 App menus and settings screens change between versions. The configuration shown for each app comes from the Dashboard; if a menu label in the app differs from the one named here, look for the app's custom connector or MCP server settings.
@@ -26,7 +28,7 @@ App menus and settings screens change between versions. The configuration shown 
 
 Jan and LM Studio can also use a connection token.
 
-**Sign-in details the Dashboard ships.** Claude, Claude Code, ChatGPT, VS Code, Codex CLI, Zed and Goose are known to the Dashboard by their published client IDs. You only add the MCP address.
+**Sign-in details the Dashboard ships.** Claude, Claude Code, ChatGPT, VS Code, Codex CLI, Zed and Goose are known to the Dashboard by their published client IDs.
 
 **Fixed client IDs.** Cursor and Gemini CLI use the client IDs `mainwp-cursor` and `mainwp-gemini-cli`, which their configurations below already contain. Each has a switch under **Known apps** on the panel's **Advanced > Allowed Apps** tab, on by default. The panel and the consent screen name Cursor as "Cursor, or another program using Cursor's settings" and Gemini CLI as "Gemini CLI, or another program on your computer using Gemini CLI's settings", because any program can use those client IDs.
 
@@ -38,17 +40,9 @@ Jan and LM Studio can also use a connection token.
 
 ### Claude
 
-For claude.ai custom connectors. The Dashboard shows:
-
-```text
-Name: MainWP
-URL: https://your-dashboard.com/wp-json/mainwp-remote/v1/mcp
-Authentication: OAuth
-```
-
 <Steps>
   <Step title="Add a custom connector">
-    In Claude, open the connector settings and add a custom connector. Enter **MainWP** as the name and paste the MCP address as the URL.
+    In Claude, open the connector settings and add a custom connector. Enter **MainWP** as the name and paste the **Server URL** you copied from the Dashboard.
   </Step>
   <Step title="Connect">
     Click to connect. Claude opens your Dashboard's consent screen, which names the app **Claude (claude.ai)**. Approve it.
@@ -59,27 +53,13 @@ Claude puts the approval link for [Dashboard-tier actions](/mcp-server/remote/ap
 
 ### Claude Desktop
 
-Claude Desktop uses the same custom connectors as claude.ai and the same configuration:
-
-```text
-Name: MainWP
-URL: https://your-dashboard.com/wp-json/mainwp-remote/v1/mcp
-Authentication: OAuth
-```
-
-Add the connector the same way as for [Claude](#claude). The consent screen names it **Claude (claude.ai)** too.
+Choose **Claude Desktop** under **More apps** in the Dashboard. Add a custom connector in Claude Desktop using the shared **Server URL**, as in the [Claude steps](#claude). The consent screen names it **Claude (claude.ai)** too.
 
 ### ChatGPT
 
-```text
-Name: MainWP
-URL: https://your-dashboard.com/wp-json/mainwp-remote/v1/mcp
-Authentication: OAuth
-```
-
 <Steps>
   <Step title="Add the connector">
-    In ChatGPT, open **Plugins**, select **+ > Add custom MCP server**, and enter **MainWP** with the MCP address and **OAuth** authentication. Review the server's risk warning before creating the plugin. Your account and workspace must allow custom MCP servers; follow [OpenAI's current setup and workspace-permission instructions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
+    In ChatGPT on the web, open **Plugins** and select **+ > Add custom MCP server**. Enter **MainWP** as the name, paste the **Server URL** you copied from the Dashboard, and choose **OAuth**. Review the server's risk warning before creating the plugin. Your account and workspace must allow custom MCP servers. See [OpenAI's setup and workspace-permission instructions](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
   </Step>
   <Step title="Connect">
     ChatGPT opens your Dashboard's consent screen, which names the app **ChatGPT (chatgpt.com)**. Approve it.
@@ -97,7 +77,7 @@ ChatGPT keeps its own copy of the tool list. The Dashboard always lists the writ
 
 ### Claude Code
 
-Run this in a terminal:
+Copy the command from the **Claude Code** tab and run it in a terminal.
 
 ```bash
 claude mcp add --transport http mainwp 'https://your-dashboard.com/wp-json/mainwp-remote/v1/mcp'
@@ -109,7 +89,7 @@ For [Dashboard-tier actions](/mcp-server/remote/approval-policies#the-approval-p
 
 ### VS Code
 
-Add this to your MCP configuration file, either the workspace MCP configuration or your user configuration:
+Copy the settings from the **VS Code** tab and add them to `.vscode/mcp.json` in your workspace.
 
 ```json
 {
@@ -126,14 +106,14 @@ Start the server from VS Code. VS Code asks you to sign in and opens the consent
 
 ### Codex CLI
 
-Add this to Codex's `config.toml` MCP configuration:
+Copy the settings from the **Codex CLI** tab and add them to `~/.codex/config.toml`.
 
 ```toml
 [mcp_servers.mainwp]
 url = "https://your-dashboard.com/wp-json/mainwp-remote/v1/mcp"
 ```
 
-Then sign in with `codex mcp login mainwp`. The consent screen names the app **Codex CLI (chatgpt.com)**.
+Run `codex mcp login mainwp` and sign in with your Dashboard account. The consent screen names the app **Codex CLI (chatgpt.com)**. Use interactive Codex for site changes because `codex exec` cancels them before they reach MainWP.
 
 ### Zed
 
@@ -168,7 +148,7 @@ Goose opens the consent screen when it starts the extension. Goose picks a new c
 
 ### Cursor
 
-Add this to Cursor's `mcp.json` configuration:
+Copy the settings from the **Cursor** tab and add them to `~/.cursor/mcp.json`.
 
 ```json
 {
@@ -183,7 +163,7 @@ Add this to Cursor's `mcp.json` configuration:
 }
 ```
 
-Then connect the **mainwp** server from Cursor's MCP settings. The `mainwp-cursor` client ID works with Cursor's desktop and cloud-agent callbacks. It needs the Cursor switch (`mainwp-cursor`) on in **Advanced > Allowed Apps**.
+Connect the **mainwp** server from Cursor's MCP settings and sign in when Cursor asks. The `mainwp-cursor` client ID works with Cursor's desktop and cloud-agent callbacks. It needs the Cursor switch (`mainwp-cursor`) on in **Advanced > Allowed Apps**.
 
 ### Gemini CLI
 
