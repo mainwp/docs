@@ -312,7 +312,13 @@ If Google Analytics shows a similar warning, follow the instructions in the [Goo
 
 **The stored secret for the MainWP Google Search Console Extension is invalid**
 
-In version 6.4, a failed **Sign in with Google** connection refresh can show this notice when MainWP Bridge confirms that the saved site secret is invalid. With your Dashboard's WordPress REST API reachable, click **Reset Now** in the notice. Then retry **Refresh Data** and check the result. If **Reset Now** is disabled, restore REST API access first. Service Account JSON connections do not use the site secret.
+A failed **Sign in with Google** refresh can show this notice when MainWP Bridge confirms that the saved site secret is invalid.
+
+1. Open **Manage Properties** in the Google Search Console add-on.
+2. Click **Reset Now** in the notice. If the button is disabled, [restore access to your Dashboard's WordPress REST API](/troubleshooting/wordpress-rest-api-does-not-respond) first.
+3. Wait for the success message and the page to reload. On the affected property, click **Refresh Data**. If the property shows **Reconnect Property**, use that button and sign in to Google again.
+
+The reset applies to **Sign in with Google** connections. Service Account JSON connections use their own key.
 
 **"Your server does not have the PHP BCMath extension enabled"**
 
