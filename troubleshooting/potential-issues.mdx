@@ -21,7 +21,7 @@ This guide covers the most common issues that prevent MainWP from connecting to 
 - MainWP Dashboard installed and activated
 - MainWP Child plugin installed on the site you're trying to connect
 - Admin access to both Dashboard and child sites
-- Your Dashboard IP address (found at **MainWP > Status**)
+- Your Dashboard's outbound IP address. See [Find Your Dashboard IP](#find-your-dashboard-ip).
 
 ---
 
@@ -32,11 +32,11 @@ When a firewall or security layer blocks requests from your MainWP Dashboard, yo
 - **"Connection timed out after 100000ms"** or **"Site can't be reached"**
 - **"MainWP Child plugin can't be found"** (the request never reaches the website)
 
-<Note>
-Find your MainWP Dashboard IP address at **MainWP > Status** under the Server IP check. You'll need this IP to create firewall exceptions.
-</Note>
-
 The blocking firewall could be ModSecurity, Imunify360, Cloudflare, or another security layer on the child site server.
+
+### Find Your Dashboard IP
+
+Open **MainWP > Info > Server** and look for **Public Dashboard IP** under **Connectivity & Authentication**. Use this address when your child site's firewall needs the Dashboard's outbound IP. If the value is unavailable, ask your Dashboard host for the outbound IP.
 
 ### General Troubleshooting Steps
 
@@ -63,7 +63,7 @@ ModSecurity is a web application firewall (WAF) that may block MainWP connection
 
 <Steps>
 <Step title="Find your Dashboard IP">
-Go to **MainWP > Status** and note your Dashboard IP address.
+Note your [Dashboard's outbound IP](#find-your-dashboard-ip).
 </Step>
 <Step title="Find the ModSecurity error">
 Access your child site server's Nginx/Apache Error Log and find the ModSecurity error generated when your Dashboard tried to connect. Note the **Error ID** (bolded number in this example):
@@ -149,7 +149,7 @@ Cloudflare's firewall can block MainWP Dashboard requests. Create a firewall rul
 
 <Steps>
 <Step title="Get Dashboard IP">
-Go to **MainWP > Info > Server** and note your Dashboard IP address.
+Note your [Dashboard's outbound IP](#find-your-dashboard-ip).
 </Step>
 <Step title="Open Cloudflare WAF">
 In your Cloudflare account, navigate to **Security > WAF**.
@@ -199,11 +199,7 @@ SiteGround's captcha security feature can prevent MainWP Dashboard connections.
 
 **Indicator:** Connection Test shows **HTTP status code 202 Accepted**.
 
-**Resolution:** Contact SiteGround support and request they whitelist your MainWP Dashboard's IP address. Find your IP at **MainWP > Server** under Server IP.
-
-<Note>
-If the Server IP shows a local address like 127.0.0.1, contact your MainWP Dashboard host to get the actual external IP address.
-</Note>
+**Resolution:** Ask SiteGround support to allow your [Dashboard's outbound IP](#find-your-dashboard-ip).
 
 ---
 

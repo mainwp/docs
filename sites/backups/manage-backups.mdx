@@ -198,6 +198,16 @@ For SFTP, you can supply the server's **Host key fingerprint** to verify its ide
 
 Set **Minimum retention (days)** on a destination to protect its copies from automatic cleanup for a minimum period. The default is zero, which disables this protection. See [Minimum Retention at a Destination](#minimum-retention-at-a-destination).
 
+### Send a backup to a new destination
+
+Built-In Backups has no action to upload an existing snapshot to a different destination. To send a new backup to a destination such as Amazon S3, assign the destination before you run the backup.
+
+1. [Add and test the destination](#configure-storage) in **Backups > Storage**.
+2. In **Backups > Manage Backups**, edit the task and select the destination under **Upload to storage**. Save the task, then use **Run Now** to create a new backup with that destination.
+3. Check the new snapshot in **Snapshots & Restore** for **Offsite Verified**.
+
+To keep an older archive separately, [download it](#download-a-backup) if it is available on the Dashboard, then upload it to private storage with your provider's tools. MainWP does not track that copy as a storage destination for the snapshot.
+
 ### S3 Bucket Names with Dots
 
 By default, your Dashboard places the bucket name before the storage endpoint in the request hostname. If the bucket name contains a dot, such as `example.com`, HTTPS requests can fail with an SSL certificate hostname mismatch.
@@ -312,6 +322,8 @@ The first incremental task run is full even when started with **Run Now**. If a 
 
 Built-in backups use database space for task and snapshot records, and disk space for backup files and file inventories. Incremental tracking does not create a database row for every site file.
 
+Backup records use the existing WordPress databases. MainWP Child uses the Child Site's WordPress database settings to create database dumps. Built-In Backups has no separate database or database user setting for backup creation. A separate database and login are available for [Test Restore](#use-your-own-test-restore-database).
+
 | Location | What is stored |
 | --- | --- |
 | Child Site database | Backup and restore task status, progress, and information needed to resume interrupted work |
@@ -416,18 +428,16 @@ Test a full restore on a staging site before relying on a backup for recovery.
 
 By default, Test Restore creates a temporary database for each test and drops it afterward. In MainWP Dashboard 6.5.2 and later, you can supply a dedicated empty database if your host restricts database creation.
 
-In cPanel, create and connect the database in three steps.
+1. In your hosting panel, create an empty database. In cPanel, use **Manage My Databases** (called **MySQL Databases** in older versions). Note the full database name, including any account prefix.
+2. Grant the user **ALL PRIVILEGES** on that database only. Use either the Dashboard's existing database user or a separate user dedicated to Test Restore.
+3. Open [Backup Settings](#find-the-backup-screens) and enter the full name in **Test Restore database**. For a separate user, enter its **Test Restore database username** and **Test Restore database password**. Fill in **Test Restore database host** if it differs from the Dashboard's database host. Click **Save Settings**.
 
-1. Open **Manage My Databases** (called **MySQL Databases** in older versions) and create an empty database. Note its full name, including any account prefix, such as `account_testrestore`.
-2. Under **Add User To Database**, select the new database and the user your Dashboard already uses (`DB_USER` in its `wp-config.php`). Click **Add**, select **ALL PRIVILEGES** for this database, and click **Make Changes**.
-3. In your MainWP Dashboard, open [Backup Settings](#find-the-backup-screens), enter the full name in **Test Restore database**, and save.
-
-Use only letters, numbers, and underscores in the name, up to 64 characters. Use a database dedicated to Test Restore. Your Dashboard rejects its own database and refuses to start the test if it finds tables that Test Restore did not create. Each test deletes the tables it created and leaves the database in place. If another test is using the database, the next test waits. Leave the field empty to use temporary databases again.
+Leave the login fields blank to use the Dashboard's database login. Use only letters, numbers, and underscores in the database name, up to 64 characters. Your Dashboard rejects its own database and refuses to start the test if it finds tables that Test Restore did not create. Each test deletes the tables it created and leaves the database in place. If another test is using the database, the next test waits. Clear **Test Restore database** to use temporary databases again.
 
 | If the message says | What to do |
 | --- | --- |
 | The Test Restore database already has tables | Create a separate empty database for Test Restore, enter its full name, and save **Backup Settings**. |
-| The database user cannot open the Test Restore database | Check that the database exists, grant the Dashboard database user access to it, and save **Backup Settings** again. |
+| The database user cannot open the Test Restore database | Check that the database exists and the user configured for Test Restore has access. Save **Backup Settings** again. |
 
 ### Read Backup Errors
 
