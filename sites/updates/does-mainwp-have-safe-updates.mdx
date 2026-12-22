@@ -9,7 +9,7 @@ description: >-
 
 A Safe Update checks each site, backs it up if your backup settings require it, applies the updates, and checks the site again. When a check fails after the update, you can roll the plugin or theme back to its previous version, or let MainWP re-apply the updates one at a time to find the ones that caused the failure.
 
-Safe Updates is part of MainWP Dashboard and needs no add-on. The plain update buttons still work as before; **Safe Update All** sits beside them, and reads **Safe Update Selected** when you tick rows.
+Safe Updates is built into MainWP Dashboard. On the Updates page, **Safe Update All** sits beside the regular update button. Select rows to change it to **Safe Update Selected**.
 
 ## What You'll Accomplish
 
@@ -24,7 +24,7 @@ Safe Updates is part of MainWP Dashboard and needs no add-on. The plain update b
 - A Dashboard administrator account, or a Team Control user, with an update right for the item types you want to update (**Update Plugins**, **Update Themes**, **Update Translations**, or **Update WordPress**)
 - For rollback: child sites running WordPress 6.3 or later and MainWP Child 7.0 or later
 - For a backup before updating: [Built-In Backups](/sites/backups/manage-backups) with **Require a backup before an update** turned on
-- For the Regression test check: the [Regression Testing](/add-ons/security/regression-testing-extension) add-on, version 5.3.0 or later, on a Dashboard running WordPress 6.9 or later
+- For the Regression test check: the [Regression Testing](/add-ons/security/regression-testing-extension) add-on, version 5.3 or later, on a Dashboard running WordPress 6.9 or later
 
 Updates and site checks use the same requests as ordinary updates and work with current MainWP Child versions. Only rollback needs MainWP Child 7.0.
 
@@ -42,7 +42,7 @@ Go to **Sites > Updates** (`/wp-admin/admin.php?page=UpdatesManage`) and open th
 Tick the rows you want to update. If you tick nothing, the run includes every update on the tab.
 </Step>
 <Step title="Click Safe Update All or Safe Update Selected">
-Click **Safe Update All**, or **Safe Update Selected** when rows are ticked (orange outline, shield icon), beside the update buttons. The **Safe Update** preview opens. Nothing changes on your sites until you confirm.
+Click **Safe Update All** or **Safe Update Selected** (shield icon) to open the **Safe Update** preview. The run starts after you confirm.
 </Step>
 <Step title="Review the preview">
 Choose the checks under **Select checks to run before and after updating**, then review each site's updates, backup status, and checks.
@@ -65,8 +65,8 @@ The preview lists each site with its **Updates** (name and version change), **Ba
 All three checks are on by default:
 
 - **HTTP check**
-- **Uptime monitors**
-- **MainWP Child responds**
+- **Uptime monitor**
+- **MainWP Child**
 
 Untick a check to leave it out of the run. The preview then shows it as **Not selected**.
 
@@ -81,6 +81,7 @@ The **Backup Status** column shows what happens before the site is updated:
 | **Waiting for Offsite Copy** | A recent local backup exists, but its offsite copy is not verified yet. The run waits for it. |
 | **Backup Requirement Bypassed** | You ticked the override below. |
 | **Backup Not Required** | Your settings do not require a backup for this site. |
+| **Skipped** | Built-In Backups is off. Check the message below the label for details. |
 
 When a selected site has no recent backup, or its offsite copy is not verified yet, the preview shows **Update sites that have no recent backup without waiting for one**. Ticking it applies to every site in the run.
 
@@ -152,7 +153,7 @@ When the requirement applies, the run checks for a backup within **Days without 
 
 In a run you start, MainWP waits up to 30 minutes from the start of the backup step. If the backup fails or does not finish in time, the site is skipped with the reason, for example **Backup did not finish**, and nothing is updated on it. If the requirement stops being met after some updates were sent, the site goes back to **Backing up**. When the backup is ready, the rest are sent; if that wait fails or runs out, the rest are not sent, and the updates already sent are still checked. Other sites in the run continue.
 
-When a selected site uses Built-In Backups and the backup requirement applies to it, you need the **Execute Backups** right to preview and start the run. The Dashboard checks this right before it shows the preview. A Safe Updates ability request that sets `ignore_backup_gate` to true does not need it. The override is for sites with no recent backup or a pending offsite copy. Those sites are updated without waiting, and their **Backup Status** column shows **Backup Requirement Bypassed**.
+When a selected site uses Built-In Backups and the backup requirement applies, the run checks the **Execute Backups** right before previewing or starting work. If the run starts with the backup override, sites with a missing backup or pending offsite copy show **Backup Requirement Bypassed** and update without waiting.
 
 See [Require a Backup Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates) for the settings.
 
@@ -162,7 +163,7 @@ See [Require a Backup Before Updates](/sites/backups/manage-backups#require-a-ba
 
 ### Run List
 
-Go to **Sites > Updates > Safe Updates** (`/wp-admin/admin.php?page=SafeUpdates`) to see all runs. Filter them with **All runs**, **Manual**, or **Automatic updates**, or click **Go to Updates** to start a new one.
+Go to **Sites > Updates > Safe Updates** (`/wp-admin/admin.php?page=SafeUpdates`). Choose **All runs**, **Manual**, **Automatic updates**, or **Needs attention**. Click **View Run** for details or **Go to Updates** to start a run.
 
 | Column | Shows |
 |--------|-------|
@@ -175,13 +176,13 @@ Go to **Sites > Updates > Safe Updates** (`/wp-admin/admin.php?page=SafeUpdates`
 
 The status label is blue while a run is running, stalled, or cancelling, and grey when it was cancelled. A finished run is orange when any site needs attention or failed, and green otherwise.
 
-Runs older than 12 months are deleted automatically.
+Runs older than 12 months are deleted automatically. If you manage every site in a finished run, you can also click **Delete**. This removes its history, rollback actions, and report data. Site files and backups are kept.
 
 ### Run Page
 
 The run page shows who started the run and when, a progress bar (**N of M sites finished**), and site counts: **OK**, **Needs attention**, **Resolved**, **Failed**, **Skipped**, and **In progress**. **Resolved** counts sites that needed attention, were then rolled back or marked as expected, and need nothing more.
 
-The site table has the columns **Site**, **Result**, **Updates**, and **Backup Status**, then one column per check (**HTTP check**, **Uptime monitor**, **MainWP Child**, and **Regression Testing** when it applies), plus row actions. Use **All sites** and **Needs attention** to filter the table, and **All runs** to go back to the list.
+The site table has the columns **Site**, **Result**, **Updates**, and **Backup Status**, then one column per check (**HTTP check**, **Uptime monitor**, **MainWP Child**, and **Regression test** when it applies), plus row actions. Use **All sites** and **Needs attention** to filter the table, and **All runs** to go back to the list.
 
 While the run is in progress, the open page refreshes about every 5 seconds.
 
@@ -270,7 +271,7 @@ When **Roll back** is not available, the item says why. Common reasons:
 
 | Reason | Meaning |
 |--------|---------|
-| **Needs MainWP Child X** | No usable copy is recorded for the item, usually because the child site runs a MainWP Child version older than 7.0 |
+| **Needs MainWP Child 7.0** | No usable copy is recorded for the item, usually because the child site runs an older version of MainWP Child |
 | **Needs WordPress 6.3** | The child site runs WordPress older than 6.3 |
 | **Kept version expired** | More than 14 days have passed |
 | **Replaced by a later update** | The item was updated again after this run |
