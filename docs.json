@@ -769,6 +769,7 @@
             "pages": [
               "add-ons/development",
               "add-ons/administrative/bulk-settings-manager-extension",
+              "add-ons/administrative/copy-plugin-settings-between-sites",
               {
                 "group": "Code Snippets",
                 "pages": [
