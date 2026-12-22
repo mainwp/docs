@@ -33,7 +33,7 @@ Dashboard Insights uses this same data source to provide analytics summaries, wh
 
 ## Video Walkthrough
 
-Watch this walkthrough to review activity sources, filter and dismiss logs, configure logging and retention, and use the Network Activity widget.
+Watch this walkthrough to review activity sources, filter and archive logs, configure logging and retention, and use the Network Activity widget.
 
 <iframe
   className="w-full aspect-video rounded-xl"
@@ -186,7 +186,7 @@ Two tools take activity out of the Dashboard.
 
 **Copy summary for client** is in a row's details. It copies a short plain-text summary you can paste into an email: when the change happened, what changed on which site, who made it, and who approved it, when an approver is recorded. For a row that belongs to an AI request, the summary covers that request's rows, up to the first 500 you can open. The summary leaves out IP addresses, application password and key names, request IDs, safety backup details, and the code and reasoning behind an AI request. It does name people, the AI tool, and the site.
 
-**Export CSV** is in the toolbar next to **Show Filters**. It downloads the rows the table lists for your current filters, search, and view, up to 5,000 rows, as `network-activity-YYYY-MM-DD.csv`. If more rows match, a notice says how many were exported; narrow the filters to export the rest. Dismissed rows are not exported. The CSV includes the IP address, key, request ID, and the **Likely AI tool (guess)** column, so review it before you send it to anyone outside your team.
+**Export CSV** is in the toolbar next to **Show Filters**. It downloads up to 5,000 active rows that match your filters, search, and view as `network-activity-YYYY-MM-DD.csv`. If more rows match, a notice gives the number exported. Narrow the filters to export the rest. The CSV includes the IP address, key, request ID, and the **Likely AI tool (guess)** column, so review it before sharing it outside your team.
 
 ## Open Network Activity for one site or plugin
 
