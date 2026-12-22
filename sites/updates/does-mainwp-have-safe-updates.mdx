@@ -23,7 +23,7 @@ Safe Updates is built into MainWP Dashboard. On the Updates page, **Safe Update 
 - MainWP Dashboard 7.0 or later
 - A Dashboard administrator account, or a Team Control user, with an update right for the item types you want to update (**Update Plugins**, **Update Themes**, **Update Translations**, or **Update WordPress**)
 - For rollback: child sites running WordPress 6.3 or later and MainWP Child 7.0 or later
-- For a backup before updating: [Built-In Backups](/sites/backups/manage-backups) with **Require a backup before an update** turned on
+- When [**Require a backup before an update**](/sites/backups/manage-backups#require-a-backup-before-updates) applies, Safe Updates checks backups from the site's primary backup method, including backups from an add-on. By default, Safe Updates skips the site if its primary backup add-on's last backup is too old.
 - For the Regression test check: the [Regression Testing](/add-ons/security/regression-testing-extension) add-on, version 5.3 or later, on a Dashboard running WordPress 6.9 or later
 
 Updates and site checks use the same requests as ordinary updates and work with current MainWP Child versions. Only rollback needs MainWP Child 7.0.
