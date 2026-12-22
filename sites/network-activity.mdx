@@ -217,7 +217,7 @@ Users who can open only some sites see only those sites' rows: on the page, in w
 
 Requires MainWP Dashboard 7.0 or later.
 
-`GET /wp-json/mainwp/v2/sites/{id_or_domain}/non-mainwp-changes` returns rows with the **Outside MainWP** source when `source` is omitted, empty, or `wpadmin`. `source=dashboard` returns rows with the **Dashboard** source, which can include actions by an AI tool through MainWP MCP Server, and `source=all` returns rows from every source, including **AI agent**. Every request needs **Access Insights Dashboard** or **Access Site Overview**. Any `source` other than `wpadmin` also needs **Manage Insights Actions**. A key whose user lacks a required right gets a `403` response with the code `mainwp_insufficient_right`. See [Sites Endpoints](/api-reference/rest-api/sites).
+`GET /wp-json/mainwp/v2/sites/{id_or_domain}/non-mainwp-changes` returns **Outside MainWP** rows by default. Use `source=dashboard` for **Dashboard** rows, or `source=all` for every source, including **AI agent**. The API treats an omitted or empty `source` as `wpadmin` before checking rights. See [Sites Endpoints](/api-reference/rest-api/sites) for the rights needed by each request.
 
 ## Ask the AI Assistant or an MCP client about activity
 

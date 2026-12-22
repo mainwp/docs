@@ -204,7 +204,7 @@ Built-In Backups has no action to upload an existing snapshot to a different des
 
 1. [Add and test the destination](#configure-storage) in **Backups > Storage**.
 2. In **Backups > Manage Backups**, edit the task and select the destination under **Upload to storage**. Save the task, then use **Run Now** to create a new backup with that destination.
-3. Check the new snapshot in **Snapshots & Restore** for **Offsite Verified**.
+3. For remote storage, look for **Offsite Verified** on the new snapshot in **Snapshots & Restore**. For **Local Path**, check for the backup files in the destination directory.
 
 To keep an older archive separately, [download it](#download-a-backup) if it is available on the Dashboard, then upload it to private storage with your provider's tools. MainWP does not track that copy as a storage destination for the snapshot.
 
@@ -429,10 +429,10 @@ Test a full restore on a staging site before relying on a backup for recovery.
 By default, Test Restore creates a temporary database for each test and drops it afterward. In MainWP Dashboard 6.5.2 and later, you can supply a dedicated empty database if your host restricts database creation.
 
 1. In your hosting panel, create an empty database. In cPanel, use **Manage My Databases** (called **MySQL Databases** in older versions). Note the full database name, including any account prefix.
-2. Grant the user **ALL PRIVILEGES** on that database only. Use either the Dashboard's existing database user or a separate user dedicated to Test Restore.
-3. Open [Backup Settings](#find-the-backup-screens) and enter the full name in **Test Restore database**. For a separate user, enter its **Test Restore database username** and **Test Restore database password**. Fill in **Test Restore database host** if it differs from the Dashboard's database host. Click **Save Settings**.
+2. Grant the Dashboard database user **ALL PRIVILEGES** on that database only. In MainWP Dashboard 7.0 and later, you can grant those privileges to a separate user dedicated to Test Restore instead.
+3. Open [Backup Settings](#find-the-backup-screens) and enter the full name in **Test Restore database**. In MainWP Dashboard 7.0 and later, you can enter **Test Restore database username** and **Test Restore database password** for the separate user. Fill in **Test Restore database host** if it differs from the Dashboard's database host. Click **Save Settings**.
 
-Leave the login fields blank to use the Dashboard's database login. Use only letters, numbers, and underscores in the database name, up to 64 characters. Your Dashboard rejects its own database and refuses to start the test if it finds tables that Test Restore did not create. Each test deletes the tables it created and leaves the database in place. If another test is using the database, the next test waits. Clear **Test Restore database** to use temporary databases again.
+In MainWP Dashboard 7.0 and later, leave the login fields blank to use the Dashboard's database login. Use only letters, numbers, and underscores in the database name, up to 64 characters. Your Dashboard rejects its own database and refuses to start the test if it finds tables that Test Restore did not create. Each test deletes the tables it created and leaves the database in place. If another test is using the database, the next test waits. Clear **Test Restore database** to use temporary databases again.
 
 | If the message says | What to do |
 | --- | --- |

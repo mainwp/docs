@@ -800,7 +800,9 @@ Rollback does not undo database changes. Restore a backup instead when you need 
 
 ### Permissions
 
-These abilities use the same rights as the Safe Updates pages. The caller must be a Dashboard administrator, or a Team Control user whose role has **Use MainWP abilities and MCP**, authenticated as described in the [Abilities API overview](/api-reference/abilities-api/overview). Starting a run and rolling back need the update right for each item type. When the backup requirement applies to a selected site that uses Built-In Backups, previewing or starting a run also needs **Execute Backups** if the request uses the backup requirement. The other abilities need any update right. All of them are limited to the sites you can access. You can cancel a manual run only if you started it or manage every site in it.
+The caller must be a Dashboard administrator or a Team Control user whose role has **Use MainWP abilities and MCP**. See the [Abilities API overview](/api-reference/abilities-api/overview) for authentication.
+
+Starting a run and rolling back require the update right for each item type. A preview or run that enforces the backup requirement for any selected site using Built-In Backups also requires **Execute Backups**. The other abilities require any update right. All actions are limited to sites you can access. You can cancel a manual run only if you started it or manage every site in it.
 
 ---
 
