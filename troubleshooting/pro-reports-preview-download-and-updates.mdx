@@ -1,0 +1,18 @@
+---
+title: Troubleshoot Pro Reports
+description: Fix failed report previews, PDF downloads, and missing plugin or theme updates in MainWP Pro Reports.
+---
+
+Open **MainWP > Clients > Pro Reports > Reports** and edit the affected report. To test with a new report, open **Create Report**.
+
+## Preview or PDF download fails
+
+1. Make sure **MainWP Child Reports** is installed and active on the Child Site. If the site is missing from **Select Sites**, sync it in [Manage Sites](/sites/management/manage-child-sites) and reopen the report editor.
+2. Select one site that syncs successfully. For a one-time report, set **From** and **To** under **Report date range**. Try **Preview Report** again.
+3. If the preview works, try **Download PDF** for the same site. If it fails, ask your Dashboard host to check the PHP error log for that attempt. The bundled PDF renderer needs the PHP DOM and mbstring extensions and a writable private working directory.
+
+## Plugin or theme updates are missing
+
+1. Check that the selected site and report dates include the updates you expect. MainWP Child Reports records update events while it is active. Updates made before activation are unavailable to the report.
+2. In **Report Data**, set **Plugins updates** or **Themes updates** to **Show** and preview the report again. **Hide if empty** hides a section when it has no matching records.
+3. If the section is empty, check the Child Site's MainWP Child Reports settings. **Exclude Rules** can prevent events from being recorded, and **Keep Records for** controls how long records are kept.
