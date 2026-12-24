@@ -81,6 +81,7 @@ When the upload path is inside `wp-content/uploads`, `wp-content/languages`, `wp
 - If a Child site runs an older MainWP Child version without verified deployment support, File Uploader falls back to the standard upload for that site.
 - Uploads to other folders, such as the WordPress root, `wp-admin`, or `wp-includes`, use the standard upload.
 - Staged files are limited to 50 MiB each, 100 files, and 500 MiB in total per Dashboard user.
+- If a Child site can't use its private storage folder, the upload to that site fails and File Uploader adds this to the result message: "The child site couldn't use its private storage folder. Check file permissions on the child site." Fix the file permissions on that Child site, then upload again. Your Dashboard keeps the staged files so you can retry.
 - Uploading to `wp-content/plugins`, `wp-content/themes`, or `wp-content/mu-plugins` requires the plugin or theme editing capabilities. Setting `DISALLOW_FILE_EDIT` on the Dashboard blocks these destinations.
 - In `wp-content/uploads`, File Uploader refuses server-executable and server-configuration files such as `.php` or `.htaccess`.
 
