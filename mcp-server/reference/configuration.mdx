@@ -182,9 +182,13 @@ If you rotate the Application Password in WordPress, or the stored one is wrong 
 
 ### In-app approval
 
-In-app approval uses your Dashboard settings and requires an Application Password for the local MCP server. In **MainWP > AI > MainWP MCP > Connect an app**, open **Advanced > Allowed Apps** and turn on **Approve inside connected apps** under **Approvals**.
+Starting with the next MCP Server release, and with a Dashboard and Agent Bridge that support it, you can [approve requests in your app](/mcp-server/safety#approve-agent-bridge-site-writes-in-your-app-or-dashboard). The local MCP server requires an Application Password for in-app approval.
 
-If `allowedTools` or `blockedTools` excludes `decide_request`, the MainWP card is unavailable. Use the Dashboard approval link in Claude Desktop. In Codex, set `mcp_elicitations = true` in the granular approval settings to show the approval dialog.
+In **MainWP > AI > MainWP MCP > Connect an app**, open **Advanced > Allowed Apps** and find **Approve inside connected apps** under **Approvals**. This switch is on by default. Turn it off to send approvals to the Dashboard.
+
+If `allowedTools` or `blockedTools` excludes `decide_request`, the app uses its own approval dialog if it supports one. Otherwise, use the Dashboard approval link.
+
+In Codex, set `mcp_elicitations = true` in the granular approval settings to show the approval dialog.
 
 ## Resource limits
 
