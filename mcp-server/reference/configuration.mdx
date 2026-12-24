@@ -180,6 +180,12 @@ If you rotate the Application Password in WordPress, or the stored one is wrong 
 - **`abilityNamespaces`** controls which plugins' abilities are exposed. See [Use Abilities from Other Plugins](/mcp-server/guides/other-plugin-abilities).
 - **`responseFormat`** switches tool response JSON between `compact` (default) and `pretty`.
 
+### In-app approval
+
+In-app approval uses your Dashboard settings and requires an Application Password for the local MCP server. In **MainWP > AI > MainWP MCP > Connect an app**, open **Advanced > Allowed Apps** and turn on **Approve inside connected apps** under **Approvals**.
+
+If `allowedTools` or `blockedTools` excludes `decide_request`, the MainWP card is unavailable. Use the Dashboard approval link in Claude Desktop. In Codex, set `mcp_elicitations = true` in the granular approval settings to show the approval dialog.
+
 ## Resource limits
 
 These guard against runaway operations and oversized responses.
