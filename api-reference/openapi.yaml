@@ -7550,8 +7550,8 @@ paths:
           type: string
     get:
       operationId: getSitesIdDomainNonMainwpChanges
-      summary: List changes made outside MainWP
-      description: Lists plugin, theme, and core changes made on the child site outside the Dashboard.
+      summary: List site activity by source
+      description: Lists changes made outside MainWP by default. Use `source` to select other activity.
       tags:
         - Sites
       parameters:
@@ -7564,10 +7564,15 @@ paths:
             default: view
         - name: source
           in: query
-          description: Limit the list to one change source.
+          description: Which source to list. `wpadmin` lists rows with the Outside MainWP source, `dashboard` lists rows
+            with the Dashboard source (which can include actions by an AI tool through MainWP MCP Server), and `all`
+            lists rows from every source, including AI agent. The API treats an omitted or empty value as `wpadmin`
+            before checking rights. In MainWP Dashboard 7.0 and later, a source other than `wpadmin` requires Manage
+            Insights Actions in Team Control.
           required: false
           schema:
             type: string
+            default: wpadmin
         - name: actions
           in: query
           description: Comma separated actions to include.
@@ -7611,6 +7616,14 @@ paths:
         '401':
           description: The API key is missing, malformed, or disabled, or does not carry the permission this method
             needs.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '403':
+          description: In MainWP Dashboard 7.0 and later, the key's user has neither Access Insights Dashboard nor Access
+            Site Overview, or lacks Manage Insights Actions for a source other than `wpadmin` after applying the default
+            (code `mainwp_insufficient_right`).
           content:
             application/json:
               schema:

@@ -107,7 +107,9 @@ Your site address includes a port other than 443. See [Ports other than 443](#po
 
 > Requests for the well-known addresses don't reach WordPress, so no app can find how to sign in.
 
-The web server answers `/.well-known/oauth-authorization-server` and `/.well-known/openid-configuration` itself instead of passing them to WordPress. The fix line below the message depends on your permalinks:
+If your host confirms that the self-test requests reach WordPress, [check for caching](#the-probe-didn%E2%80%99t-reach-wordpress) before changing any rewrite rules.
+
+If the web server handles `/.well-known/oauth-authorization-server` and `/.well-known/openid-configuration` itself, configure it to pass both requests to WordPress. The suggested fix depends on your permalink settings.
 
 - With plain permalinks: "Turn on pretty permalinks in Settings > Permalinks, or add this rule to the .htaccess file of this WordPress install". See [Plain permalinks](#plain-permalinks).
 - Otherwise: "Ask your host to send these addresses to WordPress, or add this rule to the .htaccess file of this WordPress install".
@@ -192,7 +194,11 @@ First confirm that credentials remain encrypted between the client, proxy, and o
 
 > The probe of the MCP address didn't reach WordPress.
 
-The self-test's request to the MCP address got no answer from WordPress: a timeout, a block page, or an error from the server in front. This line shows twice, once for the header check and once for the HTTPS check. Check the server's error log and any firewall, then run the check from the internet.
+Your Dashboard didn't receive the expected response from the MCP address. This message appears twice, once for the Authorization header check and once for the HTTPS check. Check the server's error log and firewall for timeouts or blocked requests, then click **Check from the internet**.
+
+If the self-test requests reach WordPress but return HTTP 404, check caching on your Dashboard site. The self-test stores a temporary value in WordPress. If WordPress can't read that value on a later request, your Dashboard won't recognize the request as part of the test.
+
+If you use persistent object caching, temporarily disable it, click **Run the self-test**, then restore the original setting. Clearing the cache alone can miss this problem. If the test still fails and you use page caching, test it separately the same way.
 
 ### Plain HTTP
 

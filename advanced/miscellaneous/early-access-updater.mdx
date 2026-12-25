@@ -188,9 +188,20 @@ When enabled, and after you give nightly consent, all child sites receive nightl
 
 Click **Update to Nightly Build** to update MainWP Child to the latest nightly build from mainwp.com on all eligible sites after you confirm the action. A site is eligible when you gave nightly consent and Early Access is enabled for it, either through the global Child setting or its own setting. The Dashboard prepares sites for the update only when you start this action. Invalid site selections don't start the preparation.
 
-A modal window then lists each site with a **Pending** status. The progress bar starts at zero and counts up to the total number of prepared sites as your Dashboard reports site-by-site results.
+A modal window then lists each site with a **Pending** status. The progress bar starts at zero and counts each site your Dashboard finishes processing. Sites that never start don't advance it.
 
-Your Dashboard updates one site first and stops the rollout if that site fails. After the first site succeeds, two failures stop the Dashboard from starting new updates. Updates already in progress can finish, and the dialog lists the sites the Dashboard skipped. After each nightly install, the Dashboard verifies that MainWP Child is active and running the expected version.
+In Early Access 6.0.1 and later, your Dashboard checks the live MainWP Child version and activation before installing the nightly build on each site. If it cannot verify the site, it reports a failure without attempting the install. It marks a site that already runs the target version with MainWP Child active as **Already current**.
+
+Your Dashboard updates one site first. If any site fails before the first successful installation, the rollout stops. An **Already current** site doesn't count as that first success. After the first successful installation, two failures stop your Dashboard from starting new updates. Updates already in progress can finish, and sites that never started show **Not updated: the rollout stopped**. After each nightly install, your Dashboard verifies that the site reports the requested MainWP Child version and that the plugin is active before it reports success.
+
+When the rollout finishes or stops, a message at the top of the modal shows:
+
+- Why the rollout stopped, if it did: **The rollout stopped before the first successful installation.** or **The rollout stopped after two failures.**
+- Each failed site with its error message
+- Counts for **Updated**, **Failed**, **Already current**, and **Untouched** sites
+- A **Not started:** list naming the untouched sites
+
+If your Dashboard shows **Reload this page before starting a nightly Child rollout.**, reload the page and start the rollout again. This happens when the open page doesn't match the installed Early Access Extension version, for example after you update the extension. If a new nightly build becomes available during a rollout, your Dashboard doesn't install it. Sites that start after the change fail with **The nightly Child build changed. Start a new rollout to use the new build.** Start a new rollout to install the new build.
 
 ### Check for Updates
 
@@ -217,7 +228,7 @@ A dropdown lets you choose:
 
 ### Update MainWP Child Plugin on Site to Nightly Build
 
-Runs the same action as the global updater but affects only that single site. If the site is not eligible, the Dashboard shows **This site is not eligible for nightly Child updates.** A **Check for updates** link refreshes Early Access update availability for that site.
+This runs the global updater workflow for the site you are viewing. In Early Access 6.0.1 and later, the button is available when a nightly package and version are available. The live check reports **Already current** if that version is already active. If the site is ineligible, the Dashboard shows **This site is not eligible for nightly Child updates.** Use **Check for updates** to refresh availability.
 
 ### Roll Back Child Plugin on Site to Latest Stable Release
 
@@ -240,7 +251,7 @@ This action affects only the site you are viewing. Your other child sites keep t
 
 - Test Early Access builds on staging sites before rolling into production
 - Per-site overrides always take priority over global settings
-- If an Early Access update fails, check the site's connection status and retry from the modal
+- If a nightly Child update fails, review the result and check the site's connection and installed version before starting another rollout. If the Dashboard asks you to reload the page, reload it before trying again.
 - Dashboard and Child rollback uses stable WordPress.org releases. Add-on rollback uses the Add-on's stable release from mainwp.com.
 
 ---

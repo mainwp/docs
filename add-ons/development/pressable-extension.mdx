@@ -27,7 +27,7 @@ thirdPartyPlugin: Pressable
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="integration"
-  data-version="5.1"
+  data-version="5.2"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-pressable-extension/"
   data-integrates-with="Pressable"
@@ -102,7 +102,7 @@ The Pressable Integration respects access restrictions configured by the [Team C
 
 ### Site-level access for Pressable actions
 
-Site refreshes, enable/disable, deletion, environment changes, CDN changes, and restores require access to the mapped MainWP child site. Restores require access to both the source and destination. An unmapped or inaccessible site cannot be used, including by an administrator. Follow [Site matching by primary URL and custom domains](#site-matching-by-primary-url-and-custom-domains) to review and save the mapping; reloading data alone does not apply a suggested match.
+Site refreshes, enable/disable, deletion, environment changes, CDN changes, and restores require access to the mapped MainWP child site. Restores require access to both the source and destination. An unmapped or inaccessible site cannot be used, including by an administrator.
 
 Review the user's role in Team Control under **Edit Role / Manage Permissions**, including its Pressable permissions and **Allowed Sites**. In Pressable 5.2 and later, staff with **Manage Hosting** can view saved backup points on the **Backups** tab for their assigned, mapped sites. Hosting changes require the WordPress `manage_options` capability and Pressable **Manage Hosting**. Account operations can also require **Manage Account**. See [Pressable access requirements](/api-reference/abilities-api/pressable#before-you-start) before granting access.
 
@@ -112,32 +112,20 @@ The Settings tab shows whether credentials are configured. The Client ID and Cli
 
 To disconnect, select **Clear the configured Pressable credentials** and click **Save Settings**. This clears the saved connection and synced site data. It does not delete sites at Pressable.
 
-## Empty-state placeholders
-
-The Dashboard tab shows contextual placeholders when there is nothing to display:
-
-- **No credentials saved** — a *Pressable API Credentials Required* placeholder links you to the Settings tab to add a Client ID and Client Secret.
-- **Credentials saved but no sites found** — a *No Pressable Sites Found* placeholder prompts you to create a site in Pressable or reload Pressable API data to sync sites.
-
-These replace the previous empty table so the next step is always clear.
-
-## Site matching by primary URL and custom domains
-
-The mapping page suggests MainWP child sites whose URLs match a Pressable primary URL or custom domain. Review and apply the suggested association before managing the site through MainWP.
-
-1. Open **MainWP > Add-ons > Pressable > Dashboard** and click **Reload Pressable API Data** to refresh the account.
-2. Find **Unmapped Pressable sites**. Review the selected **MainWP site** for each row. **Suggested from URL match** is a proposal, not a saved association.
-3. Click **Map** for one reviewed row, or **Map all suggested** after reviewing every suggested target. If there is **No unique match** or **Several matches**, select the intended MainWP site yourself.
-
-The section shows up to 50 unmapped sites at a time. Map or refresh to see more. Reload any Pressable pages left open during an update before using their controls.
-
-Reload Pressable API data after adding or changing sites. Open the mapping section to look for additional custom-domain matches. Discovery requires an unrestricted administrator with Pressable Manage Account, Manage Hosting and Dashboard settings rights. Restricted users cannot use it to view domains for unmapped sites.
-
-Site actions require access to the mapped MainWP child site. Restores check both the source and destination. The Dashboard checks permissions again before queued work contacts Pressable.
-
 ## Integration Dashboard Page
 
-This page contains all of the features or shortcuts to the features of the Pressable Integration. ![Pressable Dashboard showing connected sites with CDN, State, and Environment columns](/images/add-ons/pressable-dashboard-overview.png) This table will contain all sites from the Pressable account you connected in the integration settings that are also added to this MainWP Dashboard. Sites from the Pressable account that are not added to your MainWP Dashboard as child sites will NOT be shown here.
+Go to **MainWP > Add-ons > Pressable > Dashboard**. In Pressable Integration 5.2, the table lists sites that the connected Pressable account owns and that are mapped to child sites you can access in your MainWP Dashboard. Sites shared with you as a collaborator are excluded.
+
+![Pressable Dashboard showing connected sites with CDN, State, and Environment columns](/images/add-ons/pressable-dashboard-overview.png)
+
+### If the Site List Is Empty
+
+- **Pressable API Credentials Required**. Open **Settings** and enter your Pressable Client ID and Client Secret.
+- **No Mapped Pressable Sites**. Check that the connected account owns the site and that you have access to the corresponding child site. Click **Reload Pressable API Data** to refresh the list.
+
+The **Dashboard** tab in version 5.2 has no controls for applying URL matches. If you manage mappings through the Abilities API, see [Replace a Site Mapping](/api-reference/abilities-api/pressable#replace-a-site-mapping).
+
+### Read the Site Table
 
 Backup and creation timestamps in the table show a human-readable elapsed time (for example, *2 days ago*) on hover, and sort by their underlying date.
 
@@ -193,6 +181,16 @@ The current integration does not provide a **Go to phpMyAdmin** shortcut or back
 ## Automate Pressable hosting tasks
 
 The [Pressable Abilities API](/api-reference/abilities-api/pressable) can read cached status, manage the connection and mappings, refresh hosting information, change site state, create or delete sites, and restore backups. Changes require a preview and confirmation. Queued work returns an operation ID so your tool can check completion.
+
+## Check the Pressable Database Tables
+
+With Pressable Integration 5.2 or later active, you can check the tables that store synced sites, account details, site mappings, and queued operations on your MainWP Dashboard. This check requires MainWP Dashboard 6.2 or later.
+
+1. Go to **MainWP > Info > Server**.
+2. Enter `mainwp_pressable` in **Search system report**.
+3. In the **Database** section, look for missing tables, missing columns, or incorrect column definitions.
+
+The check only reports problems. If you find one, follow the [Database Health Check guide](/dashboard/overview/mainwp-database-health-check) to prepare a system report for MainWP Support.
 
 ---
 

@@ -203,6 +203,7 @@
             "pages": [
               "dashboard/overview/overview-of-mainwp-dashboard-icons",
               "dashboard/overview/mainwp-command-palette",
+              "dashboard/overview/change-dashboard-language",
               "dashboard/overview/mainwp-ai",
               {
                 "group": "MainWP Assistant",
@@ -490,6 +491,7 @@
                 "pages": [
                   "troubleshooting/troubleshoot-extension-licensing-issues",
                   "troubleshooting/why-is-my-extensions-page-empty",
+                  "troubleshooting/pro-reports-preview-download-and-updates",
                   "troubleshooting/pro-reports-pdf-images-not-showing"
                 ]
               },
@@ -702,6 +704,7 @@
                 "group": "Pro Reports",
                 "pages": [
                   "add-ons/agency/pro-reports-extension-overview",
+                  "troubleshooting/pro-reports-preview-download-and-updates",
                   "add-ons/agency/how-to-send-a-missed-recurring-pro-report",
                   "add-ons/agency/create-custom-report-templates",
                   "add-ons/agency/difference-between-client-level-and-site-level-custom-tokens",
@@ -766,6 +769,7 @@
             "pages": [
               "add-ons/development",
               "add-ons/administrative/bulk-settings-manager-extension",
+              "add-ons/administrative/copy-plugin-settings-between-sites",
               {
                 "group": "Code Snippets",
                 "pages": [

@@ -142,17 +142,36 @@ If you use the Premium version of the UpdraftPlus Plugin, make sure the Use Prem
 
 The **Sending Your Backup To Remote Storage** section of the general and per-site settings includes the **Do not override Remote Storage settings** toggle. It is enabled by default and protects the remote storage destinations already configured in UpdraftPlus on your child sites.
 
-While the toggle is enabled, clicking **Save** does not save remote storage changes made on that page and does not send them to child sites. This applies to the selected remote storage services and their connection details, such as SFTP/SCP host, credentials, or fingerprint. All other settings on the page are still saved and sent.
+While the toggle is enabled, clicking **Save Changes** does not save remote storage changes made on that page and does not send them to child sites. This applies to the selected remote storage services and their connection details, such as SFTP/SCP host, credentials, or fingerprint. All other settings on the page are still saved and sent.
 
 To change remote storage from your Dashboard:
 
 1. Disable **Do not override Remote Storage settings**.
 2. Select and configure the remote storage services.
-3. Click **Save**.
+3. Click **Save Changes**.
 
 Your Dashboard then sends the remote storage settings to the child sites. Re-enable the toggle afterward if you want later saves to leave remote storage unchanged.
 
 In the first UpdraftPlus Add-on release after 5.2, the settings page explains this behavior. A help line next to the toggle says that remote storage settings on the page are not saved or sent to child sites. A yellow message at the top of the section appears while the toggle is enabled: **Remote storage changes on this page are not saved while 'Do not override Remote Storage settings' is on.**
+
+### Review Changes Before Saving
+
+In the first UpdraftPlus Add-on release after 5.2, your Dashboard shows what a save changes on your child sites before it sends anything. Pressing Enter in a settings field also opens the review.
+
+1. Go to **MainWP > Add-ons > UpdraftPlus > Settings** and change the settings.
+2. Click **Save Changes**. The **Review changes to child sites** dialog opens with the message **Saving sends these settings to the sites below. Nothing has been sent yet.**
+3. Review the **Site**, **Files**, and **Database** columns. Each site shows its current and new schedule and retention, for example "Daily, keeps 2".
+4. Click **Save and Send to Sites** to send the settings, or click **Cancel** to send nothing.
+
+The dialog lists sites in this order:
+
+1. Sites that will keep fewer backups. Each one has a yellow **Keeps fewer backups** label. A yellow message says how many sites will keep fewer backups than they do now, and that UpdraftPlus deletes the extra older backups after its next backup.
+2. Sites whose current settings couldn't be read. Each one shows **Couldn't read this site's current settings. It may keep fewer backups after saving.** A site that doesn't answer within 60 seconds counts as unreadable.
+3. All other sites. A site with nothing to change shows **No schedule or retention change**.
+
+Sites with **Override General Settings** enabled are not changed. The dialog names them after **Not changed, because they use their own settings:**.
+
+On a single child site's **Settings** tab with the override enabled, the **Review changes to this site** dialog opens only when that site would keep fewer backups or its current settings couldn't be read. Click **Save and Send to Site** to send the settings, or click **Cancel** to send nothing.
 
 ### SFTP Host Key Fingerprints
 
@@ -195,6 +214,22 @@ Newly saved account passwords are encrypted. A password saved as plain text by a
 ### UpdraftPlus Settings per Child Site
 
 All UpdraftPlus Settings can be set separately for different child sites. To do this, go to the MainWP > Sites page, and in the sites table, under the child site URL, you can find the UpdraftPlus Backup/Restore link. This link will open Individual site UpdraftPlus Options. The Settings tab will show you all plugin options to set custom settings for the child site. To override global options, set the **Override General Settings** to **YES** and click the Save button.
+
+In the first UpdraftPlus Add-on release after 5.2:
+
+- While the override is off, the site's **Settings** tab shows the current general settings. Turning the override off reloads the tab so it shows them.
+- Turning the override on copies the current general settings to the site as its starting point. Sites that already have an override keep their saved values.
+
+#### Fix an Override That Doesn't Turn On
+
+If a password or encryption phrase saved in the general settings can't be read, the override stays off. A message under the switch says: **The override was not turned on, because a password or encryption phrase saved in the general UpdraftPlus settings can't be read. Open the general UpdraftPlus settings, enter any missing password or phrase, save, then try again.**
+
+1. Go to **MainWP > Add-ons > UpdraftPlus > Settings**.
+2. Enter any missing password or encryption phrase.
+3. Click **Save Changes**.
+4. Return to the site's **Settings** tab and turn on **Override General Settings** again.
+
+While **Do not override Remote Storage settings** is enabled, an unreadable remote storage password or phrase doesn't block the override. The site keeps its own settings for that storage.
 
 ### Unreadable Stored Settings
 
