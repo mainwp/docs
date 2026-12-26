@@ -54,33 +54,37 @@ In the **Site Health Monitoring** section, configure health monitoring behavior.
 
 ### HTTP Response Check Settings
 
-**Check site HTTP response after update** and **Check site HTTP response method** are global-only settings. Configure them under **MainWP menu (three lines, top right) > MainWP Settings > Monitoring Settings** (`/wp-admin/admin.php?page=MonitoringSettings`); they do not appear when editing an individual site's Uptime Monitoring settings. The status-code list is shared with Uptime Monitoring and can still be overridden per site.
+Configure the two global HTTP response settings under **Safe Updates** in **MainWP menu (three lines, top right) > MainWP Settings > General Settings** (`/wp-admin/admin.php?page=Settings`). The **Check site HTTP response method** field appears when **Check site HTTP response after update** is enabled.
 
 | Setting | Default | Description |
 |---------|---------|-------------|
 | Check site HTTP response after update | Disabled | Checks site header response after update actions |
-| Check site HTTP response method | HEAD | Method for post-update check: `HEAD (default)` or `GET` |
-| Up HTTP Codes for HTTP Response and Uptime Monitoring | `200,201,202,203,204,205,206` | Status codes treated as UP for both features |
+| Check site HTTP response method | `HEAD` | Choose `HEAD` (default) or `GET` |
 
-While a site is in a [Safe Updates](/sites/updates/does-mainwp-have-safe-updates) run, updates started elsewhere on that site skip **Check site HTTP response after update** until the site's row in the run finishes. The run's own **HTTP check** uses the same up codes.
+While a site is in a [Safe Updates](/sites/updates/does-mainwp-have-safe-updates) run, updates started elsewhere on that site skip **Check site HTTP response after update** until the site's row in the run finishes. The run's own **HTTP check** uses the same **Up HTTP codes for HTTP response and uptime monitoring** setting.
 
 ### Uptime Monitoring Settings
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Enable Uptime Monitoring | Disabled | Enables or disables built-in uptime monitoring globally |
-| Monitor Type | HTTP(s) | `HTTP(s)`, `Ping`, or `Keyword Monitoring` |
+| Enable uptime monitoring | Disabled before setup | Enables or disables built-in uptime monitoring globally. The setup wizard enables it on fresh installs. |
+| Monitor type | HTTP(s) | `HTTP(s)`, `Ping`, or `Keyword Monitoring` |
 | Method | HEAD | For HTTP(s) monitor type: `HEAD`, `GET`, `POST`, `PUSH`, `PATCH`, or `DELETE` |
-| Keyword to Look For | Empty | Appears when Monitor Type is `Keyword Monitoring` |
-| Monitor Interval (minutes) | 1h (60 minutes) | Slider from `5m`, `10m`, `15m`, `30m`, `45m`, then `1h` through `24h` |
+| Keyword to look for | Empty | Appears when **Monitor type** is `Keyword Monitoring` |
+| Monitor interval | 10m (10 minutes) | Slider from `5m`, `10m`, `15m`, `30m`, `45m`, then `1h` through `24h` |
 | Timeout (seconds) | 60s | Slider values: `30s`, `45s`, `60s`, `90s`, `2-10min`, `15min`, `30min`, `45min`, `60min`, `90min`, `No limit` |
-| Down Confirmation Check | Enabled | Confirms downtime before creating alerts |
-| Attempt to bypass page cache | Disabled | Adds cache-control headers and a unique cache-busting value to each uptime request as a best-effort attempt to reach the origin server |
-| Monitoring Data Retention | 180 days | Keeps history for selected duration before automatic cleanup |
+| Down confirmation check | Enabled | Confirms downtime before creating alerts |
+| Up HTTP codes for HTTP response and uptime monitoring | `200,201,202,203,204,205,206` | Global list of healthy status codes. Sites can override it in their monitoring settings. |
+| Attempt to bypass page cache | Disabled | Adds cache-control headers and a unique cache-busting value to HTTP uptime requests as a best-effort attempt to reach the origin server |
+| Monitoring data retention | 180 days | Keeps history for selected duration before automatic cleanup |
+
+On upgrade to 7.0, Dashboards keep their saved interval or use 60 minutes if one was never saved.
+
+The post-update HTTP check uses the same status-code list, including any site override.
 
 Enable **Attempt to bypass page cache** when a caching layer may return a stored response instead of the current site response. Cache bypass is best effort and does not guarantee that a CDN, proxy, or page cache will forward the request to the origin server.
 
-Monitoring Data Retention options:
+**Monitoring data retention** options:
 
 - Keep forever (no automatic cleanup)
 - 30 days
@@ -96,8 +100,8 @@ Configure **Maximum simultaneous uptime monitoring requests** in **MainWP menu (
 
 | Setting | Default | Description |
 |---------|---------|-------------|
-| Enable Site Health monitoring | Disabled | Enables monitoring using WordPress Site Health |
-| Site health threshold | Should be improved | Threshold options: `Should be improved` or `Good` |
+| Enable site health monitoring | Disabled before setup | Enables monitoring using WordPress Site Health. The setup wizard enables it on fresh installs. |
+| Site health threshold | Should be improved | `Should be improved` or `Good`. Appears when site health monitoring is enabled. |
 
 WordPress Site Health is a WordPress core feature that evaluates the site's configuration and reports whether the site is in good condition or needs attention. It combines checks for areas such as performance, security, and recommended configuration, then presents the results in the built-in Site Health screen.
 
@@ -158,8 +162,8 @@ Uptime notifications are sent on important status changes, including when a site
 
 A down alert can arrive later than the moment a site goes offline. Several factors affect the timing:
 
-- **Monitor Interval:** The configured interval affects when the next scheduled check is due. An outage is detected when a check runs.
-- **Down Confirmation Check:** When enabled, your Dashboard can show **PENDING** while it retries a failed check. A down alert is queued after downtime is confirmed.
+- **Monitor interval:** The configured interval affects when the next scheduled check is due. An outage is detected when a check runs.
+- **Down confirmation check:** When enabled, your Dashboard can show **PENDING** while it retries a failed check. A down alert is queued after downtime is confirmed.
 - **WP Cron:** By default, WP Cron depends on requests to the Dashboard site. On a low-traffic Dashboard, both checks and scheduled emails can run late unless an external trigger runs cron regularly.
 - **Batched checks:** Each scheduled run checks a limited number of monitors, controlled by **Maximum simultaneous uptime monitoring requests**. With many monitors due, checks and confirmation retries can take several runs.
 - **Email processing:** Confirmed status changes are queued for a separate scheduled notification process. The email may be sent after the Monitoring table shows **DOWN**.
@@ -194,20 +198,20 @@ In MainWP Dashboard, open the child site's **Settings** tab (`admin.php?page=man
 Per-site options support `Use global setting` for applicable fields.
 
 <Note>
-The post-update HTTP response toggle and request method cannot be overridden per site. Configure both options in the global Monitoring Settings.
+The post-update HTTP response toggle and request method cannot be overridden per site. Configure both options in General Settings, under **Safe Updates**.
 </Note>
 
 | Option | Description |
 |--------|-------------|
-| Enable Uptime Monitoring | `Use global setting`, `Enable`, or `Disable` |
-| Monitor Type | `Use global setting`, `HTTP(s)`, `Ping`, or `Keyword Monitoring` |
-| Method | `Use global settings` or HTTP methods (`HEAD`, `GET`, `POST`, `PUSH`, `PATCH`, `DELETE`) |
-| Keyword to Look For | Site-specific keyword for keyword monitoring |
-| Monitor Interval (minutes) | Site-specific interval slider or global value |
+| Enable uptime monitoring | `Use global setting`, `Enable`, or `Disable` |
+| Monitor type | `Use global setting`, `HTTP(s)`, `Ping`, or `Keyword Monitoring` |
+| Method | `Use global setting` or HTTP methods (`HEAD`, `GET`, `POST`, `PUSH`, `PATCH`, `DELETE`) |
+| Keyword to look for | Site-specific keyword for keyword monitoring |
+| Monitor interval | Site-specific interval slider or global value |
 | Timeout (seconds) | Site-specific timeout slider or global value |
-| Down Confirmation Check | `Use global setting`, `Enable`, or `Disable` |
+| Down confirmation check | `Use global setting`, `Enable`, or `Disable` |
 | Attempt to bypass page cache | `Use global setting`, `Enable`, or `Disable`; available for the primary site monitor, not sub-monitors |
-| Up HTTP Codes for HTTP Response and Uptime Monitoring | Site-specific code list or global value |
+| Up HTTP codes for HTTP response and uptime monitoring | Site-specific code list or global value |
 | Sub-Monitors | Add extra monitored paths with **Create Sub-Monitor** |
 | Monitor actions | Use **Disable Monitor** for the primary monitor or **Delete** in a sub-monitor's edit dialog |
 
