@@ -53,14 +53,14 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
 
     ### General Settings
 
-    - **Daily sync time** (`H:mm`): Sets the start time of the first automatic synchronization run each day. Labeled **First sync time** when your Dashboard syncs more than once a day.
+    - **First sync time** (`H:mm`): Sets the start time of the first automatic sync each day. The field is labeled **Daily sync time** when your Dashboard syncs once a day.
     - **Frequency of auto sync** (Default: Twice per day): Controls how many automatic sync runs happen per day (1 to 12).
     - **Timezone**: Defines the timezone context used for scheduled tasks and date/time displays in MainWP Dashboard.
     - **Date format**: Controls how dates are displayed across the dashboard interface.
     - **Time format**: Controls how times are displayed across the dashboard interface.
-    - **Page side panel position** (Default: Right): Moves the sidebar or tag menu layout to the right or left side.
+    - **Page side panel position** (Default: Right): Moves the side panel on pages such as Manage Plugins, Manage Themes, and Add-ons. The setting applies to your account.
     - **Hide the Update Everything button**: Hides the `Update Everything` action from the Updates Overview widget.
-    - **Show widgets**: Lets you choose which widgets are visible on Operations and individual site Operations pages.
+    - **Show widgets**: Lets you choose which widgets are visible on Operations and individual site Overview pages.
 
     ### Updates Settings
 
@@ -70,8 +70,8 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **WP Core advanced automatic updates** (Default: Disabled): Enables automatic WordPress core updates.
     - **Check sites before and after automatic updates** (under the **Safe Updates** heading; Default: Disabled; MainWP Dashboard 7.0): Checks each site before and after its automatic updates and reports the results on the Safe Updates page. See [Check Automatic Updates](/sites/updates/does-mainwp-have-safe-updates#check-automatic-updates).
     - **Roll back automatic updates when site checks fail** (under the **Safe Updates** heading; Default: Disabled; MainWP Dashboard 7.0; available only when **Check sites before and after automatic updates** is on): Returns plugins and themes that can be rolled back to their previous versions when an HTTP, uptime monitor, or MainWP Child check passed before an automatic update and fails after it. The held version is marked on the Updates page.
-    - **Check site HTTP response after update** (under the **Safe Updates** heading; Default: Disabled): Runs a post-update HTTP check to verify the site still responds. Uses the **Up HTTP Codes** selection in Monitoring Settings for pass/fail evaluation.
-    - **Check site HTTP response method** (under the **Safe Updates** heading; Default: `Head`): Selects whether that post-update check uses `Head` or `Get`.
+    - **Check site HTTP response after update** (under **Safe Updates**, disabled by default): Runs a post-update HTTP check against the global **Up HTTP codes for HTTP response and uptime monitoring** list in Monitoring Settings. If the site's primary uptime monitor is enabled and has its own list, the check uses that list.
+    - **Check site HTTP response method** (under **Safe Updates**): Chooses `HEAD` (default) or `GET`. Appears when **Check site HTTP response after update** is enabled.
     - **Frequency of automatic updates** (Default: Daily): Sets whether automatic update runs execute daily, weekly, or monthly.
     - **Select day** (shown for `Weekly` or `Monthly`): Chooses the weekday or month day used by the automatic update schedule.
     - **Select time** (Default: `00:00`): Sets the time of day when automatic update runs begin.
@@ -79,8 +79,8 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **Show WordPress language updates** (Default: Enabled): Shows translation updates in update management views.
     - **Update confirmations** (`Enable`, `Disable`, `Disable for single updates`): Controls confirmation prompts before update actions.
     - **Require a backup before an update** (Default: Disabled; shown when a primary backup system is available): Requires a recent backup before updates started from Manage Sites. In MainWP Dashboard 6.4.1 and later, the same check applies on the Updates, Plugins, and Themes pages. It also applies to automatic updates, the REST API, WP-CLI, add-on update hooks, and the update abilities. For a site backed up by a backup add-on, the check uses the add-on's last backup time. Built-in backups accept completed full, database-only, or incremental backups.
-    - **Days without a full backup (tolerance)** (Default: 7): Sets the allowed backup age for the backup-before-update check.
-    - **Require an offsite-verified backup** (Default: Disabled; built-in backups): Also requires verified copies on remote storage. Local Path destinations do not count as offsite storage. See [Backups Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates).
+    - **Days without a full backup (tolerance)** (Default: 7): Sets the allowed backup age. Appears when **Require a backup before an update** is enabled.
+    - **Require an offsite-verified backup** (disabled by default): Requires verified copies of built-in backups on remote storage. Appears when **Require a backup before an update** is enabled. Local Path destinations do not count as offsite storage. See [Backups Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates).
     - **Abandoned plugins/themes tolerance** (Default: 365 days): Marks plugin and theme items as possibly abandoned if they have not been updated within the threshold.
     - **Abandoned check by local file date** (Default: Disabled; Dashboard 6.3): Uses the installed plugin's main file or theme's `style.css` modification date when WordPress.org has no usable last-updated date. It uses the same tolerance above. Sync the affected sites after changing it so MainWP Child 6.3 or later receives the setting. See [abandoned detection](/sites/updates/what-does-possibly-abandoned-mean#local-file-date-fallback-in-6-3) for its limits.
 
@@ -148,21 +148,21 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
 
     ### Uptime Monitoring
 
-    - **Enable Uptime Monitoring** (Default: Disabled): Enables or disables global uptime checks for child sites.
-    - **Monitor Type** (`HTTP(s)`, `Ping`, `Keyword Monitoring`): Selects the uptime check method used for global monitors.
-    - **Method** (HTTP-based monitoring): Chooses request method used when monitor type relies on HTTP checks.
+    - **Enable uptime monitoring** (disabled before setup): Enables or disables global uptime checks for child sites. The setup wizard enables it on fresh installs.
+    - **Monitor type** (`HTTP(s)` by default, `Ping`, or `Keyword Monitoring`): Selects the type of check used for global monitors.
+    - **Method** (`HEAD` by default): Chooses the request method for the `HTTP(s)` monitor type.
     - **Keyword to look for** (Keyword Monitoring only): Sets the text that must be found in the response.
-    - **Monitor interval** (Default: 60 minutes): Sets how often uptime checks run.
-    - **Timeout** (Default: 60 seconds): Sets maximum response time before a check is treated as failed.
-    - **Down Confirmation Check** (Default: Enabled): Requires additional confirmation before flagging a site as down.
-    - **Up HTTP Codes for HTTP Response and Uptime Monitoring**: Defines which status codes are treated as healthy.
+    - **Monitor interval** (Default: 10 minutes): Sets how often uptime checks run. On upgrade to 7.0, Dashboards keep their saved interval or use 60 minutes if one was never saved.
+    - **Timeout (seconds)** (Default: 60 seconds): Sets maximum response time before a check is treated as failed.
+    - **Down confirmation check** (Default: Enabled): Requires additional confirmation before flagging a site as down.
+    - **Up HTTP codes for HTTP response and uptime monitoring**: Sets the global list of status codes treated as healthy. Sites can override this list in their own monitoring settings.
     - **Attempt to bypass page cache** (Default: Disabled): Adds a best-effort cache-bypass request but does not guarantee that the check reaches the origin server.
-    - **Monitoring Data Retention** (Default: 180 days): Controls automatic cleanup window for stored monitoring history.
+    - **Monitoring data retention** (Default: 180 days): Controls automatic cleanup window for stored monitoring history.
 
     ### Site Health Monitoring
 
-    - **Enable Site Health monitoring** (Default: Disabled): Enables or disables WordPress Site Health score checks.
-    - **Site health threshold** (Default: `Should be improved`): Sets the threshold (`Should be improved` or `Good`) used to evaluate site health status.
+    - **Enable site health monitoring** (disabled before setup): Enables or disables WordPress Site Health score checks. The setup wizard enables it on fresh installs.
+    - **Site health threshold** (Default: `Should be improved`): Sets the threshold (`Should be improved` or `Good`) used to evaluate site health status. Appears when site health monitoring is enabled.
   </Accordion>
 
   <Accordion title="Backup Settings" icon="hard-drive">
