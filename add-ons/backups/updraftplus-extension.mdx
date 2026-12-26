@@ -253,7 +253,9 @@ To backup your child site with the MainWP UpdraftPlus Extension
 </Steps>
 
 
-**You can get to the UpdraftPlus Backups tab from various places. On the add-on settings page, in all provided tables, you will find the Backup Now link. It will lead you directly to the child site backup page.**
+You can also open the UpdraftPlus Backups tab from the **Backup Now** link in the add-on's site tables. It leads directly to the child site backup page.
+
+In the first UpdraftPlus Add-on release after 5.2, the **Backup Now** link, the **UpdraftPlus Backups** site menu item, and the UpdraftPlus site links appear only when the last synced plugin list shows UpdraftPlus active on that Child site. If a link is missing, sync the site.
 
 On the backup child site UpdraftPlus Backups page on the Status tab:
 
@@ -324,6 +326,35 @@ If the child site has the UpdraftPlus **Anonymisation** add-on active, the datab
 <Warning>
 Anonymized data cannot be recovered from the backup. Use anonymization for backups you intend to share with developers or to seed staging environments, not for disaster-recovery copies.
 </Warning>
+
+### Back Up Several Sites at Once
+
+1. Go to **MainWP > Add-ons > UpdraftPlus > Scheduled Backups**.
+2. Select the sites you want to back up.
+3. Click **Backup Sites**. The **UpdraftPlus - Perform a one-time backup** dialog opens.
+4. Choose the backup options and start the backup.
+
+In the first UpdraftPlus Add-on release after 5.2, the dialog shows a result for each selected site: **Backup started**, **Backup scheduled**, or **Failed:** followed by the reason. A summary line counts the sites as **Started**, **Scheduled**, **Failed**, and **Starting**.
+
+If you select **Schedule backup requests (5 minutes for each request)**, a site shows **Backup scheduled** until the Child site receives the request.
+
+| Failure reason | What to do |
+| --- | --- |
+| This site is disconnected. Reconnect it to continue. | Reconnect the site from **MainWP > Sites > Manage Sites**, then try again. |
+| Another scheduled backup batch is still running. Try again when it has finished. | Wait for the current batch to finish, then try again. |
+| UpdraftPlus - Backup/Restore plugin is not installed or activated on the site. | Install or activate UpdraftPlus on the Child site, sync the site, then try again. |
+| The request timed out. | Check UpdraftPlus on the Child site before you try again. See [Check an Uncertain Operation Result](#check-an-uncertain-operation-result). |
+| The site did not accept the backup request. | Check UpdraftPlus on the Child site, then try again. |
+
+### Download, View, or Delete Existing Backups
+
+In the first UpdraftPlus Add-on release after 5.2, **Download**, **View Log**, and **Delete** work again on the **Existing Backups** tab.
+
+1. Click **Delete** next to a backup. Your Dashboard asks: **Delete the backup from \<date\> on \<site\>? This cannot be undone.**
+2. Select **Also delete from remote storage** to delete the remote copies too.
+3. Confirm the deletion.
+
+If the deletion times out, the backup may already be deleted. Click **Rescan Local Folder** to check before you try again.
 
 ### Check an Uncertain Operation Result
 
