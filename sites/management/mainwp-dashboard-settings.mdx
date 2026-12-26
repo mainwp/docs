@@ -58,7 +58,7 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **Timezone**: Defines the timezone context used for scheduled tasks and date/time displays in MainWP Dashboard.
     - **Date format**: Controls how dates are displayed across the dashboard interface.
     - **Time format**: Controls how times are displayed across the dashboard interface.
-    - **Page side panel position** (Default: Right): Moves the side panel on pages such as Manage Plugins, Manage Themes, and Add-ons. The setting applies to your account.
+    - **Page side panel position** (Default: Right): Moves the side panel on pages such as Manage Plugins, Manage Themes, and Manage Users. The setting applies to your account.
     - **Hide the Update Everything button**: Hides the `Update Everything` action from the Updates Overview widget.
     - **Show widgets**: Lets you choose which widgets are visible on Operations and individual site Overview pages.
 
@@ -70,7 +70,7 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **WP Core advanced automatic updates** (Default: Disabled): Enables automatic WordPress core updates.
     - **Check sites before and after automatic updates** (under the **Safe Updates** heading; Default: Disabled; MainWP Dashboard 7.0): Checks each site before and after its automatic updates and reports the results on the Safe Updates page. See [Check Automatic Updates](/sites/updates/does-mainwp-have-safe-updates#check-automatic-updates).
     - **Roll back automatic updates when site checks fail** (under the **Safe Updates** heading; Default: Disabled; MainWP Dashboard 7.0; available only when **Check sites before and after automatic updates** is on): Returns plugins and themes that can be rolled back to their previous versions when an HTTP, uptime monitor, or MainWP Child check passed before an automatic update and fails after it. The held version is marked on the Updates page.
-    - **Check site HTTP response after update** (under **Safe Updates**, disabled by default): Runs a post-update HTTP check against the global **Up HTTP codes for HTTP response and uptime monitoring** list in Monitoring Settings. If the site's primary uptime monitor is enabled and has its own list, the check uses that list.
+    - **Check site HTTP response after update** (under **Safe Updates**, disabled by default): Runs a post-update HTTP check against the global **Up HTTP codes for HTTP response and uptime monitoring** list in Monitoring Settings. Sites can override that list in their own monitoring settings.
     - **Check site HTTP response method** (under **Safe Updates**): Chooses `HEAD` (default) or `GET`. Appears when **Check site HTTP response after update** is enabled.
     - **Frequency of automatic updates** (Default: Daily): Sets whether automatic update runs execute daily, weekly, or monthly.
     - **Select day** (shown for `Weekly` or `Monthly`): Chooses the weekday or month day used by the automatic update schedule.
@@ -80,7 +80,7 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **Update confirmations** (`Enable`, `Disable`, `Disable for single updates`): Controls confirmation prompts before update actions.
     - **Require a backup before an update** (Default: Disabled; shown when a primary backup system is available): Requires a recent backup before updates started from Manage Sites. In MainWP Dashboard 6.4.1 and later, the same check applies on the Updates, Plugins, and Themes pages. It also applies to automatic updates, the REST API, WP-CLI, add-on update hooks, and the update abilities. For a site backed up by a backup add-on, the check uses the add-on's last backup time. Built-in backups accept completed full, database-only, or incremental backups.
     - **Days without a full backup (tolerance)** (Default: 7): Sets the allowed backup age. Appears when **Require a backup before an update** is enabled.
-    - **Require an offsite-verified backup** (disabled by default): Requires verified copies of built-in backups on remote storage. Appears when **Require a backup before an update** is enabled. Local Path destinations do not count as offsite storage. See [Backups Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates).
+    - **Require an offsite-verified backup** (disabled by default): Requires verified copies of built-in backups on remote storage. Appears after you enable **Require a backup before an update** and save. Local Path destinations do not count as offsite storage. See [Backups Before Updates](/sites/backups/manage-backups#require-a-backup-before-updates).
     - **Abandoned plugins/themes tolerance** (Default: 365 days): Marks plugin and theme items as possibly abandoned if they have not been updated within the threshold.
     - **Abandoned check by local file date** (Default: Disabled; Dashboard 6.3): Uses the installed plugin's main file or theme's `style.css` modification date when WordPress.org has no usable last-updated date. It uses the same tolerance above. Sync the affected sites after changing it so MainWP Child 6.3 or later receives the setting. See [abandoned detection](/sites/updates/what-does-possibly-abandoned-mean#local-file-date-fallback-in-6-3) for its limits.
 

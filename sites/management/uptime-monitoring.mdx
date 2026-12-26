@@ -61,7 +61,7 @@ Configure the two global HTTP response settings under **Safe Updates** in **Main
 | Check site HTTP response after update | Disabled | Checks site header response after update actions |
 | Check site HTTP response method | `HEAD` | Choose `HEAD` (default) or `GET` |
 
-While a site is in a [Safe Updates](/sites/updates/does-mainwp-have-safe-updates) run, updates started elsewhere on that site skip **Check site HTTP response after update** until the site's row in the run finishes. The run's own **HTTP check** uses the same up codes.
+While a site is in a [Safe Updates](/sites/updates/does-mainwp-have-safe-updates) run, updates started elsewhere on that site skip **Check site HTTP response after update** until the site's row in the run finishes. The run's own **HTTP check** uses the same **Up HTTP codes for HTTP response and uptime monitoring** setting.
 
 ### Uptime Monitoring Settings
 
@@ -80,7 +80,7 @@ While a site is in a [Safe Updates](/sites/updates/does-mainwp-have-safe-updates
 
 On upgrade to 7.0, Dashboards keep their saved interval or use 60 minutes if one was never saved.
 
-The post-update HTTP check also uses the global status-code list. If the site's primary uptime monitor is enabled and has its own list, the check uses that list.
+The post-update HTTP check uses the same status-code list, including any site override.
 
 Enable **Attempt to bypass page cache** when a caching layer may return a stored response instead of the current site response. Cache bypass is best effort and does not guarantee that a CDN, proxy, or page cache will forward the request to the origin server.
 
