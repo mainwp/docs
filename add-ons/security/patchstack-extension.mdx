@@ -71,6 +71,19 @@ The Patchstack add-on connects your MainWP Dashboard with your Patchstack accoun
   </Step>
 </Steps>
 
+### Check the Save Result
+
+After you click **Save Settings**, your Dashboard checks the key with Patchstack and shows one message at the top of the page:
+
+| Message | What to do |
+| ------- | ---------- |
+| **Settings saved successfully** | Nothing. The key works and your Dashboard can read your Patchstack sites. |
+| **Settings saved. Your Patchstack account has no sites yet.** | Nothing. The key works. [Add sites to Patchstack](#register-and-protect-child-sites) when you are ready. |
+| **Settings saved, but Patchstack returned an error: ...** | Read the reason Patchstack returned, correct the **Patchstack API key** field, then save again. |
+| A required-field message, such as **API key is required. Please enter an API key.** | Fill in the field your Dashboard places the cursor in, then save again. Your Dashboard does not save the form until the required fields are complete. |
+
+Your Dashboard replaces your API key with `[redacted]` in any error text it shows. After a red save message, the Add Sites window stays closed. Fix the error and save again before you add sites.
+
 **Per-site overrides:** Open a child site's **Sites \> Manage Sites \> Patchstack Integration \> Settings**, enable **Override general settings**, and provide site-specific values.
 
 ## Register and Protect Child Sites
