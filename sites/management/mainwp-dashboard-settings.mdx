@@ -38,7 +38,7 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
 
 1. General Settings
 2. Advanced Settings
-3. Monitoring Settings (Uptime Monitoring, Site Health Monitoring, and HTTP response checks)
+3. Monitoring Settings (Uptime Monitoring and Site Health Monitoring)
 4. Backup Settings
 5. Email Settings
 6. Premium Updates
@@ -53,12 +53,12 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
 
     ### General Settings
 
-    - **Daily sync time** (`H:mm`): Sets the start time of the first automatic synchronization run each day.
+    - **Daily sync time** (`H:mm`): Sets the start time of the first automatic synchronization run each day. Labeled **First sync time** when your Dashboard syncs more than once a day.
     - **Frequency of auto sync** (Default: Twice per day): Controls how many automatic sync runs happen per day (1 to 12).
     - **Timezone**: Defines the timezone context used for scheduled tasks and date/time displays in MainWP Dashboard.
     - **Date format**: Controls how dates are displayed across the dashboard interface.
     - **Time format**: Controls how times are displayed across the dashboard interface.
-    - **Sidebar position** (Default: Right): Moves the sidebar or tag menu layout to the right or left side.
+    - **Page side panel position** (Default: Right): Moves the sidebar or tag menu layout to the right or left side.
     - **Hide the Update Everything button**: Hides the `Update Everything` action from the Updates Overview widget.
     - **Show widgets**: Lets you choose which widgets are visible on Operations and individual site Operations pages.
 
@@ -70,6 +70,8 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **WP Core advanced automatic updates** (Default: Disabled): Enables automatic WordPress core updates.
     - **Check sites before and after automatic updates** (under the **Safe Updates** heading; Default: Disabled; MainWP Dashboard 7.0): Checks each site before and after its automatic updates and reports the results on the Safe Updates page. See [Check Automatic Updates](/sites/updates/does-mainwp-have-safe-updates#check-automatic-updates).
     - **Roll back automatic updates when site checks fail** (under the **Safe Updates** heading; Default: Disabled; MainWP Dashboard 7.0; available only when **Check sites before and after automatic updates** is on): Returns plugins and themes that can be rolled back to their previous versions when an HTTP, uptime monitor, or MainWP Child check passed before an automatic update and fails after it. The held version is marked on the Updates page.
+    - **Check site HTTP response after update** (under the **Safe Updates** heading; Default: Disabled): Runs a post-update HTTP check to verify the site still responds. Uses the **Up HTTP Codes** selection in Monitoring Settings for pass/fail evaluation.
+    - **Check site HTTP response method** (under the **Safe Updates** heading; Default: `Head`): Selects whether that post-update check uses `Head` or `Get`.
     - **Frequency of automatic updates** (Default: Daily): Sets whether automatic update runs execute daily, weekly, or monthly.
     - **Select day** (shown for `Weekly` or `Monthly`): Chooses the weekday or month day used by the automatic update schedule.
     - **Select time** (Default: `00:00`): Sets the time of day when automatic update runs begin.
@@ -140,7 +142,7 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
   <Accordion title="Monitoring Settings" icon="heart-pulse">
     **Page:** **MainWP menu (three lines, top right) > MainWP Settings > Monitoring Settings** (`/wp-admin/admin.php?page=MonitoringSettings`)
 
-    This page contains **Uptime Monitoring**, **Site Health Monitoring**, and post-update HTTP response checks.
+    This page contains **Uptime Monitoring** and **Site Health Monitoring**.
 
     For full setup details, see [Uptime Monitoring](/sites/management/uptime-monitoring).
 
@@ -150,18 +152,12 @@ Open the three-line **MainWP menu** in the top-right corner of MainWP Dashboard 
     - **Monitor Type** (`HTTP(s)`, `Ping`, `Keyword Monitoring`): Selects the uptime check method used for global monitors.
     - **Method** (HTTP-based monitoring): Chooses request method used when monitor type relies on HTTP checks.
     - **Keyword to look for** (Keyword Monitoring only): Sets the text that must be found in the response.
-    - **Monitor Interval** (Default: 60 minutes): Sets how often uptime checks run.
+    - **Monitor interval** (Default: 60 minutes): Sets how often uptime checks run.
     - **Timeout** (Default: 60 seconds): Sets maximum response time before a check is treated as failed.
     - **Down Confirmation Check** (Default: Enabled): Requires additional confirmation before flagging a site as down.
     - **Up HTTP Codes for HTTP Response and Uptime Monitoring**: Defines which status codes are treated as healthy.
     - **Attempt to bypass page cache** (Default: Disabled): Adds a best-effort cache-bypass request but does not guarantee that the check reaches the origin server.
     - **Monitoring Data Retention** (Default: 180 days): Controls automatic cleanup window for stored monitoring history.
-
-    ### HTTP Response Check
-
-    - **Check site HTTP response after update** (Default: Disabled): Runs a post-update HTTP check to verify the site still responds.
-    - **Check site HTTP response method** (Default: `Head`): Selects whether that post-update check uses `Head` or `Get`.
-    - Uses the same **Up HTTP Codes** selection as uptime monitoring for pass/fail evaluation.
 
     ### Site Health Monitoring
 
