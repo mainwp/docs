@@ -269,6 +269,16 @@ You will find the Backup Now and Restore buttons. To create a Backup of your chi
   <img src="/images/add-ons/updraftplus-backup-restore-buttons.png" alt="Screenshot showing Backup Now and Restore buttons on the UpdraftPlus Status tab" />
 </Frame>
 
+### Fix a Backup Now Button That Is Off
+
+In the first UpdraftPlus Add-on release after 5.2, your Dashboard turns off the **Backup Now** button on a child site's UpdraftPlus Backups page when that site's backup folder can't be written to. A yellow message under the button says: **Backup Now is off because this site's backup folder can't be written to. To choose another folder, go to Settings > Show Expert Settings > Backup directory, or make the folder writable on the site.**
+
+1. Open the child site's UpdraftPlus Backups page and go to the **Settings** tab. To save settings for this site only, enable **Override General Settings**.
+2. Click **Show Expert Settings**.
+3. Enter a writable folder in **Backup directory** and click **Save Changes**.
+
+Alternatively, make the existing backup folder writable on the Child site. The **Backup Now** button turns back on after your Dashboard receives the site's updated backup data with a writable folder.
+
 ### Backup Now options
 
 When you click **Backup Now** for an individual child site, the dialog loads the backup settings from that site and adapts the available options to whichever version of UpdraftPlus (free or Premium) is installed there. Options that require UpdraftPlus Premium or one of its paid add-ons are only shown when the child site can use them.
