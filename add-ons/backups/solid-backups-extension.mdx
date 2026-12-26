@@ -225,6 +225,8 @@ The add-on allows you to manage Remote Storage options, including:
 
 **Note**: Due to security reasons imposed by the providers of remote storage options, some of them may need to be authenticated on the child site itself. After that initial authentication, the rest of the setup can be performed via your MainWP Dashboard.
 
+Pop-up screens such as the destination picker, backup file browser, and logs open only for users with access to the Add-on and to that site. Team Control users who were granted the Add-on can use them on the sites they can access. Other users see **Access Denied**.
+
 ### Confirm Deletions and Disconnects
 
 Your Dashboard asks you to confirm before it deletes or disconnects anything. The confirmation lists the affected site names.
@@ -374,6 +376,28 @@ When editing a schedule created for a Single Site, Site selection is not availab
 -   If you unselect a child site, the schedule will be deleted from it
 -   If you select a new site, the schedule will be added to the site
 
+### Confirm Site Changes to a General Schedule
+
+When you click **Save Schedule** on a general schedule, your Dashboard first checks which sites have the schedule and shows **Checking sites: X of Y**. It then asks you to confirm the changes in a **Save changes to “Schedule name”?** dialog.
+
+| List in the dialog | What to do |
+| --- | --- |
+| **Sites that will lose this schedule (n)** | Check that you want to remove the schedule from these sites. Scheduled backups stop on them, and existing backup files are kept. |
+| **Couldn’t check (n)** | Nothing. These sites keep their schedules. To remove the schedule from them, save again once your Dashboard can reach them. |
+| **Sites that have this schedule now (n)** | Nothing. These sites already have the schedule. |
+
+The confirm button is **Save and Remove** when any site loses the schedule, and **Save Schedule** otherwise.
+
+Your Dashboard removes the schedule only after every chosen site saved the edited schedule. If any chosen site fails to save it, the sites marked for removal show **Kept, because the schedule couldn’t be saved on every chosen site.** and keep the schedule.
+
+If your selection has no site that can receive the schedule, your Dashboard saves nothing and shows one of these messages:
+
+| Message | What to do |
+| --- | --- |
+| Nothing was saved. The selected sites have Override general settings turned on. | Choose sites that use the general settings, or edit the schedule on each site from its Buddy page. |
+| None of the selected sites has Solid Backups active. | Activate Solid Backups on the sites and sync your Dashboard. |
+| None of the selected sites uses general scheduling. | Choose at least one site that uses the general settings. |
+
 ## Run BackupBuddy Schedules
 
 <Steps>
@@ -390,7 +414,12 @@ When editing a schedule created for a Single Site, Site selection is not availab
 </Steps>
 
 
-If none of the selected sites has Solid Backups active, your Dashboard doesn't run the schedule and shows a **Return to Schedules** button.
+## Choose the Sites for Backups, Schedules, and Profiles
+
+When you create a backup, save a schedule, or save a profile from the Buddy page, the Add-on sends it only to the sites and tags you chose.
+
+- Sites with **Override general settings** turned on are skipped, and your Dashboard shows **Sites with Override general settings enabled were skipped.**
+- If none of the chosen sites has Solid Backups active, your Dashboard sends nothing and shows **None of the selected sites has Solid Backups active.** with a **Return to Backup** or **Return to Schedules** button. Running a schedule works the same way.
 
 ## Manage BackupBuddy Backup Files
 
