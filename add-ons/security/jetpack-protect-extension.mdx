@@ -93,6 +93,7 @@ With the Add-on active, your Dashboard shows a count only for sites where Jetpac
 | --- | --- | --- |
 | **Not checked yet** | Jetpack Protect hasn't finished a check on the site. It appears in the **Jetpack Protect** column on the **Sites** and Monitoring tables, in the Vulnerabilities tab, and in the Jetpack Protect widgets. The other counts for the site show a grey dash. | Make sure the plugin is installed, active and connected, then sync the site. |
 | A grey dash with the **Jetpack Scan required.** tooltip | The **Files** or **Database** count needs Jetpack Scan, and Jetpack Scan isn't active on the site. | Activate Jetpack Scan on the site to check files and the database. Findings already saved stay visible when Jetpack Scan is off. |
+| **Last scan failed** (red) | Jetpack reported that the site's last scan failed. It appears next to the scan date in the Vulnerabilities tab, in the site Overview widget and in the **Jetpack Protect** column on the **Sites** table. Your Dashboard no longer shows the site as clean. Findings saved from the previous scan stay listed, and counts of 0 show a grey dash instead of a green check. | Run a new scan in Jetpack Protect on the site, check that Jetpack is connected (and Jetpack Scan is active if you use it), then sync the site. The warning clears when a later scan finishes. |
 | A number | The latest finished check found that many vulnerabilities. A green check or zero means the check found none. | Click the count to review the findings. |
 
 When the Vulnerabilities tab, the Overview tab or a widget has no results to show, it says what is missing and offers one action:
@@ -103,6 +104,7 @@ When the Vulnerabilities tab, the Overview tab or a widget has no results to sho
 | **Jetpack Protect isn't active** | Click **Activate Plugin**. The button appears only if you can activate plugins. |
 | **Jetpack isn't connected** | Click **Connect Jetpack**. |
 | **No finished checks yet** | Jetpack Protect checks each site once a day. Click **Sync Sites** (or **Sync Site** on a single site) to load the latest results. |
+| **Last scan failed** | Jetpack couldn't finish its last scan of the site. Run a new scan in Jetpack Protect, then click **Sync Site**. |
 | **No Jetpack Protect sites match these tags** | Click **Show All Sites** to clear the tag filter. |
 | **No vulnerabilities found in the latest checks.** | Nothing. The finished checks found no vulnerabilities. |
 
@@ -132,7 +134,7 @@ To grant access, edit the role in **MainWP > Add-ons > Agency > Team Control** a
 
 ## Jetpack Protect REST API
 
-The integration registers a v1 REST API endpoint at `wp-json/mainwp/v1/jetpack-protect/result`. All MainWP REST API calls, including full documentation and examples, are publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Please refer to our [REST API documentation](/api-reference/rest-api/overview) for more details on enabling REST API and managing API keys.
+The integration registers a v1 REST API endpoint at `wp-json/mainwp/v1/jetpack-protect/result`. Each site in the result includes a `last_scan_failed` boolean. If a site's first scan failed, the result returns the site with empty findings (`data`) and a `scan_time` of `"0"` instead of an error. All MainWP REST API calls, including full documentation and examples, are publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Please refer to our [REST API documentation](/api-reference/rest-api/overview) for more details on enabling REST API and managing API keys.
 
 ## Database Health Check
 

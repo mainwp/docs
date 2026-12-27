@@ -120,6 +120,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
       "scan_active": false,
       "plugin_hidden": false,
       "last_scan_at": "2026-10-28T23:46:53Z",
+      "last_scan_failed": false,
       "counts": {
         "total": 3,
         "core": 0,
@@ -144,6 +145,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 | `scan_active` | `true` when the site's stored scan-active flag is set |
 | `plugin_hidden` | `true` when the Jetpack Protect plugin is hidden on the child site |
 | `last_scan_at` | Time of the last stored scan, or `null` |
+| `last_scan_failed` | `true` when Jetpack reported that the site's last scan failed. A later finished scan resets it to `false`. |
 | `counts` | Stored vulnerability counts by type |
 
 The list includes only sites you can access that have stored Jetpack Protect data. `total` is the number of those sites. Increase `page` until you have read `total` sites. A page beyond the last result returns an empty `sites` array.
@@ -165,6 +167,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 ```json
 {
   "scanned_at": "2026-10-28T23:46:53Z",
+  "last_scan_failed": false,
   "counts": {
     "total": 2,
     "core": 0,
@@ -206,7 +209,9 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 The response includes at most 100 vulnerability summaries. When more findings are stored, `truncated` is `true`. `counts` still reports the full stored totals, so use the [Jetpack Protect page](/add-ons/security/jetpack-protect-extension) to review the complete list.
 
-If the site has no stored scan, the response returns `scanned_at: null`, zero counts, an empty `vulnerabilities` array, and `truncated: false`.
+`last_scan_failed` is `true` when Jetpack reported that the site's last scan failed. The response then still returns the findings saved from the previous scan, if any.
+
+If the site has no stored scan, the response returns `scanned_at: null`, zero counts, an empty `vulnerabilities` array, `truncated: false`, and `last_scan_failed: false` unless the site's first scan failed.
 
 ---
 
