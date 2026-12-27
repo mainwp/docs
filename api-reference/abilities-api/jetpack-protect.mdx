@@ -278,7 +278,31 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 The response contains `site_id`, `observed_at`, `findings`, `next_after_finding_ref`, `truncated`, and `revision`. Each finding includes `finding_ref`, `kind`, `title`, `component_name`, and `remediation` (`core_update_available`, `component_update_available`, `component_delete_available`, or `none`). File paths and raw provider details are not returned.
 
-Continue with `next_after_finding_ref` while `truncated` is `true`. A missing or partial stored scan returns `invalid_snapshot`.
+When the stored scan comes from an incomplete check, the response also includes `availability` set to `partial`. This field appears even when a `kind` filter or `after_finding_ref` cursor matches no findings. More threats may exist even when `findings` is empty, so [request a refresh](#request-a-refresh) to read a complete check. Responses from a complete check have no `availability` field.
+
+**Example partial response:**
+
+```json
+{
+  "site_id": 1,
+  "observed_at": "2026-12-27T17:50:47Z",
+  "findings": [
+    {
+      "finding_ref": "c83cabff6b39af1db0e9eedc47a7e5b37c1530bc595d5f72141cf154aa8bd377",
+      "kind": "file",
+      "title": "Malicious code found in file",
+      "component_name": null,
+      "remediation": "none"
+    }
+  ],
+  "next_after_finding_ref": null,
+  "truncated": false,
+  "revision": "61d1ad37252275517b19f296e8148e2ea5af271114e19df9b2cb7694c57bd328",
+  "availability": "partial"
+}
+```
+
+Continue with `next_after_finding_ref` while `truncated` is `true`. A missing stored scan, or a partial one with no stored findings, returns `invalid_snapshot`.
 
 ## List Scan History
 
