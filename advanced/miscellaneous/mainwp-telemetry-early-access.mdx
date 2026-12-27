@@ -21,7 +21,7 @@ This page explains what telemetry is used for, when it is active, what data is c
 
 ## When Telemetry Is Active
 
-The Early Access Extension can send telemetry while its telemetry setting is enabled on MainWP Dashboard 6.0 or later. This includes installations running a stable Dashboard release with the Extension active. Consent to receive nightly updates is a separate setting.
+The Early Access Extension can send telemetry only after you turn it on, on MainWP Dashboard 6.0 or later. Telemetry is off until someone who can manage Dashboard settings enables it. If you already saved a telemetry choice, your Dashboard keeps it. This includes installations running a stable Dashboard release with the Extension active. Consent to receive nightly updates is a separate setting.
 
 ---
 
@@ -46,11 +46,18 @@ All telemetry is sent server-side from your MainWP Dashboard. If PostHog is unav
 
 ---
 
-## Disabling Telemetry
-
-Telemetry is designed to be easy to disable.
+## Turning Telemetry On or Off
 
 Changing the telemetry setting requires permission to manage Dashboard settings.
+
+Until you make a choice, your Dashboard shows the **Enable Telemetry (PostHog)** prompt:
+
+- Click **Enable Telemetry** to turn telemetry on.
+- Click **Not now** or close the prompt to save telemetry as off. Your Dashboard also clears any queued telemetry events.
+
+If your Dashboard shows **Could not save your telemetry choice. Try again.**, click your choice again.
+
+To change your choice later, go to **MainWP > Early Access**, open the **Telemetry** card on the **Overview** tab, and click **Enable Telemetry** or **Disable Telemetry**.
 
 When telemetry is disabled:
 
