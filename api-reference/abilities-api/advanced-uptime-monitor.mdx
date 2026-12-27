@@ -151,7 +151,7 @@ curl -X POST -u 'USERNAME:APPLICATION_PASSWORD' \
 
 The preview reports `would_affect` counts for `remote_monitors`, `local_mappings`, and `cached_events`. It does not delete anything.
 
-To delete the selected monitor after reviewing the preview, submit the same target with `confirm: true` and omit `dry_run`. Do not set both flags to `true`. The Add-on removes the local mapping and cached events only after a confirmed provider deletion. A successful result reports `status: deleted`, `remote_confirmed`, `local_mapping_deleted`, and `local_events_deleted`.
+To delete the selected monitor after reviewing the preview, submit the same target with `confirm: true` and omit `dry_run`. Do not set both flags to `true`. The Add-on removes the local mapping and cached events only after a confirmed provider deletion. For Site24x7, NodePing, and Better Stack, a mapping that never received a provider monitor ID (for example, after a failed creation) is removed locally without contacting the provider. A successful result reports `status: deleted`, `remote_confirmed`, `local_mapping_deleted`, and `local_events_deleted`.
 
 ## Preview and Synchronize Provider Inventory
 
@@ -205,7 +205,7 @@ Site24x7 and NodePing inventory synchronization supports up to 100 monitors. Lar
 
 Malformed input returns 400 from execution, not a permission error.
 
-For all four providers, creation, pause or resume, and deletion return `mainwp_aum_remote_outcome_unknown` (504) when the provider request times out, or returns HTTP 429 or a 5xx status. A creation that the provider answers with a 2xx status but no monitor ID also returns 504, because the monitor may exist. A 4xx response with an error body returns `mainwp_aum_provider_rejected` (502). Dashboard data stays unchanged whenever an operation does not succeed.
+For all four providers, creation, pause or resume, and deletion return `mainwp_aum_remote_outcome_unknown` (504) when the provider request times out, or returns HTTP 429 or a 5xx status. A creation that the provider answers with a 2xx status but no monitor ID also returns 504, because the monitor may exist. A 4xx response with an error body returns `mainwp_aum_provider_rejected` (502). For Site24x7, NodePing, and Better Stack deletions, the `mainwp_aum_provider_rejected` message includes the provider's plain-text reason, with credentials and links removed, and `mainwp_aum_remote_outcome_unknown` says **The provider did not confirm the delete. The monitor may still be running.** Dashboard data stays unchanged whenever an operation does not succeed.
 
 A timeout or unknown result does not establish that a provider change failed. Inspect provider state and reconcile mappings before retrying creation or deletion. WordPress may also reject schema-invalid input before the Add-on callback runs and return its own authentication or permission errors.
 

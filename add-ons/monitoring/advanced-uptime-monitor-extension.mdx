@@ -174,6 +174,13 @@ The confirmation names the monitor and its address, and says that the monitor is
 </Step>
 </Steps>
 
+With Site24x7, NodePing, or Better Uptime, the Add-on keeps the monitor row and its history in your Dashboard until the provider confirms the delete:
+
+| Message | What to do |
+|---------|------------|
+| *Monitor name*: *provider reason* | The provider refused the delete, and the row stays in the list. Fix the cause the provider names, then delete the monitor again. |
+| The provider did not confirm the delete. The monitor may still be running. | Check the monitor in your provider account. If it still exists, delete it again. |
+
 <Frame>
   <img src="/images/add-ons/uptime-monitor-delete-button.png" alt="Delete monitor button" />
 </Frame>
@@ -185,7 +192,7 @@ The confirmation names the monitor and its address, and says that the monitor is
 3. Check the monitors listed in the confirmation. It names up to five monitors, followed by "and N more" when you selected more.
 4. Click **Delete monitors**.
 
-If you click **Apply** without selecting a monitor, the Monitors tab shows **Select at least one monitor to apply a bulk action.** After the deletions finish, the Add-on reports how many monitors were deleted and how many failed, then reloads the page.
+If you click **Apply** without selecting a monitor, the Monitors tab shows **Select at least one monitor to apply a bulk action.** After the deletions finish, the Add-on reports how many monitors were deleted and how many failed. When every monitor is deleted, or you use Uptime Robot, it then reloads the page. When Site24x7, NodePing, or Better Uptime refuses one or more deletes, it shows **N monitors deleted, N failed.** with each refused monitor's reason and does not reload. The refused monitors stay in the table so you can retry them.
 
 ## Create Monitors for All Child Sites
 
