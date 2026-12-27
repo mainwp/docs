@@ -169,11 +169,23 @@ Once the popup screen opens:
 </Step>
 <Step title="Click the Delete button in the corresponding row">
 </Step>
+<Step title="Confirm the deletion">
+The confirmation names the monitor and its address, and says that the monitor is deleted from your provider account (for example, your UptimeRobot account). The deletion can't be undone. Click **Delete monitor** to continue.
+</Step>
 </Steps>
 
 <Frame>
   <img src="/images/add-ons/uptime-monitor-delete-button.png" alt="Delete monitor button" />
 </Frame>
+
+### Delete Several Monitors
+
+1. On the Monitors tab, select the checkboxes of the monitors you want to delete.
+2. Select **Delete** in the **Bulk Actions** menu and click **Apply**.
+3. Check the monitors listed in the confirmation. It names up to five monitors, followed by "and N more" when you selected more.
+4. Click **Delete monitors**.
+
+If you click **Apply** without selecting a monitor, the Monitors tab shows **Select at least one monitor to apply a bulk action.** After the deletions finish, the Add-on reports how many monitors were deleted and how many failed, then reloads the page.
 
 ## Create Monitors for All Child Sites
 
@@ -187,6 +199,8 @@ To automatically create monitors for all child sites that don't have correspondi
 <Step title="Go to the Monitors tab">
 </Step>
 <Step title="Click the Create Monitors for All Sites button">
+</Step>
+<Step title="Confirm that you want to create one monitor in your provider for each site without a monitor">
 </Step>
 <Step title="The integration will create monitors for child sites without existing monitors">
 </Step>
@@ -272,7 +286,7 @@ The integration validates the API key when you click **Save Settings**. If Uptim
 The integration connects to the Uptime Robot REST API v3 and detects the permission level of your API key:
 
 - A key with **write access** allows all monitor actions from your MainWP Dashboard.
-- A **read-only** key lets you view monitors and uptime statistics only. The Settings tab shows a **Connected — read-only** notice, and the Create New Monitor, Edit, Delete, Start/Pause, and bulk action controls are disabled.
+- A **read-only** key lets you view monitors and uptime statistics only. The Settings tab shows a **Connected — read-only** notice. The Create New Monitor, Create Monitors for All Sites, and bulk action controls are hidden, and the Edit, Delete, and Start/Pause controls are disabled. Where a site has no monitor, the Add-on shows **Your UptimeRobot API key is read-only. You need a key with write access to create monitors.**
 - If Uptime Robot rejects the key entirely, the Settings tab shows **Authentication failed — the API key must be replaced**. Create a new API key in your Uptime Robot account and save it in the Settings tab.
 
 ### Uptime ratio refresh
@@ -294,6 +308,37 @@ The Settings tab also supports:
 - **Site24x7** - Select the data center, enter the Client ID and Client Secret, then complete the Administrator, Reports, and Operations authorization steps.
 - **NodePing** - Enter the NodePing API Token.
 - **Better Uptime** - Enter the Better Uptime API Key.
+
+### Switch Uptime Providers
+
+When you select Uptime Robot, NodePing, or Better Uptime and enter its key or token, your Dashboard switches to that provider only after the provider accepts the key and the Add-on saves it. If the check fails, the Settings tab shows the reason and keeps your current provider selected, for example **NodePing rejected the API token. Check that the token is valid. UptimeRobot is still your uptime provider.** Site24x7 is selected as soon as you save, because you authorize it in separate steps.
+
+| Message | What to do |
+|---------|------------|
+| Invalid or expired UptimeRobot API key. | Create a new API key in your Uptime Robot account and save it. |
+| The UptimeRobot API key does not have sufficient permissions. | Create the main API key in your Uptime Robot account and save it. |
+| UptimeRobot is temporarily rate-limiting requests. Please try again later. | Wait for the rate limit to expire, then save again. |
+| UptimeRobot validation is temporarily unavailable. Please try again later. | Uptime Robot could not be reached. Save again later. |
+| Could not check the API key with UptimeRobot. Please try again. | Save again. If it keeps failing, re-create the API key. |
+| NodePing rejected the API token. Check that the token is valid. | Copy the API token from your NodePing account again and save it. |
+| Could not check the API token with NodePing. Please try again. | NodePing could not be reached. Save again later. |
+| Better Uptime rejected the API token. Check that the token is valid. | Copy the REST API token again, as described in [How to get a Better Uptime API token](#how-to-get-a-better-uptime-api-token). |
+| The API token does not have permission to read monitors in Better Uptime. | Use a token that can read monitors. Monitor Specific API Keys are not supported. |
+| Could not check the API token with Better Uptime. Please try again. | Better Uptime could not be reached. Save again later. |
+
+### Read the Empty Monitor and Event Messages
+
+When there is nothing to show, the Monitors tab and the Advanced Uptime Monitor widget on a site's Overview page say what is missing and offer one action:
+
+| Message | What to do |
+|---------|------------|
+| *Provider* is not connected. | Click **Settings** and connect your provider to load or create monitors. |
+| No monitors yet. | Click **Create New Monitor**, or click **Create Monitors for All Sites** in the monitor toolbar. |
+| This site has no monitor. | Click **Create New Monitor** in the site widget. The Monitors tab opens with the create form. |
+| No monitors match your search. | Change your search terms. |
+| No events recorded yet. | No action needed. Events appear after your provider records them. |
+| Statistics data could not be found or empty. Please, try again later. | Your provider did not return data. Reload the monitors later. |
+| You do not have permission to manage uptime monitors. | Ask a Dashboard administrator for access to the Add-on. |
 
 ### Credential save errors
 
