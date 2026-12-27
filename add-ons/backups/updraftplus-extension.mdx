@@ -348,6 +348,8 @@ In the first UpdraftPlus Add-on release after 5.2, the dialog shows a result for
 
 If you select **Schedule backup requests (5 minutes for each request)**, a site shows **Backup scheduled** until the Child site receives the request.
 
+Before each backup request, your Dashboard checks the site's current backup folder status. A site whose backup folder can't be written to shows **Failed** with that reason, and the batch continues with the next site.
+
 | Failure reason | What to do |
 | --- | --- |
 | This site is disconnected. Reconnect it to continue. | Reconnect the site from **MainWP > Sites > Manage Sites**, then try again. |
@@ -355,10 +357,13 @@ If you select **Schedule backup requests (5 minutes for each request)**, a site 
 | UpdraftPlus - Backup/Restore plugin is not installed or activated on the site. | Install or activate UpdraftPlus on the Child site, sync the site, then try again. |
 | The request timed out. | Check UpdraftPlus on the Child site before you try again. See [Check an Uncertain Operation Result](#check-an-uncertain-operation-result). |
 | The site did not accept the backup request. | Check UpdraftPlus on the Child site, then try again. |
+| UpdraftPlus backups are disabled because the backup directory is not writable. | Choose a writable folder in **Settings > Show Expert Settings > Backup directory**, or make the folder writable on the Child site. See [Fix a Backup Now Button That Is Off](#fix-a-backup-now-button-that-is-off). Then try again. |
 
 ### Download, View, or Delete Existing Backups
 
 In the first UpdraftPlus Add-on release after 5.2, **Download**, **View Log**, and **Delete** work again on the **Existing Backups** tab.
+
+If a download fails, your Dashboard shows the reason the Child site gives. When the site gives no reason, your Dashboard shows **The backup file is missing or could not be retrieved.**
 
 1. Click **Delete** next to a backup. Your Dashboard asks: **Delete the backup from \<date\> on \<site\>? This cannot be undone.**
 2. Select **Also delete from remote storage** to delete the remote copies too.
