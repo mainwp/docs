@@ -13,6 +13,7 @@ thirdPartyPlugin: Jetpack Protect
 
 - Installing the Jetpack Protect Integration and plugin
 - Viewing and fixing vulnerabilities on child sites
+- Telling unchecked sites apart from clean results
 - Connecting child sites to Jetpack
 - Using bulk actions to manage multiple sites
 
@@ -84,9 +85,30 @@ Once the installation process is complete, click the **Activate Add-ons** button
 
 The Vulnerabilities tab shows the child sites that have the Jetpack Protect plugin installed, when the last scan was performed, and the number of vulnerabilities found for WordPress core, plugins, themes, files, and database items. File and database counts require Jetpack Scan data. You can click on the child site row to expand it and reveal detailed information about the detected vulnerabilities.
 
+## Read the Check Status
+
+With the Add-on active, your Dashboard shows a count only for sites where Jetpack Protect has finished at least one check. A site without a finished check shows **Not checked yet** instead of a zero, so a clean result always means a finished check found nothing.
+
+| What you see | When it appears | What to do |
+| --- | --- | --- |
+| **Not checked yet** | Jetpack Protect hasn't finished a check on the site. It appears in the **Jetpack Protect** column on the **Sites** and Monitoring tables, in the Vulnerabilities tab, and in the Jetpack Protect widgets. The other counts for the site show a grey dash. | Make sure the plugin is installed, active and connected, then sync the site. |
+| A grey dash with the **Jetpack Scan required.** tooltip | The **Files** or **Database** count needs Jetpack Scan, and Jetpack Scan isn't active on the site. | Activate Jetpack Scan on the site to check files and the database. Findings already saved stay visible when Jetpack Scan is off. |
+| A number | The latest finished check found that many vulnerabilities. A green check or zero means the check found none. | Click the count to review the findings. |
+
+When the Vulnerabilities tab, the Overview tab or a widget has no results to show, it says what is missing and offers one action:
+
+| Message | What to do |
+| --- | --- |
+| **Jetpack Protect isn't installed** | Click **Install Plugin** to open the plugin installer, then install and activate Jetpack Protect on your sites. The button appears only if you can install plugins. |
+| **Jetpack Protect isn't active** | Click **Activate Plugin**. The button appears only if you can activate plugins. |
+| **Jetpack isn't connected** | Click **Connect Jetpack**. |
+| **No finished checks yet** | Jetpack Protect checks each site once a day. Click **Sync Sites** (or **Sync Site** on a single site) to load the latest results. |
+| **No Jetpack Protect sites match these tags** | Click **Show All Sites** to clear the tag filter. |
+| **No vulnerabilities found in the latest checks.** | Nothing. The finished checks found no vulnerabilities. |
+
 ### Fix a vulnerability
 
-Then you can click a vulnerability to reveal more information about it. For supported WordPress core, plugin, and theme vulnerabilities, you can update to the fixed version when one is available. For plugin and theme vulnerabilities, you can also delete the affected item. Deleting requires the **Delete Plugins** or **Delete Themes** Dashboard permission, and the item must be flagged in the site's latest scan. ![Animated screenshot showing how to expand vulnerability details and fix options](/images/add-ons/24b9e3ee052e.gif)
+Then you can click a vulnerability to reveal more information about it. For supported WordPress core, plugin, and theme vulnerabilities, you can update to the fixed version when one is available. For plugin and theme vulnerabilities, you can also delete the affected item. Deleting requires the **Delete Plugins** or **Delete Themes** Dashboard permission, and the item must be flagged in the site's latest scan. Before it runs, your Dashboard asks you to confirm and names the item and the site, for example "Update `item` on `site`? You can't undo the update from this page." or "Delete `item` from `site`? Its files are removed from the site and can't be recovered." The confirm button reads **Update** or **Delete**. ![Animated screenshot showing how to expand vulnerability details and fix options](/images/add-ons/24b9e3ee052e.gif)
 
 ## Overview tab
 
@@ -95,6 +117,10 @@ This page provides you with additional actions related to the Jetpack Protect pl
 ![Animated screenshot showing ellipsis menu with hide and disconnect options](/images/add-ons/jetpack-protect-scan.gif)
 
 The **Bulk Actions** menu can activate, update, hide, unhide, connect, or disconnect Jetpack Protect for multiple child sites at once.
+
+When you disconnect Jetpack, your Dashboard asks you to confirm and names the sites, even when the **Site** column is hidden. For one site the message reads "Disconnect Jetpack on `site`? Jetpack Protect stops checking it until you connect again. Results already saved stay in MainWP." For several sites, the message lists up to 10 site names and adds "and `N` more" for the rest. The confirm button reads **Disconnect**.
+
+Resetting the page layout asks "Reset this page to its original layout? Your results aren't affected."
 
 ![Animated screenshot demonstrating bulk actions menu for multiple sites](/images/add-ons/04394bef107f.gif)
 
