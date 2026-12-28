@@ -64,13 +64,13 @@ Set the relevant control to **Install Trusted Updates**:
 - **Translation advanced automatic updates**
 - **WP Core advanced automatic updates**
 
-Mark plugins or themes as trusted on their **Advanced Auto Updates** pages. WordPress core also requires **Auto Update Core** enabled for each site. Follow the [Manage Updates guide](/sites/updates/manage-updates) for these steps and translation eligibility.
+Mark plugins or themes as trusted on their **Advanced Auto Updates** pages. Automatic translation updates apply to translations of trusted plugins and themes. For WordPress core, open each site's **Settings > Update and Maintenance**, turn on **Automatic WordPress Updates**, and click **Save Settings**. See [Manage Updates](/sites/updates/manage-updates) for trust settings.
 </Step>
 <Step title="Choose the schedule">
-Set **Frequency of automatic updates** to **Daily**, **Weekly**, or **Monthly**. For weekly or monthly runs, use **Select day** to choose the weekday or day of the month. Set **Select time** for the update run.
+Set **Frequency of automatic updates** to **Daily**, **Weekly**, or **Monthly**. For weekly or monthly runs, use **Select day** to choose the weekday or day of the month. If the selected day falls beyond the end of a month, the Dashboard uses that month's last day. Set **Select time** for the update run.
 </Step>
 <Step title="Set the update delay">
-Choose **Advanced automatic updates delay**. The default is **1 day**; available options are **Delay off**, **1 day** through **7 days**, **14 days**, and **30 days**. An update must meet the delay before it is eligible for a scheduled run.
+Choose **Advanced automatic updates delay**. The default is **1 day**. Options are **Delay off**, **1 day** through **7 days**, **14 days**, and **30 days**. The Dashboard measures the delay from when it records the available update. Once the delay has elapsed, the next scheduled run can install it.
 </Step>
 <Step title="Save the schedule">
 Click **Save Settings**.
@@ -88,7 +88,7 @@ For example, configure:
 - **Frequency of automatic updates**: Daily
 - **Select time**: 11:30 PM
 
-The Dashboard schedules syncs for 7:00 AM, 3:00 PM, and 11:00 PM. The automatic-update run is scheduled separately for 11:30 PM, subject to the enabled update types, trust settings, ignored updates, and update delay.
+If cron runs on time, the Dashboard starts syncs at 7:00 AM, 3:00 PM, and 11:00 PM. A late start can shift later syncs because the Dashboard measures the interval from the previous start. The automatic-update run is scheduled separately for 11:30 PM, subject to the enabled update types, trust settings, ignored updates, and update delay.
 
 Use the **Timezone** configured in MainWP Dashboard when choosing these times. Scheduled times depend on cron execution; a late cron trigger can delay a run.
 
