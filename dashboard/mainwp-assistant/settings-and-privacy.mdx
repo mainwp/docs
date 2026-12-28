@@ -7,7 +7,7 @@ description: >-
   turn the Assistant on or off, and review usage in Insights.
 ---
 
-The **Assistant Settings** page controls how the Assistant connects to your ChatGPT plan or an API provider, what it may do on your sites, and how long conversations are kept.
+In MainWP Dashboard 7.0 and later, two pages under **MainWP > AI** control the Assistant. **AI Connection** sets which ChatGPT plan or API provider it uses. **Assistant Settings** turns it on or off, sets what it may do on your sites, and sets how long conversations are kept. In MainWP Dashboard 6.5, **AI Connection** is a tab in **Assistant Settings**.
 
 ## What You'll Learn
 
@@ -27,14 +27,14 @@ The **Assistant Settings** page controls how the Assistant connects to your Chat
 
 ## Open Assistant Settings
 
-Open the Assistant panel and click **Settings** in the tab bar, or go to `/wp-admin/admin.php?page=AssistantSettings`.
+In MainWP Dashboard 7.0 and later, open **MainWP > AI > Assistant Settings** or **MainWP > AI > AI Connection**. In any version, you can open the Assistant panel and click **Settings** in the tab bar, or go to `/wp-admin/admin.php?page=AssistantSettings`.
 
-The page has three tabs:
+**AI Access Policies** and **History & Privacy** are tabs in **Assistant Settings**. **AI Connection** is a separate page, or the first tab in MainWP Dashboard 6.5.
 
-| Tab | Applies to | Use it to |
+| Page or tab | Applies to | Use it to |
 |---|---|---|
 | **AI Connection** | Your ChatGPT connection; Dashboard-wide API-key settings | Connect your plan or an API provider for Sites mode, and choose a model |
-| **AI Access Policies** | Your account, plus Dashboard-wide consent, availability, and spend limits | Choose what Sites mode may do, protect tagged sites, and set limits |
+| **AI Access Policies** | Your account, plus the Dashboard-wide **MainWP Assistant** switch and spend limits | Turn the Assistant on or off, choose what Sites mode may do, protect tagged sites, and set limits |
 | **History & Privacy** | Your account | Set how long your conversations are kept, export them, or delete them |
 
 ## Connect an AI Provider
@@ -43,13 +43,15 @@ Sites mode can use your own ChatGPT plan or an AI provider API key. It needs Wor
 
 ### Connect Your ChatGPT Plan
 
-Under **Use your ChatGPT plan**, click **Continue with ChatGPT**. Sign in in the new tab and approve MainWP. The tab then ends on an error page such as "This site can't be reached"; this is expected for this connection flow. Copy the full address from that tab, paste it into **Paste the address from the error page** on your MainWP Dashboard, and click **Finish connecting**. Paste it only into your own Dashboard because it contains temporary sign-in credentials.
+Open **AI Connection**. Under **Use your ChatGPT plan**, click **Continue with ChatGPT**. Sign in in the new tab and approve MainWP. The tab then ends on an error page such as "This site can't be reached"; this is expected for this connection flow. Copy the full address from that tab, paste it into **Paste the address from the error page** on your MainWP Dashboard, and click **Finish connecting**. Paste it only into your own Dashboard because it contains temporary sign-in credentials.
 
 Each Dashboard user connects their own account. When connected, the card shows **Using ChatGPT plan**. Use **Model** to choose from your account's available models, **Manage usage** to review usage, or **Disconnect** to stop using the plan.
 
 While your plan is connected, your Sites requests use it rather than a saved API key. Disconnect the plan to use an API key yourself. Other Dashboard users without a connected plan use the configured API provider. If the plan needs reconnection or is turned off for MainWP, reconnect or explicitly disconnect it before switching to an API key; your Dashboard does not silently fall back.
 
 ### Use an API Key
+
+In MainWP Dashboard 7.0 and later, open **MainWP > AI > AI Connection**. Under **API keys**, add a key for OpenAI, Anthropic, or Google Gemini, or the address of another OpenAI-compatible service. The keys are shared by everyone on the Dashboard. The rest of this section describes MainWP Dashboard 6.5.
 
 Open **Assistant Settings > AI Connection**. The tab shows:
 
@@ -164,11 +166,20 @@ With history turned off, the Assistant can't save answer ratings, and the suppor
 
 ## Turn the Assistant On or Off
 
+In MainWP Dashboard 7.0 and later, one switch turns the Assistant on or off for the whole Dashboard. Open **MainWP > AI > Assistant Settings > AI Access Policies** and use **MainWP Assistant**. You need the **Access MainWP Settings** permission if you use Team Control.
+
+- **On:** The **Enable Assistant Features** privacy notice opens. Click **Enable & Continue** to accept it and turn on the Assistant. If you cancel, the switch stays off.
+- **Off:** Click **Disable Assistant** to confirm. This also withdraws the privacy consent, so the notice opens again the next time you turn on the switch.
+
+Your conversation history is kept while the Assistant is off, until you remove it on **History & Privacy**.
+
+The switch can be off while the **Assistant** button shows in the sidebar, for example on a new install. The Assistant won't answer until an administrator accepts the privacy notice.
+
 Turning the Assistant off removes the **Assistant** sidebar item and the panel for every user on the Dashboard. Saved conversations stay until each user clears them.
 
-Use any of these:
+You can also turn it on or off in these places:
 
-- **Assistant Settings > AI Access Policies > Global Assistant Toggle**: switch **Assistant availability**. Turning it off asks you to confirm with **Disable Assistant**.
+- **MainWP Dashboard 6.5 only:** **Assistant Settings > AI Access Policies > Global Assistant Toggle**. Switch **Assistant availability**. Turning it off asks you to confirm with **Disable Assistant**.
 - **MainWP menu (three lines, top right) > MainWP Tools > Privacy & Third-Party Services Permissions**: **MainWP Assistant (AI-Powered Chat Support)**.
 - The toggle on the **Support Assistant** card in the [Support modal](/getting-started/mainwp-support-modal), then **Save Support Settings**.
 
@@ -176,7 +187,9 @@ While the Assistant is off, **Assistant Settings** still opens at `/wp-admin/adm
 
 ### Withdraw Consent
 
-Under **Assistant Features Consent**, **Disable Assistant Features** withdraws the privacy consent for the Dashboard. It turns off the Assistant for everyone, and the **Enable Assistant Features** dialog appears again the next time someone opens it. Conversation history stays until it is cleared on **History & Privacy**.
+In MainWP Dashboard 7.0 and later, turn off the **MainWP Assistant** switch on **AI Access Policies**.
+
+In MainWP Dashboard 6.5, under **Assistant Features Consent**, **Disable Assistant Features** withdraws the privacy consent for the Dashboard. It turns off the Assistant for everyone, and the **Enable Assistant Features** dialog appears again the next time someone opens it. Conversation history stays until it is cleared on **History & Privacy**.
 
 ## Review Assistant Usage in Insights
 

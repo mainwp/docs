@@ -35,7 +35,7 @@ Find the message or symptom you see, then follow the fix.
 No administrator has accepted the privacy notice yet, and your account can't accept it. Ask an administrator with the **Access MainWP Settings** permission to open the Assistant and click **Enable & Continue**.
 
 **"The Assistant needs privacy consent before it can answer. An administrator can grant it in Assistant settings."**
-Consent was withdrawn. An administrator can click **Enable Assistant Features** under **Assistant Settings > AI Access Policies > Assistant Features Consent**.
+Nobody has accepted the privacy notice, or consent was withdrawn. In MainWP Dashboard 7.0 and later, an administrator can turn on **MainWP Assistant** under **MainWP > AI > Assistant Settings > AI Access Policies** and click **Enable & Continue**. In MainWP Dashboard 6.5, click **Enable Assistant Features** under **Assistant Features Consent** on the same tab.
 
 ## Sites Mode and AI Provider Messages
 
@@ -43,7 +43,7 @@ Consent was withdrawn. An administrator can click **Enable Assistant Features** 
 **"No AI connection is configured."**
 **"No AI connection is configured, so Sites mode cannot answer."**
 
-Sites mode has no connection it can use. Open **Assistant Settings > AI Connection** and choose **Continue with ChatGPT** for your own plan, or connect an API key with **Connect free AI** or **Manage AI Connectors**. See [Connect an AI Provider](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider). Docs mode keeps working while you set this up.
+Sites mode has no connection it can use. Open **MainWP > AI > AI Connection** (**Assistant Settings > AI Connection** in MainWP Dashboard 6.5) and choose **Continue with ChatGPT** for your own plan, or add an API key. See [Connect an AI Provider](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider). Docs mode keeps working while you set this up.
 
 **"Answered from MainWP docs. Sites mode needs an AI connection with a provider API key under Settings > Connectors."**
 You sent a request in Sites mode, but no provider was available, so Docs answered instead and the panel switched back to Docs. Connect a provider, then select **Sites** again.
@@ -102,7 +102,7 @@ Try again later. Check that your Dashboard site can make outgoing HTTPS requests
 
 **"This dashboard is not registered with the MainWP documentation service yet. Please try again in a few minutes."**
 **"The MainWP documentation service rejected this dashboard's credentials. Please try again in a few minutes."**
-The Dashboard registers when you ask a question and retries after rejected credentials. Wait briefly and ask again. If the message persists, contact MainWP Support before resetting Dashboard-wide consent. If a consent reset is needed, an administrator can retry registration: on **Assistant Settings > AI Access Policies**, click **Disable Assistant Features**, confirm, then click **Enable Assistant Features**. The Assistant is off for everyone between those two clicks.
+The Dashboard registers when you ask a question and retries after rejected credentials. Wait briefly and ask again. If the message persists, contact MainWP Support before resetting Dashboard-wide consent. If a consent reset is needed, an administrator can retry registration: on **Assistant Settings > AI Access Policies**, turn off **MainWP Assistant** and confirm, then turn it on and accept the privacy notice. In MainWP Dashboard 6.5, click **Disable Assistant Features**, confirm, then click **Enable Assistant Features**. The Assistant is off for everyone until you turn it back on.
 
 ## Blocked Actions
 

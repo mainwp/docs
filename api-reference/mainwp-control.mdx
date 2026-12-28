@@ -70,7 +70,32 @@ use in MainWP.
 
 ### Guided Setup in MainWP Dashboard
 
-MainWP Dashboard 6.3 adds **MainWP > AI > MainWP Control**. The page has four steps and lets you create an Application Password without leaving it. Access to this setup page requires a WordPress administrator account with `manage_options`.
+In MainWP Dashboard 7.0 and later, open **MainWP > API Access > MainWP Control**. The page has four steps and lets you create an Application Password without leaving it. Access to this setup page requires a WordPress administrator account with `manage_options`.
+
+<Steps>
+  <Step title="Install">
+    Copy `npm install -g @mainwp/control` and run it on the computer or server where you will use MainWP Control. It needs Node.js 20.18.1 or later.
+  </Step>
+  <Step title="Sign in">
+    Click **Create Application Password**, review the prefilled name, and click **Create**. The password appears on the page under **Your Application Password**. Save it in your password manager. You can't see it again after you leave or reload the page. You can also use an Application Password you already have.
+
+    Run `mainwpcontrol login`. It asks for your Dashboard address, username, and Application Password. The step has a **Copy** button for each.
+  </Step>
+  <Step title="Test">
+    Copy `mainwpcontrol abilities list` and `mainwpcontrol abilities run list-sites-v1 --json`. Run them in your terminal and check the returned sites.
+
+    If you created a password on this page, the step shows whether MainWP has received a request signed in with it.
+  </Step>
+  <Step title="Finish">
+    Review the features and safeguards. The connection status shows here too. If the test returned an error, go back to **Test**. An empty list is fine if you haven't added any sites yet.
+  </Step>
+</Steps>
+
+The page does not run the commands or install the CLI for you.
+
+#### Guided Setup Before MainWP Dashboard 7.0
+
+In MainWP Dashboard 6.3 and later 6.x versions, open **MainWP > AI > MainWP Control**.
 
 <Steps>
   <Step title="Create a credential">
@@ -87,7 +112,7 @@ MainWP Dashboard 6.3 adds **MainWP > AI > MainWP Control**. The page has four st
   </Step>
 </Steps>
 
-![The MainWP Control guided setup page with installation and login commands](/images/dashboard/mainwp-control-guided-setup.jpg)
+![The MainWP Control guided setup page before MainWP Dashboard 7.0, with installation and login commands](/images/dashboard/mainwp-control-guided-setup.jpg)
 
 The page supplies editable commands. It does not run them, install the CLI, or verify the connection for you. The **Connect an AI tool** panel in the password dialog is for MainWP MCP clients; continue with the Control page's **Install** and **Test** steps for the CLI.
 

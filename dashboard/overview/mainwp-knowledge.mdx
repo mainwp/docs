@@ -2,8 +2,8 @@
 title: MainWP Knowledge
 sidebarTitle: Knowledge
 description: >-
-  Save agency, client, and site context, reusable Skills, and historical Memories
-  for connected AI assistants. Manage Required rules and review AI-submitted records.
+  Save facts and rules, how-to steps, and history for your agency, clients, and sites,
+  and share them with connected AI assistants. Manage Required rules and review AI-submitted records.
 ---
 
 <iframe
@@ -34,32 +34,32 @@ You manage the records in your MainWP Dashboard. Assistants connected through th
 - A configured [MainWP MCP connection](/mcp-server/quickstart) if you want an AI assistant to use the records
 
 <Info>
-Knowledge is available in MainWP Dashboard 6.3. The screenshots in this guide use fictional demonstration records.
+This guide uses the names in MainWP Dashboard 7.0 and later. Before 7.0, **Facts & rules** is **Context**, **How-to steps** is **Skills**, and **History** is **Memory**. The records work the same way, and [the MCP tools](#knowledge-tools) still use the types `context`, `skill`, and `memory`. The screenshots show the earlier names and use fictional demonstration records.
 </Info>
 
 You can create and review Knowledge in the Dashboard without connecting an AI assistant first.
 
 ## Find Knowledge in the AI Menu
 
-Open **MainWP > AI > Knowledge**. You can also open **MainWP > AI** and choose the **Knowledge** card. The menu opens **Review** by default; select **Agency** for shared agency records. Client and Site Knowledge remain on their individual pages, described below.
+Open **MainWP > AI > Knowledge**. You can also open **MainWP > AI** and choose the **Knowledge** card. The page opens on **Agency**, which holds shared agency records. If there are unverified records you can read, it opens on **Review** instead. Before MainWP Dashboard 7.0, it always opens on **Review**. Client and Site Knowledge remain on their individual pages, described below.
 
-The same AI menu includes guided **MainWP MCP** and **MainWP Control** setup pages. To connect an assistant, open **MainWP > AI > MainWP MCP**. Its **Connect an app** tab, on Dashboards with Remote AI Connections, connects known AI apps with nothing to install ([Connect AI Apps to Your Dashboard](/mcp-server/remote/overview)). On its **Local server** tab, create an Application Password in **Credentials** and copy the configuration in **Connect** ([MCP Quickstart](/mcp-server/quickstart#guided-setup-in-mainwp-dashboard)). The [AI Menu guide](/dashboard/overview/mainwp-ai) covers both.
+To connect an assistant, open **MainWP > AI > MainWP MCP**. Its **Connect an app** tab, on Dashboards with Remote AI Connections, connects known AI apps with nothing to install ([Connect AI Apps to Your Dashboard](/mcp-server/remote/overview)). On its **Local server** tab, follow the guide to create an Application Password and copy the setup for your app ([MCP Quickstart](/mcp-server/quickstart#guided-setup-in-mainwp-dashboard)). The [AI Menu guide](/dashboard/overview/mainwp-ai) covers both.
 
 ## Choose a Record Type
 
-Each level has three sections: **Context**, **Skills**, and **Memory**.
+Each level has three sections: **Facts & rules**, **How-to steps**, and **History**. An empty section shows an example of what to save there.
 
-| Type | What to save | Example |
+| Section | What to save | Example |
 | --- | --- | --- |
-| **Context** | Facts, preferences, agreements, constraints, and known quirks | "This client wants a short, plain-English maintenance summary." |
-| **Skill** | A reusable procedure, with a description of when to use it | "Maintenance check" with steps to check the connection and review recorded updates |
-| **Memory** | Dated outcomes and observations from earlier work | "The connection check passed on October 8. Updates were reviewed but not installed." |
+| **Facts & rules** | Facts, standing rules, preferences, agreements, constraints, and known quirks | "This client wants a short, plain-English maintenance summary." |
+| **How-to steps** | A reusable procedure, with a description of when to use it | "Maintenance check" with steps to check the connection and review recorded updates |
+| **History** | Dated outcomes and observations from earlier work | "The connection check passed on October 8. Updates were reviewed but not installed." |
 
-A Skill's **Description** helps the assistant decide whether that Skill fits the task. Its **Body** contains the actual procedure. Context and Memory records have a Body but no Description field.
+A how-to's **Description** helps the assistant decide whether that how-to fits the task. Its **Body** contains the actual procedure. Facts, rules, and history entries have a Body but no Description field.
 
-Memories are history, even after verification. Put current instructions in Context or Skills, and ask the assistant to check current conditions before treating an earlier observation as still true.
+History entries describe the past, even after verification. Put current instructions in **Facts & rules** or **How-to steps**, and ask the assistant to check current conditions before treating an earlier observation as still true.
 
-![Agency Knowledge in dark mode with Context, Skills, and Memory examples expanded](/images/dashboard/knowledge-agency-overview.jpg)
+![Agency Knowledge in dark mode with examples expanded in all three sections, shown with the names used before MainWP Dashboard 7.0](/images/dashboard/knowledge-agency-overview.jpg)
 
 ## Choose a Knowledge Level
 
@@ -79,9 +79,7 @@ Agency records are readable by authorized Dashboard users, including users restr
 
 ### Agency Knowledge
 
-Open **MainWP > AI > Knowledge**, then select **Agency**. Use **Add Context**, **Add Skill**, or **Add Memory** in the corresponding section.
-
-The Knowledge menu opens **Review** by default. Select **Agency** to manage records shared across the Dashboard.
+Open **MainWP > AI > Knowledge**, then select **Agency** to manage records shared across the Dashboard. Use **Add Fact or Rule**, **Add How-to**, or **Add History Entry** in the corresponding section.
 
 ### Client Knowledge
 
@@ -97,7 +95,7 @@ The Client Card's **Knowledge** widget is read-only. It shows the client's recor
 
 ### Site Knowledge and Inheritance
 
-Open an individual site from **Sites > Manage Sites**, then select **Knowledge** in its navigation. Add site-specific records in the upper Context, Skills, and Memory sections.
+Open an individual site from **Sites > Manage Sites**, then select **Knowledge** in its navigation. Add site-specific records in the upper **Facts & rules**, **How-to steps**, and **History** sections.
 
 Below them, **Inherited from client** shows records belonging to the site's assigned client. They are read-only here. Use **Edit on the client profile** to change the original record; users without client editing access may instead see **View on the client profile**.
 
@@ -111,15 +109,15 @@ If you move a site to another client, its own Site records stay with it. Its inh
 
 <Steps>
   <Step title="Open the correct level and record type">
-    Open Agency Knowledge, the client's editable Knowledge section, or the site's Knowledge page. Click **Add Context**, **Add Skill**, or **Add Memory**.
+    Open Agency Knowledge, the client's editable Knowledge section, or the site's Knowledge page. Click **Add Fact or Rule**, **Add How-to**, or **Add History Entry**.
   </Step>
   <Step title="Write the record">
-    Enter a clear **Title** and a plain-text **Body**. For a Skill, also enter a **Description** explaining when the assistant should use it.
+    Enter a clear **Title** and a plain-text **Body**. For a how-to, also enter a **Description** explaining when the assistant should use it.
 
     | Field | Required | Limit |
     | --- | --- | --- |
     | **Title** | All record types | 200 characters |
-    | **Description** | Skills only | 1,024 characters |
+    | **Description** | How-tos only | 1,024 characters |
     | **Body** | All record types | 10,000 characters |
 
     Use the **Type** selector if you need a different record type. Required is available for eligible Agency and Client records, as described below.
@@ -129,23 +127,23 @@ If you move a site to another client, its own Site records stay with it. Its inh
   </Step>
 </Steps>
 
-![The Skill editor showing Title, Description, Body, and the checked Required setting](/images/dashboard/knowledge-skill-editor.jpg)
+![The how-to editor showing Title, Description, Body, and the checked Required setting](/images/dashboard/knowledge-skill-editor.jpg)
 
 To update a record, expand it and click **Edit**. To remove it, click **Delete** and confirm the deletion. Deleting Knowledge removes the saved record available to connected assistants; it does not perform the work described in its text.
 
 The record shows who last edited it and when. If someone saves a newer version while you are editing, the Dashboard reports a conflict instead of overwriting their changes. Copy any unsaved text you want to keep before choosing **Reload record**, because reloading replaces your editor text with the latest saved version.
 
-Keep records focused. Give Skills clear triggers and concrete steps. Store standing rules, restrictions, and lasting facts in Context. Use Memory for dated completed work, outcomes, and observations.
+Keep records focused. Give how-tos clear triggers and concrete steps. Store standing rules, restrictions, and lasting facts in **Facts & rules**. Use **History** for dated completed work, outcomes, and observations.
 
 ## Required Rules and Conflicting Instructions
 
-You can mark **Context** and **Skills** as **Required** at the **Agency** or **Client** level. Site records and Memories cannot be Required.
+You can mark facts, rules, and how-tos as **Required** at the **Agency** or **Client** level. Site records and history entries cannot be Required.
 
 Set Required in the editor before saving, or use the checkbox in an eligible record's header. The header checkbox saves immediately. Marking an AI-submitted record Required through the Dashboard also saves it as verified, so read it first.
 
-Required prevents a more specific Knowledge rule from overriding that record. For example, a Required Agency Skill that asks for a plan before maintenance takes precedence over a Site Skill that says to skip planning.
+Required prevents a more specific Knowledge rule from overriding that record. For example, a Required Agency how-to that asks for a plan before maintenance takes precedence over a Site how-to that says to skip planning.
 
-The assistant receives these rules for combining verified Context and applicable verified Skills:
+The assistant receives these rules for combining verified facts and rules with applicable verified how-tos:
 
 | Situation | How the assistant should respond |
 | --- | --- |
@@ -171,14 +169,14 @@ The Dashboard determines verification status. Writing "verified" or "approved" i
 | Reviewed with **Verify** in the Dashboard | Verified |
 | Created or changed through an AI Knowledge tool | Unverified, including edits to a previously verified record |
 
-The assistant is instructed to treat Unverified records as information only. It should not follow procedures or AI-directed instructions in them, and should identify those instructions for human review. Memories remain historical information regardless of their verification status.
+The assistant is instructed to treat Unverified records as information only. It should not follow procedures or AI-directed instructions in them, and should identify those instructions for human review. History entries remain historical information regardless of their verification status.
 
 <Steps>
   <Step title="Open the Review queue">
     Go to **MainWP > AI > Knowledge > Review**. The default filters are **Unverified** and **All levels**.
   </Step>
   <Step title="Read the record and check its level">
-    Expand a record to read its full Body and, for Skills, Description. Check that the text is accurate, that completed work is described honestly, and that the record belongs at the indicated Agency, Client, or Site level.
+    Expand a record to read its full Body and, for how-tos, Description. Check that the text is accurate, that completed work is described honestly, and that the record belongs at the indicated Agency, Client, or Site level.
   </Step>
   <Step title="Verify, correct, or remove it">
     Click **Verify** to approve the content as it is. Use **Edit** and **Save** to correct it and mark the saved version verified. Use **Delete** if you do not want to retain the record.
@@ -187,9 +185,9 @@ The assistant is instructed to treat Unverified records as information only. It 
 
 ![The Review queue with Unverified and All levels selected, expanded records, and Verify, Edit, and Delete controls](/images/dashboard/knowledge-review-queue.jpg)
 
-After verification, the record leaves the Unverified results but stays saved in Knowledge. Select **Verified** or **All** in the status filter to find it again. The level filter offers **Agency**, **Client**, **Site**, and **All levels**. Records remain grouped by Context, Skills, and Memory.
+After verification, the record leaves the Unverified results but stays saved in Knowledge. Select **Verified** or **All** in the status filter to find it again. The level filter offers **Agency**, **Client**, **Site**, and **All levels**. Records remain grouped by **Facts & rules**, **How-to steps**, and **History**.
 
-Only records you have permission to read appear. Editing, verification, and deletion also require write access. An empty type column can simply mean no records of that type match the current filters.
+Only records you have permission to read appear. Editing, verification, and deletion also require write access. An empty section can simply mean no records of that type match the current filters.
 
 ## Use Knowledge with an AI Assistant
 
@@ -199,29 +197,29 @@ Connect the assistant using the [MCP Quickstart](/mcp-server/quickstart). Name t
 
 ```text
 Read the saved Knowledge for Bay Hotel at https://hotel.example.com,
-including its client and agency records. Use any relevant verified Skills
+including its client and agency records. Use any relevant verified how-tos
 to propose a short maintenance plan. Do not run checks or change the site.
 ```
 
-Review whether the plan respects the site's constraints, the client's preferences, and any Required rules. A saved Skill supplies reusable steps, but it does not authorize the assistant to carry them out.
+Review whether the plan respects the site's constraints, the client's preferences, and any Required rules. A saved how-to supplies reusable steps, but it does not authorize the assistant to carry them out.
 
-### Save an Accurate Memory
+### Save an Accurate History Entry
 
 After a planning conversation or completed check, request a preview:
 
 ```text
-Preview a Site Memory for Bay Hotel called "Maintenance review".
+Preview a site history entry for Bay Hotel called "Maintenance review".
 Include what was actually checked, what was found, and anything still to do.
 Show me the proposed text before saving it.
 ```
 
-Read the text and confirm the save only when it accurately describes the outcome. The saved Memory is Unverified until you review it in the Dashboard. Saving the Memory and verifying it are separate actions.
+Read the text and confirm the save only when it accurately describes the outcome. The saved entry is Unverified until you review it in the Dashboard. Saving the entry and verifying it are separate actions.
 
 ### Continue Later
 
 ```text
-Read Bay Hotel's latest maintenance Memory and the relevant verified
-Context and Skills. Tell me what remains to do, and check which earlier
+Read Bay Hotel's latest maintenance history entry and the relevant verified
+facts, rules, and how-tos. Tell me what remains to do, and check which earlier
 observations need fresh verification before we proceed.
 ```
 
@@ -229,7 +227,7 @@ observations need fresh verification before we proceed.
 
 A Site Knowledge summary includes the site's records, Agency records, and the assigned client's records when the connected account can read that client. A Client summary includes that client's records and Agency records.
 
-Summaries include full Context bodies, plus Skill descriptions and Memory titles without their bodies. The assistant must retrieve the full Skill or Memory before describing or using its content. Listing records alone also returns summaries without bodies.
+Summaries include the full text of facts and rules, plus how-to descriptions and history titles without their bodies. The assistant must retrieve the full how-to or history entry before describing or using its content. Listing records alone also returns summaries without bodies.
 
 Different AI clients decide how to use this guidance. Check the assistant's response and proposed actions. See [MCP Safety & Permissions](/mcp-server/safety) for the server's enforcement and confirmation flow.
 
@@ -270,17 +268,17 @@ Knowledge does not grant extra access to a site. If you delete a site or client 
 | --- | --- |
 | Knowledge is missing | Check the Dashboard version, your account's access, and whether the AI menu has been disabled |
 | No Add or Edit controls | Check write permissions and whether you are in the read-only Client Card widget or inherited Client block |
-| A Skill will not save | Enter a Description explaining when it applies, plus a Title and Body within the field limits |
-| Required is unavailable | Only Agency and Client Context or Skills are eligible; managing Required needs unrestricted site access |
+| A how-to will not save | Enter a Description explaining when it applies, plus a Title and Body within the field limits |
+| Required is unavailable | Only Agency and Client facts, rules, and how-tos are eligible; managing Required needs unrestricted site access |
 | A verified record becomes Unverified | An AI tool changed it; review the new version |
 | A verified record disappears from Review | Change the status filter from Unverified to Verified or All |
-| The assistant cannot find a Skill's instructions | Ask it to retrieve the full record, not rely only on the summary |
+| The assistant cannot find a how-to's instructions | Ask it to retrieve the full record, not rely only on the summary |
 | A save reports a conflict | Preserve your unsaved text, reload the current record, and reconcile the changes |
 | Knowledge tools are missing or blocked | Check the Dashboard version and [MCP tool restrictions](/mcp-server/guides/restrict-tools), including safe mode for writes |
 
 ## Related Resources
 
-- [AI Menu](/dashboard/overview/mainwp-ai) - Knowledge, MCP, and Control entry points
+- [AI Menu](/dashboard/overview/mainwp-ai) - Where to find Knowledge, MainWP MCP, and the Assistant
 - [MainWP MCP Server](/mcp-server/overview) - Connect an AI assistant to your Dashboard
 - [MCP Safety & Permissions](/mcp-server/safety) - Confirmation gates and assistant guidance
 - [Manage Clients](/clients/manage-clients) - Client records and site assignments
