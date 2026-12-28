@@ -370,20 +370,30 @@ Keep [Dashboard cron](/customization/manage-wp-cron-on-low-traffic-mainwp-dashbo
 
 View **Backup Health** in **MainWP > Sites > Manage Sites** (`/wp-admin/admin.php?page=managesites`) or **MainWP > Operations** (`/wp-admin/admin.php?page=mainwp_tab`). The summary appears when built-in backups are enabled and your account has permission to run backups.
 
-<img src="/images/sites/built-in-backups/backup-health.jpg" alt="Backup Health widget with counts for Protected, At Risk, Critical, and No Backup." width="390" />
+<img src="/images/sites/built-in-backups/backup-health.jpg" alt="Backup Health widget with counts for No Backup, Critical, At Risk, Protected, and Local Only." width="390" />
 
-Each site is classified using its latest completed built-in backup snapshot:
+Each site is classified using its latest completed built-in backup snapshot, whichever task created it. In MainWP Dashboard 7.0 and later, the site's shortest active backup schedule sets the age limits. This includes schedules the site gets through a tag. Paused tasks do not count.
+
+| Shortest active schedule | On time up to | Critical after |
+| --- | --- | --- |
+| Daily or more often | 26.4 hours | 48 hours |
+| Weekly | About 7.7 days | 14 days |
+| Monthly | 33 days | 60 days |
+| No active schedule | 24 hours | 7 days |
+
+For any other schedule, a backup is on time until it is older than the interval plus 10%, and **Critical** once it is older than twice the interval.
 
 | Status | Meaning |
 | --- | --- |
-| Protected | The snapshot is no more than 24 hours old and its offsite copies are verified. |
-| At Risk | The snapshot is over 24 hours old but no more than 7 days old, or is no more than 24 hours old without verified offsite copies. |
-| Critical | The latest completed snapshot is more than 7 days old. |
+| Protected | The snapshot is on time and its offsite copies are verified. |
+| Local Only | The snapshot is on time, but the site has no storage destination, so the backup is stored only on your Dashboard server. |
+| At Risk | The snapshot is past the on-time limit but not yet Critical, or its offsite copies are not verified. A site with no storage destination also shows At Risk if a newer backup failed. |
+| Critical | The snapshot is older than the Critical limit. |
 | No Backup | No completed built-in backup snapshot is recorded. |
 
-Click a status to filter Manage Sites to the matching sites. For **At Risk**, check the backup schedule and storage uploads. For **Critical** or **No Backup**, run a backup and confirm it completes.
+Click a status to filter Manage Sites to the matching sites. In the widget, **Local Only** opens **Backups > Storage** instead if your account can edit backup tasks. For **Local Only**, [add a storage destination](#configure-storage). For **At Risk**, check the backup schedule and storage uploads. For **Critical** or **No Backup**, run a backup and confirm it completes.
 
-A recent backup stored only locally shows **At Risk**. **Protected** confirms backup age and offsite verification; it does not confirm a successful restore test. See [Check Backup Status](#check-backup-status) for upload and restore-test results.
+**Protected** confirms backup age and offsite verification; it does not confirm a successful restore test. See [Check Backup Status](#check-backup-status) for upload and restore-test results.
 
 ## Check Backup Status
 
