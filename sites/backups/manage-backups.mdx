@@ -399,7 +399,11 @@ If a snapshot shows **files not backed up**, click the warning to inspect the li
 
 The **Test Restore** column shows the results of automatic checks on selected backups. The Dashboard tests them in a temporary environment on the Dashboard. Hover over the result for details, including the reason a test failed or could not run.
 
-If **Couldn't test here** mentions database permissions, ask your hosting provider to let the Dashboard database account create and drop its own temporary `mainwp_tr_` databases and import and read the tables in them. Permissions on the Dashboard's existing database alone are insufficient. The same status can indicate an unsupported backup format or a missing server extension. Check the tooltip to distinguish these cases.
+If **Couldn't test here** mentions database permissions, ask your hosting provider to let the Dashboard database account create and drop its own temporary `mainwp_tr_` databases and import and read the tables in them. Permissions on the Dashboard's existing database alone are insufficient.
+
+If your host only allows databases to be created through its control panel, create a separate, empty database for Test Restore and give its database user **All Privileges** on that database. Open **MainWP menu (three lines, top right) > MainWP Settings > Backup Settings** (`/wp-admin/admin.php?page=BackupSettings`) and enter its full name in **Test Restore database**. If it has a separate login, fill in **Test Restore database host**, **Test Restore database username**, and **Test Restore database password**. Leave the login fields blank to use the Dashboard's database login. Use this database only for Test Restore.
+
+After fixing the cause, click **Save Settings** on Backup Settings so Test Restore can retry on the next automatic check. **Couldn't test here** can also indicate an unsupported backup format or a missing server extension. Check the tooltip to distinguish these cases.
 
 Test a full restore on a staging site before relying on a backup for recovery.
 
@@ -633,7 +637,7 @@ For recovery after a failed update, see [Safe Updates & Rollback](/sites/updates
 
 ## Automate Backups
 
-MainWP Dashboard 6.4 includes 32 [backup abilities](/api-reference/abilities-api/backups) for reading status, managing tasks and destinations, running backups, and restoring snapshots. Use the WordPress Abilities API directly or connect an assistant through the [MainWP MCP Server](/mcp-server/overview).
+Use the [backup abilities](/api-reference/abilities-api/backups) to read status, manage tasks and destinations, run backups, and restore snapshots. Use the WordPress Abilities API directly or connect an assistant through the [MainWP MCP Server](/mcp-server/overview).
 
 Actions support a preview before confirmation. Backup and restore jobs continue in the background, so follow their progress until completion.
 
