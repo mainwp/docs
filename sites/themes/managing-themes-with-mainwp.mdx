@@ -50,15 +50,15 @@ Your MainWP Dashboard provides three methods for installing themes:
 
 <Steps>
 <Step title="Navigate to Install Themes">
-Go to **MainWP > Sites > Themes > Install**.
+Go to **Sites > Themes > Install Themes** (`/wp-admin/admin.php?page=ThemesInstall`).
 </Step>
 <Step title="Search for theme">
-Under the **Install from WordPress.org** tab, use the **Search Themes** field to find the theme.
+Under the **Install from WordPress.org** tab, use the **Search themes** field to find the theme.
 
 ![Search Themes field in the Install from WordPress.org tab](/images/dashboard/sites-themes-58caea.png)
 </Step>
 <Step title="Select theme">
-Locate the theme in the search results and select **Install this Theme**.
+Locate the theme in the search results and select **Install Theme**.
 
 ![Theme search results with Install this Theme radio button selected](/images/dashboard/sites-themes-99bb60.png)
 </Step>
@@ -72,7 +72,7 @@ Configure the installation options:
 
 | Option | Description |
 |--------|-------------|
-| Overwrite existing if already installed | Replace the theme if already installed on the site |
+| Overwrite existing version | Replace the theme if already installed on the site |
 </Step>
 <Step title="Install">
 Click **Complete Installation**.
@@ -83,13 +83,13 @@ Click **Complete Installation**.
 
 <Steps>
 <Step title="Navigate to Install Themes">
-Go to **MainWP > Sites > Themes > Install**.
+Go to **Sites > Themes > Install Themes** (`/wp-admin/admin.php?page=ThemesInstall`).
 </Step>
 <Step title="Open upload tab">
 Click the **Upload .zip file** tab.
 </Step>
 <Step title="Upload file">
-Click **Upload** and select the theme ZIP file from your computer.
+Click **Upload Now** and select the theme ZIP file from your computer.
 </Step>
 <Step title="Select sites">
 In the [Select Sites](/getting-started/mainwp-user-interface) box, choose the sites where you want to install the theme.
@@ -99,7 +99,7 @@ Configure the installation options:
 
 | Option | Description |
 |--------|-------------|
-| Overwrite existing if already installed | Replace the theme if already installed on the site |
+| Overwrite existing version | Replace the theme if already installed on the site |
 </Step>
 <Step title="Install">
 Click **Complete Installation**.
@@ -109,7 +109,7 @@ Click **Complete Installation**.
 </Steps>
 
 <Note>
-Your server must allow uploads of the theme's file size. Check **Maximum File Size** on your [Server Information](/troubleshooting/resolve-system-requirement-issues) page.
+To check the PHP upload limit, open **MainWP menu > System Info > Server** (`/wp-admin/admin.php?page=ServerInformation`) and find [PHP Upload Max Filesize](/troubleshooting/resolve-system-requirement-issues).
 </Note>
 
 ### Install from Favorites
@@ -122,27 +122,27 @@ Select and install themes from your saved favorites using the [MainWP Favorites 
 
 <Steps>
 <Step title="Navigate to Manage Themes">
-Go to **MainWP > Sites > Themes > Manage**.
+Go to **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`).
 </Step>
 <Step title="Select view">
-From the dropdown menu, select **Per Site** or **Per Item** view.
+Select **Show Themes per Site** or **Show Themes per Item**.
 </Step>
 <Step title="Select sites">
 In the [Select Sites](/getting-started/mainwp-user-interface) section, choose the sites to search.
 </Step>
 <Step title="Filter inactive themes">
-In the **Search Themes** section, set **Status** to **Inactive**. Optionally enter a theme name.
+Under **Select Status**, choose **Inactive**. To narrow the results, enter a **Theme name** under **Search Options**.
 </Step>
 <Step title="Search">
 Click **Show Themes**.
 </Step>
 <Step title="Select themes to activate">
-Check the boxes next to the themes you want to activate.
+Select one theme to activate per site. If you select several themes for one site, the Dashboard sends only the first one for activation.
 
 ![Manage Themes table with checkboxes to select themes and sites for activation](/images/dashboard/sites-themes-d6cbdd.png)
 </Step>
 <Step title="Apply action">
-In the **Bulk Actions** menu, select **Activate** and click **Confirm**.
+In the **Bulk actions** menu, select **Activate** and click **Apply**.
 </Step>
 </Steps>
 
@@ -200,7 +200,7 @@ Find the child site you want to update.
 ![Theme Updates table showing Update All button for a single child site](/images/dashboard/cfef40f54bdb.png)
 </Step>
 <Step title="Update">
-Click **Update All** in the site row.
+Click **Update** in the site row to update all themes on that site.
 </Step>
 </Steps>
 
@@ -217,7 +217,7 @@ Set **Show updates per** to **Site**.
 Find the child site and expand its row.
 </Step>
 <Step title="Update theme">
-Find the theme and click **Update Now**.
+Find the theme and click **Update** in its row.
 
 ![Click the Update Now button](/images/dashboard/7a93fc4ab6f0.png)
 </Step>
@@ -232,10 +232,10 @@ Use the **History** action to review theme change activity by site and by day.
 Open theme rows in **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`), **Sites > Updates > Themes** (`/wp-admin/admin.php?page=UpdatesManage&tab=themes-updates`), or theme rows on an individual site Operations page.
 </Step>
 <Step title="Open the history modal">
-Click **History** in the theme row.
+On Manage Themes, click the **View history** icon in the theme row. On an updates page, click **History**.
 </Step>
 <Step title="Review activity details">
-Review actions in chronological order. Each record shows the action, user, source (**Dashboard** or **WP Admin**), timestamp, and version change when available.
+Review actions in chronological order. Each record shows the action, user, source (such as **Dashboard** or **Outside MainWP**), timestamp, and version change when available.
 </Step>
 <Step title="Switch history views">
 Use **Day History** to group actions by date, then use **Theme History** to switch to theme-grouped actions for that day.
@@ -253,20 +253,20 @@ If no logs are available, you may see "This theme has no recorded activity in Da
 
 ## Delete Themes
 
-Active themes cannot be deleted. The active theme must be changed before deletion.
+MainWP Child protects the active theme and its parent from deletion. To delete either, first activate a different theme that does not depend on the theme you want to delete.
 
 <Steps>
 <Step title="Navigate to Manage Themes">
-Go to **MainWP > Sites > Themes > Manage**.
+Go to **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`).
 </Step>
 <Step title="Select view">
-From the dropdown menu, select **Per Site** or **Per Item** view.
+Select **Show Themes per Site** or **Show Themes per Item**.
 </Step>
 <Step title="Select sites">
 In the [Select Sites](/getting-started/mainwp-user-interface) section, choose the sites where you want to delete themes.
 </Step>
 <Step title="Filter inactive themes">
-In the **Search Themes** section, set **Status** to **Inactive**. Optionally enter a theme name.
+Under **Select Status**, choose **Inactive**. To narrow the results, enter a **Theme name** under **Search Options**.
 </Step>
 <Step title="Search">
 Click **Show Themes**.
@@ -277,7 +277,7 @@ Check the boxes next to the themes you want to delete.
 ![Manage Themes table with checkboxes to select themes and sites for deletion](/images/dashboard/sites-themes-779f3b.png)
 </Step>
 <Step title="Apply action">
-In the **Bulk Actions** menu, select **Delete** and click **Confirm**.
+In the **Bulk actions** menu, select **Delete** and click **Apply**.
 </Step>
 </Steps>
 
@@ -304,7 +304,7 @@ Go to **Sites > Updates > Themes** (`/wp-admin/admin.php?page=UpdatesManage&tab=
 Select **Show updates per Item**.
 </Step>
 <Step title="Ignore">
-Locate the theme and click **Ignore Globally** in its row.
+Locate the theme, click **Ignore Globally** in its row and confirm to ignore all versions across sites.
 </Step>
 </Steps>
 
@@ -334,7 +334,7 @@ Select **Show updates per Site**.
 Find the child site and expand its row.
 </Step>
 <Step title="Ignore">
-Find the theme and click **Ignore**.
+Open **Ignore** in the theme row. Choose **Ignore this version** to skip only the listed release or **Ignore all versions** to skip future updates on this site too.
 </Step>
 </Steps>
 
@@ -394,7 +394,7 @@ Click **Save Settings**.
 </Step>
 </Steps>
 
-Themes without updates for the specified period appear in the Abandoned Themes section.
+MainWP Child compares the last update date from WordPress.org with this tolerance. If WordPress.org supplies no date, enable **Abandoned check by local file date** to use the modification date of the theme's `style.css` file. Review the results under **Sites > Themes > Abandoned Themes**.
 
 ---
 
@@ -411,6 +411,6 @@ Themes without updates for the specified period appear in the Abandoned Themes s
 
 ## Related Resources
 
-- [Parent Theme Lock](/sites/themes/parent-theme-lock) - Prevent accidental parent theme activation
-- [Negative Search](/sites/themes/negative-search) - Find sites missing specific themes
+- [Parent Theme Lock](/sites/themes/parent-theme-lock) - Understand why you cannot delete the active theme's parent
+- [Negative Search](/sites/themes/negative-search) - Exclude themes by name from search results
 - [Favorites Extension](https://mainwp.com/extension/favorites/) - Quick theme installation from saved lists
