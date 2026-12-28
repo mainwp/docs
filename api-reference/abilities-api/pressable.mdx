@@ -10,7 +10,9 @@ The Pressable Integration provides eleven abilities in the `mainwp-pressable` ca
 
 You need WordPress 6.9 or later on your Dashboard, MainWP Dashboard with Abilities API support and the GET `input_json` / DELETE JSON-body request bridges, and an active Pressable Integration build that includes these abilities. Discover the category to check your installation; the version label alone does not establish support.
 
-Use a WordPress administrator account with `manage_options`, access to the Pressable Integration, and access to the selected MainWP sites. Authenticate over HTTPS with a [WordPress Application Password](/api-reference/rest-api/application-passwords). Staff access to the Pressable page does not grant access to these endpoints: the current Application Password permission gate requires administrator rights, and Team Control's abilities bridge does not include Pressable abilities.
+Authenticate over HTTPS with a [WordPress Application Password](/api-reference/rest-api/application-passwords). The authenticated user needs access to the Pressable Integration and to the relevant MainWP sites.
+
+In Pressable 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use `mainwp/list-pressable-cached-site-statuses-v1` and `mainwp/list-pressable-site-snapshots-v1` for their assigned sites. Staff with Pressable **Manage Hosting** can also use `mainwp/list-pressable-backup-points-v1` for an assigned, mapped site. Use an administrator account with `manage_options` for the other abilities.
 
 The integration checks these additional rights, including during previews:
 
@@ -19,17 +21,13 @@ The integration checks these additional rights, including during previews:
 | All seven mutations below | Pressable **Manage Hosting** (`mainwp-pressable-extension-manage-hosting`) |
 | Replace/clear connection, refresh the account, create a site | Pressable **Manage Account** (`mainwp-pressable-extension-manage-account`) |
 | List unmapped sites, establish a mapping for an unmapped/conflicting site | Manage Account |
-| Change a mapped site or list its backups | Access to that MainWP site and its current mapping |
+| Change a mapped site or list its backups | Pressable **Manage Hosting** and access to that MainWP site and its current mapping |
 | Restore | Access to both source and destination sites and mappings |
 | Read or manage an operation | The same WordPress user who requested it, with current access to its account and targets; account-level operations also require Manage Account |
 
 For site-specific provider calls, your Dashboard checks access to the mapped child site through `mainwp_check_current_user_can( 'site', <MainWP site ID> )`. Unknown or unmapped sites are refused. Restores require access to both the source and destination, even when a preview was accepted earlier.
 
 Permission checks run again before queued work contacts Pressable. A changed account, mapping, site identity, or permission can stop work that was previously accepted.
-
-### Find sites to map in the Dashboard
-
-The Dashboard mapping page can suggest MainWP sites by Pressable primary URL and custom domain. Opening its mapping section runs read-only custom-domain discovery; none of these eleven abilities runs it. It requires an unrestricted administrator with Pressable Manage Account, Manage Hosting and Dashboard settings rights. Restricted users cannot use discovery to reveal domains for unmapped Pressable sites. A suggestion does not establish a mapping; review the target before applying it.
 
 Set `MAINWP_USERNAME` and `MAINWP_APPLICATION_PASSWORD` in your shell to your Dashboard username and Application Password. Keep their values out of shared scripts and logs.
 
@@ -121,7 +119,9 @@ Both inputs are optional: `page` defaults to `1` (range 1–1000), and `per_page
 
 Returns `items`, `pagination`, and `provenance`. Each item contains `cache_record_id`, `mainwp_site_id`, `mainwp_site_name`, `mainwp_site_name_truncated`, `cached_state`, `cached_environment`, `cached_is_staging`, and `cached_cdn_enabled`. Names are limited to 255 characters; cached state and environment strings are limited to 10 and 64 characters.
 
-`pagination` contains `page`, `per_page`, `returned`, `total`, `total_pages`, `has_more`, and `truncated`. Increase `page` while `has_more` is true. Here, `truncated` means results exceed the 1000-page boundary. `provenance` contains `source: "mainwp_pressable_local_cache"`, `freshness: "unknown"`, `remote_verified: false`, and `extension_version: "5.1"`. These values describe this cache contract, not proof of a current provider check. Repeating the read has no side effects.
+`pagination` contains `page`, `per_page`, `returned`, `total`, `total_pages`, `has_more`, and `truncated`. Increase `page` while `has_more` is true. Here, `truncated` means results exceed the 1000-page boundary.
+
+`provenance` contains `source: "mainwp_pressable_local_cache"`, `freshness: "unknown"`, `remote_verified: false`, and `extension_version`. In Pressable Integration 5.2, `extension_version` reports the installed Add-on version, for example `"5.2"`. This read uses the local cache without contacting Pressable.
 
 ## List Saved Site Snapshots
 
@@ -186,7 +186,7 @@ A mapping links one Pressable site to one MainWP child site. It changes your Das
 }
 ```
 
-Set `mainwp_site_id` to `null` to unmap. `if_match` must be the current **mapping** revision, or the server-derived missing-mapping revision for an initial mapping. The site list's `revision` is a hosting-state revision and cannot be substituted. These eleven abilities do not expose a separate mapping-revision read. A trusted server-side integration must supply it; use the Dashboard mapping workflow when your client cannot obtain it.
+Set `mainwp_site_id` to `null` to unmap. `if_match` must be the current **mapping** revision, or the server-derived missing-mapping revision for an initial mapping. The site list's `revision` is a hosting-state revision and cannot be substituted. These eleven abilities do not expose a separate mapping-revision read. Obtain the mapping revision from a trusted server-side integration before you submit the request.
 
 Returns `mode` (`dry_run` or `completed`), `request_id`, `site_ref`, nullable `mainwp_site_id`, `mapping_state` (`mapped` or `unmapped`), `revision` for the proposed/committed mapping, and nullable `preview_token`. Keep the original `if_match` when confirming; do not replace it with the preview's proposed revision.
 
@@ -387,7 +387,7 @@ Control errors use the `mainwp_pressable_` prefix. Check the returned code as we
 | Suffix | Callback HTTP status | Next step |
 |--------|----------------------|-----------|
 | `invalid_input` | 400 | Check exact fields, types, nulls, references, and action-specific combinations. |
-| `access_denied` | 403 | Check administrator, integration, hosting/account, and site permissions. |
+| `access_denied` | 403 | Check Dashboard Abilities API, integration, and site permissions. Some operations also require administrator authority or Pressable hosting or account permissions. |
 | `site_not_found`, `operation_not_found`, `restore_point_not_found` | 404 | Check the reference and current access. Hidden and missing targets are not distinguished. |
 | `confirmation_required`, `stale_preview`, `stale_generation`, `stale_revision`, `request_conflict`, `state_conflict`, `lock_busy` | 409 | Read current state; preserve an existing request's identity and review a fresh preview where needed. |
 | `outcome_unknown` | 409 | Inspect the operation and provider state before deciding on another action. |

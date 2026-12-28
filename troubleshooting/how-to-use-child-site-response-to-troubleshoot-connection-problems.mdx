@@ -1,93 +1,33 @@
 ---
 title: Use child site response to troubleshoot connection problems
-description: >-
-  When security layers block connection requests, your MainWP Dashboard shows the actual server
-  response to help identify the issue. Copy the response to an HTML renderer to
-  see which security rule was triggered and which IP to whitelist.
----
-
-When a security layer blocks your Dashboard's connection request, the Dashboard displays a generic "MainWP Child plugin not detected" error because the request never reaches the child site. It captures the actual server response, which often reveals what blocked the connection and how to fix it.
-
-## What You'll Learn
-
-- Access the raw server response from failed connections
-- Render the response as readable HTML
-- Identify which security layer blocked the request
-- Find the information needed to whitelist your Dashboard
-
-## Prerequisites
-
-- MainWP Dashboard installed and activated
-- A child site that fails to connect
-- Access to an HTML rendering tool (like CodePen)
-
+description: Use the Dashboard's connection details to diagnose MainWP errors, redirects, and firewall blocks on child sites.
 ---
 
 ## View the Server Response
 
-<Steps>
-<Step title="Trigger the connection error">
-Attempt to connect a child site. When the connection fails, your Dashboard displays an error message with a link to view the server response.
+1. Retry the connection to the affected Child Site.
+2. Expand **Still failing? Connection details** under the error.
+3. Read the status and the **Child / HTTP response** summary. Check the message above the details for an error from MainWP Child.
 
-![MainWP error message with link to view server response](/images/troubleshooting/child-site-response-error.jpg)
-</Step>
-<Step title="Open the response modal">
-Click the link in the error message to open a modal window showing the raw server response.
+## The site returned a MainWP error response
 
-![Modal window displaying raw server response code](/images/troubleshooting/child-site-response-step2.jpg)
-</Step>
-<Step title="Copy the response">
-Click the **Copy** button to copy the raw HTML response to your clipboard.
-</Step>
-<Step title="Render the HTML">
-Paste the response into an HTML rendering tool like [CodePen](https://codepen.io) to view it as formatted HTML.
+This message means MainWP Child replied with a specific error. Even with HTTP 200, the connection can fail. Follow the main error message above the connection details.
 
-![Rendered HTML response showing security rule block message](/images/troubleshooting/child-site-response-step3.jpg)
-</Step>
-<Step title="Identify the block">
-The rendered response typically shows:
-- Which security layer blocked the request (ModSecurity, Cloudflare, Imunify360, etc.)
-- The security rule that was triggered
-- The IP address being blocked
-</Step>
-</Steps>
-
----
+| If the error mentions | What to check |
+|---|---|
+| An administrator username or password | Use an existing WordPress administrator on the Child Site. If the site accepts password authentication, check that account's password. |
+| A missing or mismatched Unique Security ID | On the Child Site, open **Settings > MainWP Child** and copy the current ID into the Dashboard's connection form. If password authentication is disabled, use the ID. |
+| A public key already set | Confirm that you intend this Dashboard to manage the site. On the Child Site, deactivate and reactivate **MainWP Child**, then retry the connection. |
+| OpenSSL or cURL | Ask the host for the affected site to check the PHP extension named in the error. A public key that could not be set points to OpenSSL on the Dashboard. |
 
 ## Common Information in Responses
 
-| Information | What It Tells You |
-|-------------|-------------------|
-| Security rule ID | The specific rule that triggered the block |
-| Blocked IP | Your Dashboard's IP address to whitelist |
-| Error code | The type of security violation detected |
-| Service name | Which firewall or security layer is blocking |
-
----
+| If the details show | What to check |
+|---|---|
+| A login or challenge page, or HTTP 403 | Ask the Child Site host to check security or firewall logs for the failed request. The details show the Dashboard's outbound IP and the User-Agent it sends. |
+| An empty, unreadable, or unexpected response | Ask the Child Site host whether a plugin, cache, proxy, or firewall altered the response to `wp-admin/admin-ajax.php`. |
+| A redirect | Check the target against the site's current WordPress URL. See [Connection Test Status Codes](/troubleshooting/connection-test-results-status-codes). |
 
 ## Next Steps
 
-Once you identify the blocking security layer:
-
-1. **ModSecurity** - Add an exclusion rule for your Dashboard IP. See [ModSecurity troubleshooting](/troubleshooting/potential-issues#modsecurity).
-2. **Imunify360** - Whitelist your Dashboard IP in WHM. See [Imunify360 troubleshooting](/troubleshooting/potential-issues#imunify360).
-3. **Cloudflare** - Create a firewall rule to allow your Dashboard IP. See [Cloudflare troubleshooting](/troubleshooting/potential-issues#cloudflare).
-4. **Other firewalls** - Contact your hosting provider with the response details.
-
----
-
-## Self-Check Checklist
-
-- [ ] Viewed the raw server response from the connection error
-- [ ] Rendered the response as HTML to make it readable
-- [ ] Identified the security layer blocking the connection
-- [ ] Noted the Dashboard IP address or rule ID to whitelist
-- [ ] Applied the appropriate fix for the security layer
-
----
-
-## Related Resources
-
-- [Troubleshoot Connection Problems](/troubleshooting/potential-issues) - Comprehensive connection troubleshooting
-- [Connection Test Status Codes](/troubleshooting/connection-test-results-status-codes) - Interpret HTTP error codes
-- [Enable Error Logging](/troubleshooting/how-to-enable-error-logging) - Debug with WordPress logs
+If a firewall rule blocked the request, use the **Dashboard outbound IP** shown in the details. You can also [find the public IP in System Info](/troubleshooting/potential-issues#find-your-dashboard-ip). Review the [connection troubleshooting guide](/troubleshooting/potential-issues) for the firewall in use.

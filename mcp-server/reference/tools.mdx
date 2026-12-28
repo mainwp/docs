@@ -6,7 +6,7 @@ description: >-
 
 ## How tools get their names
 
-Every MCP tool is a WordPress ability from your Dashboard. The server derives tool names mechanically:
+Most MCP tools come from WordPress abilities on your Dashboard. The server derives their names as follows:
 
 - The primary namespace (default `mainwp`) is dropped, and hyphens become underscores: `mainwp/list-sites-v1` becomes `list_sites_v1`.
 - Abilities from any [additional namespace](/mcp-server/guides/other-plugin-abilities) keep a prefix: `acme/do-thing-v1` becomes `acme__do_thing_v1`.
@@ -39,6 +39,12 @@ The per-tool reference (parameters, types, response shapes) lives with the Abili
 </CardGroup>
 
 Remember the naming translation when reading those pages: `mainwp/get-site-v1` there is the tool `get_site_v1` here.
+
+## Preview a change
+
+MCP Server 1.10.0 adds the read-only `preview_change_v1` tool. If it appears in the tool list, pass the target MCP tool's name in `tool_name` and its planned inputs in the `arguments` object. The target must use the server's [confirmation flow](/mcp-server/safety#deletions-require-your-approval). The response contains a `confirmation_token` and a preview when supported.
+
+After the user approves, call the named tool with the same operation arguments, `user_confirmed: true`, and the returned `confirmation_token`. If the preview reply asks for `preview_token: null`, include that field explicitly on the confirmed call. This applies when the underlying ability requires a nullable `preview_token` and returned a token during preview. The MCP server supplies the saved ability token when it forwards the request to your Dashboard.
 
 ## API Backups
 

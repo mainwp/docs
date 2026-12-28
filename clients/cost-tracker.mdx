@@ -76,7 +76,7 @@ Use CSV import to add multiple cost entries in one run.
 Go to **Costs > Import Costs**.
 </Step>
 <Step title="Prepare your CSV file">
-Click **Download Sample**, then keep the same column order in your file.
+Click **Download Sample**, then keep the same column order in your file. Replace the example site URLs with the URLs of your own connected sites.
 </Step>
 <Step title="Upload and start import">
 Upload your `.csv` file, keep **CSV file contains a header** enabled if your file has a header row, then click **Import Operational Costs**.
@@ -100,7 +100,7 @@ Watch the row-by-row import log in the modal. Use **Pause** and **Continue** dur
 | Renewal Type | No | `weekly`, `monthly`, `quarterly`, or `yearly` |
 | Last Renewal Date | No | Recommended format: `YYYY-MM-DD` |
 | Status | No | `active`, `canceled`, `onhold`, `expired`, or `pending_cancelation` |
-| Select Sites | No | Semicolon-separated site URLs (`https://site1.com;https://site2.com`) |
+| Select Sites | Yes | Semicolon-separated URLs of connected sites you can access (`https://site1.com;https://site2.com`). A row without a matching site is skipped. |
 
 <Note>
 The importer skips lines that start with `#` and treats them as comments.

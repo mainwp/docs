@@ -114,7 +114,7 @@ These steps apply to builds that show **Publication recovery** on the Custom Pos
 
 If a publication's result is uncertain, the extension blocks another publication for that Dashboard post and child site to avoid creating a duplicate. Open the Custom Post Types extension page and find **Publication recovery**. Each entry identifies the site, Dashboard post, and post type.
 
-Recovery requires permission to use the extension, access the selected site, and edit the Dashboard post. Only entries you can access appear. If there are no entries, the section says that no publications need recovery for sites and posts you can access.
+Recovery requires permission to use the extension, access the selected site, and edit the Dashboard post. You see only the entries you can access. The extension hides the section when there are no accessible entries.
 
 ### The Post Exists on the Child Site
 
@@ -149,6 +149,8 @@ The extension provides four abilities for integrations using the WordPress Abili
 | `mainwp/get-custom-post-type-connection-v1` | GET | `site_id`, `post_id` | The Dashboard's stored connection for that site and Dashboard post. This does not check whether the child post still exists. |
 | `mainwp/list-site-custom-taxonomy-terms-v1` | GET | `site_id`, `post_type`; optional `page` and `per_page` | Terms from the last taxonomy snapshot stored on the Dashboard. This is cached information, not a live child-site lookup. |
 | `mainwp/publish-custom-post-type-to-site-v1` | POST | `site_id`, `post_id`; optional `dry_run` or `confirm` | A local publication preview, or a publication to one child site. |
+
+In Custom Post Types 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use `mainwp/list-site-custom-taxonomy-terms-v1` for sites they can access. The other three abilities require administrator authority when using an Application Password or Dashboard session.
 
 For paginated requests, `page` defaults to `1` and accepts `1-1000`; `per_page` defaults to `50` and accepts `1-100`.
 

@@ -16,6 +16,7 @@ thirdPartyPlugin: Sucuri
 
 - Scanning child sites with Sucuri SiteCheck
 - Viewing previous scan reports and settings
+- Deleting scan reports for multiple sites at once
 - Setting scan reminders for child sites
 - SSL certificate verification during scans
 
@@ -29,7 +30,7 @@ thirdPartyPlugin: Sucuri
   data-pricing-tier="free"
   data-bundle="Essentials"
   data-addon-type="integration"
-  data-version="5.0.4"
+  data-version="5.0.5"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-sucuri-extension/"
   data-integrates-with="Sucuri"
@@ -111,6 +112,32 @@ From here, you can:
 - Choose whether to **Verify SSL Certificate** for Sucuri scan requests. This setting applies to all sites. Failed scans do not change it.
 - **Show** and **Delete** any of the previous reports
 - Set to be **reminded** if you don't scan this child site (Never, 1 Day, 1 Week, 1 Month).
+
+## Delete Scan Reports for Multiple Sites
+
+Use the **Delete Sucuri Reports** bulk action to remove the saved scan reports for several child sites in one step.
+
+<Steps>
+<Step title="Log in to your MainWP Dashboard">
+</Step>
+<Step title="Go to Sites > Security > Sucuri">
+</Step>
+<Step title="Select the sites whose reports you want to delete">
+Check the box next to each site. Your selection is kept when you move between table pages, so you can select sites on more than one page.
+</Step>
+<Step title="Choose Delete Sucuri Reports from the Bulk Actions menu and click Apply">
+</Step>
+<Step title="Confirm the deletion">
+</Step>
+</Steps>
+
+Your Dashboard processes up to six sites at a time and shows a result for each selected site in its **Status** column:
+
+- **Sucuri scan reports have been successfully deleted!** The site's **Total Reports** count changes to 0.
+- **No Sucuri scan reports found for the selected site. Nothing to delete.** The site had no saved reports.
+- An error message if the deletion failed for that site. The remaining sites are still processed.
+
+If the **Status** column is hidden, the result appears next to the site's checkbox instead. When every selected site succeeds, the page reloads after a few seconds. If any site fails or had no reports, the page stays open so you can review the results, and the **Apply** button becomes available again.
 
 ---
 

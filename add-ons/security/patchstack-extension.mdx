@@ -108,6 +108,8 @@ The sync dialog reports progress and results for each site. A completed progress
 
 ![Patchstack Integration overview tab showing protected sites table](/images/miscellaneous/add-ons-security-793424.png)
 
+In Patchstack 6.3 and later, staff see threat lists and vulnerability totals for their allowed sites. Account-wide refreshes and attack charts require access to all sites. Use the individual site chart when the account-wide chart is unavailable. Syncing, installing, adding, removing, or changing settings for a site also requires the right to manage that site.
+
 ### Add-on Overview Tab
 
 The DataTable lists each protected site with firewall status, 7-day attack sparkline, total vulnerabilities, outdated components, and time since last sync.
@@ -173,7 +175,7 @@ Patchstack 6.2 registers five read-only abilities. Use them to let an AI assista
 
 The abilities return data from the last Patchstack sync. They do not contact Patchstack, change settings, or start a sync. Sync the data first when you need current results. These features require WordPress 6.9 or later and MainWP Dashboard with Abilities API support.
 
-Users need `manage_options` and access to the Patchstack Add-on. Site-specific reads also require access to the selected site.
+Users need Patchstack Add-on access. In Patchstack 6.3 and later, authorized staff can read the three site-level abilities for their assigned sites. Connection and account-wide abilities still require `manage_options`.
 
 Use the dedicated [Patchstack Abilities reference](/api-reference/abilities-api/patchstack) for inputs, request examples, and error handling.
 

@@ -38,6 +38,8 @@ curl --request DELETE --user 'USERNAME:APPLICATION_PASSWORD' \
 
 IDs accept positive integers or canonical decimal strings such as `17` or `"17"`. Zero, leading zeros, fractions, trailing whitespace and overflowing IDs are refused. Pagination defaults to page 1 with 25 items and allows at most 100 items per page. Query-string pagination also accepts canonical decimal strings. All input objects reject extra properties. Token text limits are measured in bytes at runtime, so multibyte text may reach a limit before the schema's character count.
 
+In Boilerplate 5.2 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can read and update site token values, preview a Boilerplate for a site, read a deployment mapping, and delete an authorized deployment. The five global abilities require administrator authority.
+
 ## List token definitions
 
 **Ability:** `mainwp/list-boilerplate-tokens-v1`  
@@ -558,7 +560,7 @@ Repeat freely. state is mapped, not_deployed or corrupt. remote_post_id is a pos
 
 **Ability:** `mainwp/delete-boilerplate-site-post-v1`  
 **Method:** DELETE  
-**Who may use it:** Authority for this exact site, as described above.
+**Who may use it:** A user with access to the Add-on and the exact site. Deleting a deployed Boilerplate post also requires **Manage Posts**. Deleting a deployed Boilerplate page requires **Manage Pages**.
 
 Permanently remove the exact Child post recorded in the Dashboard mapping. This also removes that mapping after the Child confirms success. It does not delete the Dashboard template.
 

@@ -21,10 +21,10 @@ Use these abilities when an AI assistant, script, or other tool needs Patchstack
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - Patchstack 6.2 or later, active in MainWP Dashboard and [connected to your Patchstack account](/add-ons/security/patchstack-extension#connect-your-patchstack-account)
-- An authenticated user with `manage_options` and access to the Patchstack Add-on
+- An authenticated user with access to the Patchstack Add-on
 - Access to the selected site for site-specific calls
 
-Team Control restrictions apply. Every ability requires the Patchstack extension permission. Site-specific abilities also check the user's access to the exact requested site.
+Every ability requires the Patchstack Add-on permission. In Patchstack 6.3 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can read an authorized site's protection state, observation, and vulnerability list. Reading the connection and account-wide totals requires `manage_options`.
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
@@ -232,7 +232,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 | Error code | HTTP status | Next step |
 |------------|-------------|-----------|
 | `mainwp_patchstack_invalid_input` | 400 | Supply a positive `site_id`, a positive `page`, and a `per_page` from 1 to 100 |
-| `mainwp_patchstack_forbidden` | 403 | Check `manage_options` and the Patchstack extension permission in Team Control |
+| `mainwp_patchstack_forbidden` | 403 | Check Dashboard Abilities API permission, Patchstack Add-on access, and the operation's site or administrator requirements |
 
 MainWP Dashboard supplies its own authentication, site-not-found, and site-access errors, including HTTP 401 for unauthenticated requests. WordPress can also reject input that does not match the schema before the Add-on runs.
 

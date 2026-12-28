@@ -27,7 +27,7 @@ thirdPartyPlugin: Wordfence
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="integration"
-  data-version="5.2.2"
+  data-version="5.3.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-wordfence-extension/"
   data-integrates-with="Wordfence"
@@ -114,10 +114,10 @@ Wordfence Integration 5.2 adds these controls to the existing settings tabs. Con
 | Options | **Look up visitor IP locations via Wordfence servers** | Enable Wordfence's remote visitor IP location lookup |
 | Scan | **Monitor Web Application Firewall status** | Include the firewall's status in scan checks |
 | Scan | **Use only IPv4 to start scans** | Use IPv4 when starting a scan |
-| Scan | Scan resume attempts | Set the maximum number of scan resume attempts from `0` through `5` |
+| Scan | **Maximum number of attempts to resume each scan stage** (5.3.1 and later) | Choose `0` through `5` retries per scan stage. Select `0` to disable retries or **Keep current site value** to leave the child site's limit unchanged |
 
 <Note>
-In Wordfence Integration 5.2.2, the Scan tab's `0`-`5` resume-attempt selector is labeled **Alert me with scan results of this severity level or greater**. That selector controls scan resume attempts.
+In Wordfence Integration 5.2.2 through 5.3, the selector appears as **Alert me with scan results of this severity level or greater** and offers values `0` through `5`. Version 5.3.1 fixes an upgrade issue where saving settings could unintentionally disable retries. After upgrading, use **Keep current site value** to leave the retry limit unchanged when saving other scan settings.
 </Note>
 
 ### Individual Site Settings
@@ -193,7 +193,7 @@ Open the **Live Traffic** tab on the Wordfence page to view traffic from active 
 
 ## Read Stored Data Through MainWP Abilities
 
-The Wordfence Integration provides three read-only abilities for a site's stored scan status, issue summary, and selected non-secret settings. They do not start a scan, contact the Child Site, or change settings. Stored data can be older than the site's current state, and `unknown` scan status does not establish a clean scan.
+Wordfence Integration 5.3 and later provides three read-only abilities for a site's stored scan status, issue summary, and selected non-secret settings. The abilities read data already on your Dashboard. Check Wordfence on the child site if you need current results or the stored scan status is `unknown`.
 
 See [Wordfence Abilities](/api-reference/abilities-api/wordfence) for discovery, access requirements, request examples, and response limits.
 

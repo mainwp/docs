@@ -37,7 +37,7 @@ Every call checks the Domain Monitor Add-on permission and the user's allowed si
 - Missing sites and sites outside the user's Team Control selection return 404 `mainwp_domain_monitor_site_not_found`. Other Dashboard site-access refusals can return 403 `mainwp_domain_monitor_access_denied`.
 - The summary list omits sites the user cannot access.
 - Replacing the **global** policy requires access to all sites. Users restricted to selected sites can only change per-site policy.
-- Application Password and session authentication require `manage_options`. An authorized MainWP API key can also be used by a Team Control role with an explicit, nonempty site selection and permission to use MainWP abilities. Add-on and operation permissions still apply.
+- In Domain Monitor 5.6 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use the seven expiry summary, policy, domain profile, and single-site check abilities with an Application Password or Dashboard session. Batch checks and alert evaluation require an administrator with these authentication methods. The scoped REST API key path still requires an authorized key with explicit, nonempty site grants.
 
 ## Available Abilities
 

@@ -21,12 +21,14 @@ Use these abilities to feed certificate expiration data into scripts, reports, o
 - WordPress 6.9 or later on your MainWP Dashboard site
 - MainWP Dashboard with Abilities API support; use version 6.2 or later for the `input_json` examples below
 - An SSL Monitor release with Abilities support, active on MainWP Dashboard
-- An authenticated WordPress user with `manage_options` and access to the SSL Monitor Add-on
+- An authenticated WordPress user with access to the SSL Monitor Add-on
 - Access to the target sites
 
 Use an [Application Password](/api-reference/rest-api/application-passwords) or the [authentication methods in the Abilities API overview](/api-reference/abilities-api/overview#authentication). The examples use an Application Password.
 
 Every call checks the SSL Monitor Add-on permission, including requests made over REST, WP-CLI, or cron. Site-specific calls also check access to the requested site. The status list omits sites the user cannot access.
+
+In SSL Monitor 5.5 and later, [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions) staff can use all three abilities for the sites they are allowed to access.
 
 ## Available Abilities
 
@@ -226,7 +228,7 @@ Standard authentication, schema, and method errors follow the [Abilities API err
 | Code | HTTP | Meaning |
 |------|------|---------|
 | `mainwp_ssl_monitor_invalid_input` | 400 | `site_id` is missing or is not a positive integer |
-| `mainwp_permission_denied` | 401 or 403 | The request is unauthenticated, or the user lacks `manage_options` |
+| `mainwp_permission_denied` | 401 or 403 | Check authentication, Dashboard Abilities API permission, and SSL Monitor Add-on access |
 | `mainwp_ssl_monitor_forbidden` | 403 | The user does not have permission to use SSL Monitor |
 | `mainwp_access_denied` | 403 | The user cannot access the requested site |
 | `mainwp_site_not_found` | 404 | The requested site could not be found |

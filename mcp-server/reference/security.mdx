@@ -59,6 +59,8 @@ The server classifies each ability as destructive or not from the `destructive` 
 
 The practical consequence: a new, third-party, or misannotated ability defaults to blocked or gated, never to silently executable.
 
+See [Safe Mode](/mcp-server/safety#safe-mode-block-deletions-entirely) for the explicit block on the Agent Bridge site-ability write tool in builds that include that restriction.
+
 ## SSL/TLS
 
 Certificates are verified by default and plain HTTP is refused. The `skipSslVerify` and `allowHttp` overrides exist for isolated local development only; both make credential interception possible. If you see SSL errors against a valid certificate, check that the chain is complete, the system CA store is current, and the certificate matches the domain in `MAINWP_URL`.

@@ -60,7 +60,7 @@ The eight site-level abilities register only after the integration's database ta
 
 ## Permissions
 
-Every call checks the Dashboard Abilities API permission, the Jetpack Protect extension right, and access to the selected site. The two fleet-level abilities also require `manage_options`. Team Control site restrictions apply.
+Every call checks the Dashboard Abilities API permission, the Jetpack Protect Add-on right, and access to the selected site. With an Add-on build that supports [Team Control](/add-ons/agency/team-control-extension#abilities-and-mcp-permissions), staff can use the site list and all the site reads, request a site refresh, and change plugin visibility on their authorized sites. The site list is limited to sites the caller can access. Changing the Jetpack Protect connection requires `manage_options`.
 
 Operation status is available only to the user who made the request, for the same site.
 
@@ -397,7 +397,7 @@ Standard authentication, schema, and method errors follow the [Abilities API err
 
 | Code | HTTP | Meaning |
 |------|------|---------|
-| `mainwp_permission_denied` | 401 or 403 | The request is unauthenticated, or the user lacks `manage_options` or access to the Jetpack Protect add-on |
+| `mainwp_permission_denied` | 401 or 403 | Check authentication, Dashboard Abilities API permission, and Add-on access. Connection changes also require `manage_options` |
 | `mainwp_site_not_found` | 404 | The site ID does not exist or you cannot access it |
 | `mainwp_jetpack_protect_read_failed` | 500 | The Dashboard could not read stored Jetpack Protect results. The error does not include database details. |
 
