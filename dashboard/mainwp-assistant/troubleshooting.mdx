@@ -43,7 +43,7 @@ Nobody has accepted the privacy notice, or consent was withdrawn. In MainWP Dash
 **"No AI connection is configured."**
 **"No AI connection is configured, so Sites mode cannot answer."**
 
-Sites mode has no connection it can use. Open **MainWP > AI > AI Connection** (**Assistant Settings > AI Connection** in MainWP Dashboard 6.5) and choose **Continue with ChatGPT** for your own plan, or add an API key. See [Connect an AI Provider](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider). Docs mode keeps working while you set this up.
+Sites mode has no connection it can use. Open **MainWP > AI > AI Connection** (**Assistant Settings > AI Connection** in MainWP Dashboard 6.5) and choose **Continue with ChatGPT** for your own plan. If your account can manage Dashboard settings, you can add an API key instead. See [Connect an AI Provider](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider). Docs mode keeps working while you set this up.
 
 **"Answered from MainWP docs. Sites mode needs your ChatGPT plan or an AI provider key, which you add in AI Connection."**
 MainWP Dashboard 6.5 says "Answered from MainWP docs. Sites mode needs an AI connection with a provider API key under Settings > Connectors." You sent a request in Sites mode, but no provider was available, so Docs answered instead and the panel switched back to Docs. Connect a provider, then select **Sites** again.
@@ -52,7 +52,7 @@ MainWP Dashboard 6.5 says "Answered from MainWP docs. Sites mode needs an AI con
 Update WordPress on your Dashboard site to 7.0 or later. Until then, use Docs mode.
 
 **"Your AI provider rejected the API key for this dashboard. Check the key in AI Connection."** (**Settings > Connectors** in MainWP Dashboard 6.5)
-The provider didn't accept the key, for example because it is wrong or was revoked. In MainWP Dashboard 7.0 and later, open **MainWP > AI > AI Connection** and click **Replace key** next to the provider under **API keys**, or **Change** for another service. If the row shows **Open WordPress Connectors**, replace the key there. If it shows **Set on the server, not working**, change the key in `wp-config.php` or the environment variable that sets it. In MainWP Dashboard 6.5, replace it under **Settings > Connectors**, or click **Replace key** on **AI Connection** if you used **Connect free AI**.
+The provider didn't accept the key, for example because it is wrong or was revoked. Only an administrator with the **Access MainWP Settings** permission can replace the shared key. If you don't see **API keys** on **AI Connection**, ask an administrator to fix it. In MainWP Dashboard 7.0 and later, open **MainWP > AI > AI Connection** and click **Replace key** next to the provider under **API keys**, or **Change** for another service. If the row shows **Open WordPress Connectors**, replace the key there. If it shows **Set on the server, not working**, change the key in `wp-config.php` or the environment variable that sets it. In MainWP Dashboard 6.5, replace it under **Settings > Connectors**, or click **Replace key** on **AI Connection** if you used **Connect free AI**.
 
 **"AI provider rate limit reached. Wait a moment and try again."**
 Your provider limits how many requests you can send. Wait and try again. If the message shows a **Try again in** countdown, wait for it to finish.
