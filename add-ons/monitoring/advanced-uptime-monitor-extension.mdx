@@ -429,6 +429,7 @@ Notes on how this works:
 
 - Each monitor is automatically associated with the matching child site based on its URL. Monitors created before this association existed are migrated automatically the first time they are viewed or updated.
 - Monitors that cannot be matched to a child site (for example, IP-based or standalone endpoints) remain visible to all users so that they are not accidentally hidden.
+- Monitor actions follow the same site access. A restricted role can edit a monitor (NodePing, Site24x7, and Uptime Robot), open the Uptime Robot edit form, delete an Uptime Robot monitor from the Monitors tab, and show an Uptime Robot monitor on the Dashboard only for monitors on its allowed child sites. For any other monitor, the Add-on saves nothing and does not contact the provider. Edit saves show **Monitor could not be loaded. Please refresh and try again.**, and the other actions show **The monitor could not be found.** Administrators, roles with access to the site, and monitors not linked to a child site work as before.
 - Scheduled uptime checks, WP-CLI commands, and the MainWP REST API are unaffected and continue to process every monitor regardless of the current user's role.
 
 No additional configuration is required. Assign **Allowed Child Sites** to each role in Team Control as described in the [Define Role Permissions](/add-ons/agency/team-control-extension#define-role-permissions) section, and the uptime monitor list will honor those permissions automatically.
