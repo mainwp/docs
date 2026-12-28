@@ -387,7 +387,7 @@ For any other schedule, a backup is on time until it is older than the interval 
 | --- | --- |
 | Protected | The snapshot is on time and its offsite copies are verified. |
 | Local Only | The snapshot is on time, but the site has no storage destination, so the backup is stored only on your Dashboard server. |
-| At Risk | The snapshot is past the on-time limit but not yet Critical, or its offsite copies are not verified. A site with no storage destination also shows At Risk if a newer backup failed. |
+| At Risk | The snapshot is past the on-time limit but not yet Critical, or it is on time but the site has a storage destination and its offsite copies are not verified. On a site with no storage destination, an on-time snapshot shows At Risk instead of Local Only if a newer backup failed. |
 | Critical | The snapshot is older than the Critical limit. |
 | No Backup | No completed built-in backup snapshot is recorded. |
 
