@@ -30,7 +30,7 @@ Both can be used side by side. If your app can't connect remotely, the local ser
 - **PHP 8.3 or newer**, as required by MainWP Dashboard 6.5.
 - **WordPress 6.9 or newer.** The connector uses the WordPress Abilities API.
 - **The activity log turned on.** AI apps can only make changes, or use tools MainWP hasn't reviewed, while each call is recorded, so the connector can't be turned on until **Enable Network Activity logging** is on under **MainWP Settings > Network Activity Settings**. If you turn the log off later, the Dashboard refuses those calls until you turn it back on. The read tools MainWP has reviewed keep running, but they aren't recorded while the log is off.
-- **An administrator account.** Managing the panel and connecting an app both need the `manage_options` capability. Turning the connector on or off, and the switches on the **Allowed Tools** and **Allowed Apps** tabs under **Advanced**, also need an administrator without Team Control limits.
+- **An administrator account.** Managing the panel and connecting an app both need the `manage_options` capability. In MainWP Dashboard 7.0 and later, Team Control staff can also connect supported apps if their role has **Use MainWP abilities and MCP** and at least one allowed site. Connection tokens and custom web apps still need an administrator. Turning the connector on or off, and the switches on the **Allowed Tools** and **Allowed Apps** tabs under **Advanced**, also need an administrator without Team Control limits.
 - **A web server that passes two addresses to WordPress:** `/.well-known/oauth-authorization-server` and `/.well-known/openid-configuration`. Apps read them to learn how to sign in. The self-test checks this for you.
 
 Port 443 is the safe choice. If your site address uses another port, the self-test warns that remote AI apps may not reach it.
@@ -89,7 +89,12 @@ The app opens your Dashboard in a browser. If you aren't signed in, WordPress as
 
 Click **Approve** or **Deny**. The screen appears on every new connection; there is no "remember this app".
 
-In MainWP Dashboard 7.0 and later, if the Agent Bridge add-on is active and the app asks to make changes, the screen also explains each site's **Agent access** setting. That setting decides whether the app can edit posts, pages and files, or run code on the site. Administrators set it for each site under **Sites**.
+The heading names the app, for example "Claude Code wants to connect". If MainWP doesn't know the app, it says "An app MainWP doesn't know wants to connect" or "An app on this computer wants to connect".
+
+In MainWP Dashboard 7.0 and later, if the Agent Bridge add-on is active and the app asks to make changes, the screen also mentions each site's **Agent access** setting:
+
+- Administrators see that the setting decides whether the app can also edit posts, pages and files, or run code on the site, and that they set it under **Sites**.
+- Team Control staff see that editing posts, pages or files also needs **Agent access**, which an administrator turns on for each site.
 
 After the app's first sign-in completes, you get an email titled "New AI app connected to MainWP" followed by the app's name, with a link to revoke it. Administrators without Team Control limits also see the connection in a notice at the top of the panel, such as "Claude Code connected 3 minutes ago from 203.0.113.7."
 

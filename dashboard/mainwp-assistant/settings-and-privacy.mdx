@@ -22,7 +22,7 @@ In MainWP Dashboard 7.0 and later, two pages under **MainWP > AI** control the A
 
 ## Prerequisites
 
-- A WordPress administrator account
+- A WordPress administrator account. In MainWP Dashboard 7.0 and later, Team Control staff who [can use the Assistant](/dashboard/mainwp-assistant/overview#prerequisites) can connect their own ChatGPT plan and manage their own history.
 - The **Access MainWP Settings** permission if you use [Team Control](/add-ons/agency/team-control-extension). Accounts without it can connect their own ChatGPT plan and manage their own history; Dashboard-wide API-key settings still require that permission.
 
 ## Open Assistant Settings
@@ -51,7 +51,15 @@ While your plan is connected, your Sites requests use it rather than a saved API
 
 ### Use an API Key
 
-In MainWP Dashboard 7.0 and later, open **MainWP > AI > AI Connection**. Under **API keys**, add a key for OpenAI, Anthropic, or Google Gemini, or the address of another OpenAI-compatible service. The keys are shared by everyone on the Dashboard. The rest of this section describes MainWP Dashboard 6.5.
+In MainWP Dashboard 7.0 and later, open **MainWP > AI > AI Connection**. Under **API keys**, add a key for OpenAI, Anthropic, or Google Gemini. The keys are shared by everyone on the Dashboard.
+
+To use another OpenAI-compatible service, click **Add address**, enter its **Address** and **API key**, and click **Save**. Then choose one of its models under **Model to use first**. Sites mode can't answer through that service until you choose a model.
+
+<Warning>
+If you connect a Google Gemini key, Google may use unpaid-service requests, including human review, to improve its products. Review [Google's current data-use terms](https://ai.google.dev/gemini-api/terms) before connecting a key, including the regional and paid-service conditions. Do not include confidential information in requests that may be reviewed.
+</Warning>
+
+The rest of this section describes MainWP Dashboard 6.5.
 
 Open **Assistant Settings > AI Connection**. The tab shows:
 
@@ -62,10 +70,6 @@ Open **Assistant Settings > AI Connection**. The tab shows:
 ### Option 1: Connect a Free Google Gemini Key
 
 If no provider is set up, the **Google Gemini** row offers **Connect free AI**. It stores your Google AI Studio key and sets `gemini-3.6-flash` as the default model. If you've already chosen a model in **Model Preference**, the wizard keeps that choice.
-
-<Warning>
-Google may use unpaid-service requests, including human review, to improve its products. Review [Google's current data-use terms](https://ai.google.dev/gemini-api/terms) before connecting a key, including the regional and paid-service conditions. Do not include confidential information in requests that may be reviewed.
-</Warning>
 
 <Steps>
 <Step title="Start the wizard">
@@ -171,17 +175,17 @@ In MainWP Dashboard 7.0 and later, one switch turns the Assistant on or off for 
 - **On:** The **Enable Assistant Features** privacy notice opens. Click **Enable & Continue** to accept it and turn on the Assistant. If you cancel, the switch stays off.
 - **Off:** Click **Disable Assistant** to confirm. This also withdraws the privacy consent, so the notice opens again the next time you turn on the switch.
 
-Your conversation history is kept while the Assistant is off, until you remove it on **History & Privacy**.
+Turning the Assistant off doesn't delete your conversation history. Automatic cleanup still follows your **History Retention** setting on **History & Privacy**, which is 30 days by default.
 
 The switch can be off while the **Assistant** button shows in the sidebar, for example on a new install. The Assistant won't answer until an administrator accepts the privacy notice.
 
-Turning the Assistant off removes the **Assistant** sidebar item and the panel for every user on the Dashboard. Saved conversations stay until each user clears them.
+Turning the Assistant off removes the **Assistant** sidebar item and the panel for every user on the Dashboard.
 
 You can also turn it on or off in these places:
 
 - **MainWP Dashboard 6.5 only:** **Assistant Settings > AI Access Policies > Global Assistant Toggle**. Switch **Assistant availability**. Turning it off asks you to confirm with **Disable Assistant**.
 - **MainWP menu (three lines, top right) > MainWP Tools > Privacy & Third-Party Services Permissions**: **MainWP Assistant (AI-Powered Chat Support)**.
-- The toggle on the **Support Assistant** card in the [Support modal](/getting-started/mainwp-support-modal), then **Save Support Settings**.
+- The toggle on the **MainWP Assistant** card in the [Support modal](/getting-started/mainwp-support-modal), then **Save Support Settings**.
 
 While the Assistant is off, **Assistant Settings** still opens at `/wp-admin/admin.php?page=AssistantSettings`. Administrators can turn it back on from **AI Access Policies**, and every user can still manage their history on **History & Privacy**.
 
@@ -189,7 +193,7 @@ While the Assistant is off, **Assistant Settings** still opens at `/wp-admin/adm
 
 In MainWP Dashboard 7.0 and later, turn off the **MainWP Assistant** switch on **AI Access Policies**.
 
-In MainWP Dashboard 6.5, under **Assistant Features Consent**, **Disable Assistant Features** withdraws the privacy consent for the Dashboard. It turns off the Assistant for everyone, and the **Enable Assistant Features** dialog appears again the next time someone opens it. Conversation history stays until it is cleared on **History & Privacy**.
+In MainWP Dashboard 6.5, under **Assistant Features Consent**, **Disable Assistant Features** withdraws the privacy consent for the Dashboard. It turns off the Assistant for everyone, and the **Enable Assistant Features** dialog appears again the next time someone opens it. It doesn't delete conversation history.
 
 ## Review Assistant Usage in Insights
 
