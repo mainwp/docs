@@ -180,6 +180,16 @@ If you rotate the Application Password in WordPress, or the stored one is wrong 
 - **`abilityNamespaces`** controls which plugins' abilities are exposed. See [Use Abilities from Other Plugins](/mcp-server/guides/other-plugin-abilities).
 - **`responseFormat`** switches tool response JSON between `compact` (default) and `pretty`.
 
+### In-app approval
+
+Starting with the next MCP Server release, and with a Dashboard and Agent Bridge that support it, you can [approve requests in your app](/mcp-server/safety#approve-agent-bridge-site-writes-in-your-app-or-dashboard). The local MCP server requires an Application Password for in-app approval.
+
+In **MainWP > AI > MainWP MCP > Connect an app**, open **Advanced > Allowed Apps** and find **Approve inside connected apps** under **Approvals**. This switch is on by default. Turn it off to send approvals to the Dashboard.
+
+If `allowedTools` or `blockedTools` excludes `decide_request`, the app uses its own approval dialog if it supports one. Otherwise, use the Dashboard approval link.
+
+In Codex, set `mcp_elicitations = true` in the granular approval settings to show the approval dialog.
+
 ## Resource limits
 
 These guard against runaway operations and oversized responses.

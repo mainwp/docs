@@ -56,13 +56,17 @@ When one request needs several previews, for example update calls for different 
 
 For unattended automation, set `MAINWP_REQUIRE_USER_CONFIRMATION=false` together with an allow list (`MAINWP_ALLOWED_TOOLS`). An allow list filters by tool name and does not see site arguments, so leave `update_all_v1` off the list and have the automation name its sites on every call. With confirmation off, the caller must send `confirm: true` itself: Dashboard 6.3 rejects an update call with neither `confirm` nor `dry_run`, and the server reports that as `mainwp_confirmation_required` in `error.data.upstream_code`. See [Configuration Reference](/mcp-server/reference/configuration).
 
-## Approve Agent Bridge site writes in your Dashboard
+<span id="approve-agent-bridge-site-writes-in-your-dashboard" />
+
+## Approve Agent Bridge site writes in your app or Dashboard
 
 MainWP MCP Server 1.6.0 supports Dashboard approval for Agent Bridge tools that run PHP or WP-CLI, write site files, or run a site's write or destructive abilities. The tools appear only when your Dashboard exposes them and your server settings allow them. File restore uses this flow on MCP Server builds that include Dashboard approval for file restore. MCP Server 1.9.0 and later also use it to undo a change (`undo_site_change_v1`) and to run one change on many sites (`run_many_sites_v1`).
 
-Your Dashboard decides whether the action needs approval. If it does, the tool reports `approval_required` with an `approval_url` and `operation_id`. A Dashboard administrator reviews and approves the request there. The client then resumes the same tool with only the `operation_id`.
+Your Dashboard decides whether the action needs approval. Starting with the next MCP Server release, you can approve or deny in your AI app if your Dashboard and Agent Bridge support in-app approval. Depending on the app, you see a MainWP card or the app's own dialog. Closing the dialog leaves the request open. See [In-app approval settings](/mcp-server/reference/configuration#in-app-approval).
 
-With MCP Server 1.9.0 and later and a Dashboard that supports waiting, the client is told to show you the link and continue by itself once the request is decided. If there is no decision after 3 minutes, it stops and asks you to say when there is one. With earlier versions, or a Dashboard that doesn't support waiting, ask the client to continue after approval.
+If a request is still pending, a Dashboard administrator can always review it using the approval link. The tool reports `approval_required` with an `approval_url` and `operation_id` when you need the link. After approval, the client can resume the same tool with only the `operation_id`.
+
+With MCP Server 1.9.0 and later and a Dashboard that supports waiting, the client is told to show you the link and continue by itself once the request is decided. If there is no decision after 3 minutes, it stops and asks you to say when there is one. With earlier versions, or a Dashboard that doesn't support waiting, ask the client to continue after approval. When the app shows a MainWP card, the client waits for your answer in the card.
 
 MainWP MCP Server 1.8.0 and later also shows the Dashboard's reason when it supplies `approval_reason`.
 
