@@ -62,13 +62,13 @@ Go to **Sites > Manage Sites**, tick the sites, choose **Safe Update Everything*
 
 The preview lists each site with its **Updates** (name and version change), **Backup Status**, and **Checks**.
 
-All three checks are on by default:
+The preview selects these three checks by default.
 
 - **HTTP check**
-- **Uptime monitor**
-- **MainWP Child**
+- **Uptime monitors**
+- **MainWP Child responds**
 
-Untick a check to leave it out of the run. The preview then shows it as **Not selected**.
+Clear a check to leave it out of the run. The preview shows **Not selected** for an available check you clear. The Regression Testing Add-on controls its own check for each site.
 
 The **Backup Status** column shows what happens before the site is updated:
 
@@ -81,9 +81,9 @@ The **Backup Status** column shows what happens before the site is updated:
 | **Waiting for Offsite Copy** | A recent local backup exists, but its offsite copy is not verified yet. The run waits for it. |
 | **Backup Requirement Bypassed** | You ticked the override below. |
 | **Backup Not Required** | Your settings do not require a backup for this site. |
-| **Skipped** | MainWP skips the backup step because Built-In Backups is off. The message below the label explains the backup status. |
+| **Built-In Backups is off** | A warning explains when the Dashboard will skip its backup. Review the site's backup method before starting the update. |
 
-When a selected site has no recent backup, or its offsite copy is not verified yet, the preview shows **Update sites that have no recent backup without waiting for one**. Ticking it applies to every site in the run.
+When a selected site has no recent backup, or its offsite copy is not verified yet, the preview shows **Update sites that have no recent backup without waiting for one**. Ticking it bypasses the wait on every site in the run with a missing backup or a pending offsite copy.
 
 Sites marked **Suspended, will be skipped** or **Already in a run, will be skipped** are left out. A site can be in only one Safe Updates run at a time. If some sites were already in another run, the run starts without them and the preview shows a message listing them with an **Open run** link to the new run. If every selected site is already in a run, no run starts.
 
@@ -111,7 +111,7 @@ Updates started elsewhere on the same site, such as from the plain update button
 
 | Check | What it does |
 |-------|--------------|
-| **HTTP check** | Requests the site's URL with a 10 second limit and judges the status code with the same "up" codes as [Uptime Monitoring](/sites/management/uptime-monitoring): the site's primary monitor settings if it has one (which can use the global list), otherwise the global list. By default it does not follow redirects, while **Uptime monitor** checks do, so a redirecting site can pass one and fail the other. The result shows the status code and time, for example `200 in 0.8 s`. |
+| **HTTP check** | Requests the site's URL with a 10 second limit and judges the status code with the same "up" codes as [Uptime Monitoring](/sites/management/uptime-monitoring): the site's primary monitor settings if it has one (which can use the global list), otherwise the global list. By default it does not follow redirects, while **Uptime monitor** checks do, so a redirecting site can pass one and fail the other. The result shows the status code and time, for example `200 in 0.8s`. |
 | **Uptime monitor** | Runs one check for each monitor set up for the site. A disabled monitor is shown as not run. Keyword monitors also look for the keyword and report **keyword found** or **keyword not found**. These checks do not record heartbeats, create incidents, or send monitor alerts. |
 | **MainWP Child** | Asks MainWP Child on the site to answer a sync request within 10 seconds. Nothing from the answer is saved. |
 | **Regression test** | Runs after updating only. It reads the post-update scan from the Regression Testing add-on and compares it with the site's saved baseline. A change above the site's threshold fails the check. |
@@ -124,9 +124,9 @@ The HTTP, uptime and MainWP Child checks show **Before** and **After** results. 
 
 | Result | Icon | Effect on the site |
 |--------|------|--------------------|
-| Pass | Green check | None |
-| Fail | Red cross | The site **Needs attention**, unless the check also failed before the update |
-| Slow | Yellow clock | Shown, but the site does not need attention |
+| Passed | Green check | None |
+| Failed | Red cross | The site **Needs attention**, unless the check also failed before the update |
+| Slow response | Yellow clock | Shown, but the site does not need attention |
 | Not run | Grey minus | Shown with the reason, for example **No monitor configured**. The site does not fail. |
 | Pending | Blue spinner | The check has not finished yet |
 
@@ -142,7 +142,7 @@ Safe Updates uses the same backup requirement as other updates. It applies only 
 - **Require a backup before an update** is on in **MainWP Settings > General Settings > Updates Settings**.
 - The site's own **Require backup before update** setting is not **No**.
 
-When the requirement does not apply, the **Backup Status** column normally shows **Backup Not Required**. It can show **Skipped** when Built-In Backups is off, which refers to the backup step.
+When the requirement does not apply, **Backup Status** shows **Backup Not Required** or explains which setting is off. If the preview warns that Built-In Backups is off, the update can still proceed without a new backup. Use **Open Backup Settings** if available to review the configuration.
 
 When the requirement applies, the run checks for a backup within **Days without a full backup (tolerance)**. For a site that uses Built-In Backups with **Require an offsite-verified backup** on, it also checks for a verified remote copy:
 
@@ -163,7 +163,7 @@ See [Require a Backup Before Updates](/sites/backups/manage-backups#require-a-ba
 
 ### Run List
 
-Go to **Sites > Updates > Safe Updates** (`/wp-admin/admin.php?page=SafeUpdates`). Choose **All runs**, **Manual**, **Automatic updates**, or **Needs attention**. Click **View Run** for details or **Go to Updates** to start a run.
+Go to **Sites > Updates > Safe Updates** (`/wp-admin/admin.php?page=SafeUpdates`). Filter by **All runs**, **Manual**, or **Automatic updates**. Click **View Run** for details, then choose **Needs attention** to filter sites within that run. Use **Go to Updates** to start a run.
 
 | Column | Shows |
 |--------|-------|
@@ -182,7 +182,7 @@ Runs older than 12 months are deleted automatically. If you manage every site in
 
 The run page shows who started the run and when, a progress bar (**N of M sites finished**), and site counts: **OK**, **Needs attention**, **Resolved**, **Failed**, **Skipped**, and **In progress**. **Resolved** counts sites that needed attention, were then rolled back or marked as expected, and need nothing more.
 
-The site table has the columns **Site**, **Result**, **Updates**, and **Backup Status**, then one column per check (**HTTP check**, **Uptime monitor**, **MainWP Child**, and **Regression test** when it applies), plus row actions. Use **All sites** and **Needs attention** to filter the table, and **All runs** to go back to the list.
+The site table has the columns **Site**, **Result**, **Updates**, and **Backup Status**, then one column per check (**HTTP check**, **Uptime monitor**, **MainWP Child**, and **Regression Testing** when it applies), plus row actions. Use **All sites** and **Needs attention** to filter the table, and **All runs** to go back to the list.
 
 While the run is in progress, the open page refreshes about every 5 seconds.
 
@@ -224,7 +224,7 @@ Only the person who started the run, or someone who manages every site in it, ca
 
 ## Fix a Site That Needs Attention
 
-Row actions appear when a site's row has finished.
+When a site's row has finished, open its three-dot **Site actions** menu. Individual **Roll back** links appear beside eligible items in the **Updates** column.
 
 | Action | What it does | When it appears |
 |--------|--------------|-----------------|
@@ -271,7 +271,7 @@ When **Roll back** is not available, the item says why. Common reasons:
 
 | Reason | Meaning |
 |--------|---------|
-| **Needs MainWP Child 7.0** | No usable copy is recorded for the item, usually because the child site runs an older version of MainWP Child |
+| MainWP Child version required | The Dashboard has no rollback information for the item or cannot confirm the kept copy. Check the MainWP Child version and sync the site. |
 | **Needs WordPress 6.3** | The child site runs WordPress older than 6.3 |
 | **Kept version expired** | More than 14 days have passed |
 | **Replaced by a later update** | The item was updated again after this run |
@@ -307,7 +307,7 @@ If **Roll back all updates from this run** does not fix the checks, **Find the c
 Two settings under the **Safe Updates** heading in **MainWP Settings > General Settings** apply Safe Updates to [automatic updates](/sites/updates/manage-updates):
 
 - **Check sites before and after automatic updates** (Default: off). Each automatic update pass creates at most one Safe Updates run for the sites it updates, with the source **Automatic updates** and **Schedule** as the starter. A pass with nothing eligible to update creates no run and sends no email. A change applies from the next pass. When this is off, automatic updates run without the Safe Updates checks and send the older **Auto Updates Email**. **Check site HTTP response after update** still runs if you turned it on, except on a site whose row in a Safe Updates run has not finished, and held plugin and theme versions are still skipped.
-- **Roll back automatic updates when site checks fail** (Default: off). Available only when **Check sites before and after automatic updates** is on. Rolls back plugin and theme updates on a site when a check fails after an automatic update. The setting is read when a site's checks finish.
+- **Roll back automatic updates when site checks fail** (Default: off). Available only when **Check sites before and after automatic updates** is on. Rolls back eligible plugins and themes when an HTTP, uptime monitor, or MainWP Child check passes before the update and fails afterward. The setting is read when a site's checks finish.
 
 Automatic runs always use every check: HTTP, uptime monitors, MainWP Child, and Regression test when available. Your automatic update schedule, delay, and backup rules stay the same. A site that is already in another Safe Updates run is skipped by that automatic pass; if every site is, the pass creates no run and sends no summary. If the pass ends before a site in the run is updated, that site is skipped with the reason. Sites the pass did not reach are not part of the run or its summary.
 

@@ -1,0 +1,231 @@
+---
+title: Agent Bridge
+description: >-
+  Set what MainWP Assistant and connected AI apps can do on each child site.
+  Review requests, try a change on one site first, and undo supported edits.
+addonType: extension
+keywords: ["Agent Bridge", "Agent approvals", "Agent access", "MainWP Assistant", "MCP", "canary run"]
+---
+
+<div
+  id="addon-data"
+  style={{display: 'none'}}
+  data-title="Agent Bridge"
+  data-purchase-url="/dashboard/overview/manage-extensions#install-add-ons"
+  data-pricing-tier="pro"
+  data-bundle="MainWP Pro"
+  data-addon-type="extension"
+  data-version="1.0-rc.1"
+  data-developer="MainWP"
+  data-changelog-url="https://mainwp.com/changelog/mainwp-agent-bridge-extension/"
+  data-requirements="MainWP Dashboard 7.0+, WordPress 6.9+, PHP 8.3+"
+/>
+
+Ask an AI app to fix a typo in a draft, check a store's stock, or change the same setting on several sites. With Agent Bridge, you can let it edit drafts on a test site while keeping a live store read-only.
+
+The app sends its request to your MainWP Dashboard. Your Dashboard checks the user's permissions and your approval rules. MainWP Child checks the site's access level before running the request. You don't need to give the app a separate WordPress login for each site.
+
+<Note>
+  **Agent access starts Off on every site.** It controls tools that work inside the site. Regular Dashboard actions, such as listing available updates or updating a plugin, have their own permissions. An app that can list your sites may still be unable to edit a page.
+</Note>
+
+If you already have a request waiting, go to [Review a request](#review-a-request). To reverse an edit, go to [Check activity and undo changes](#check-activity-and-undo-changes).
+
+## Set up Agent Bridge
+
+<Steps>
+  <Step title="Activate Agent Bridge on your Dashboard">
+    Use **MainWP Dashboard 7.0** or later on WordPress 6.9 or later with PHP 8.3 or later. Sign in as an administrator and [install the Add-on](/dashboard/overview/manage-extensions#install-add-ons) on the Dashboard site only.
+
+    Under **MainWP > Add-ons > Manage Add-ons**, find **Agent Bridge** and click **Activate License** if prompted. Until the license is active, the Add-on provides no tools or approvals.
+  </Step>
+  <Step title="Prepare one child site">
+    Choose a test site with a current version of MainWP Child and sync it. To use [WordPress abilities](https://developer.wordpress.org/apis/abilities-api/), the child site needs WordPress 6.9 or later.
+
+    Open **MainWP Settings > Backup Settings** and set up [Built-In Backups](/sites/backups/manage-backups#find-the-backup-screens). If the Dashboard asks you to confirm the private backup directory, do that before requesting changes.
+  </Step>
+  <Step title="Set the site's access level">
+    Go to **MainWP > Sites > Manage Sites**. Open the site's three-dot menu, select **Settings**, and expand **Agent access** below the backup settings. Start with **Read only** and click **Save Settings**.
+
+    For several sites, select their rows, choose an **Agent access** level under **Bulk Actions**, and click **Apply**.
+  </Step>
+  <Step title="Choose where to ask">
+    - For **MainWP Assistant**, [connect an AI provider](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider) under **AI > Assistant Settings**. Open **Assistant** and choose **Sites**. Sites mode requires WordPress 7.0 or later on your Dashboard. **Docs** answers documentation questions only.
+    - For **another AI app**, open **AI > MainWP MCP**. Use [Connect an app](/mcp-server/remote/overview) if the app can reach your Dashboard over public HTTPS, or set up the [local MCP server](/mcp-server/quickstart) for a compatible desktop app.
+  </Step>
+</Steps>
+
+Open **MainWP > AI > Agent approvals** (`/wp-admin/admin.php?page=mainwp-agent-approvals`). When the **Get started** panel is visible, **Ready to make changes** shows the backup status, how many sites allow changes, and your Assistant access mode.
+
+## Choose the right access level
+
+An **ability** is an action WordPress, MainWP Child, or a plugin makes available on a site. For example, a site can offer an action to update a post title. That lets the AI request a title edit without running its own PHP code.
+
+| Agent access | What the AI can do on this site |
+| --- | --- |
+| **Off** | Check the access setting. Switching to Off also cancels approved requests that haven't started. |
+| **Read only** | List and run read-only abilities, use approved read-only WP-CLI commands, and read permitted files. The file tool excludes `wp-config.php`. |
+| **Abilities** | Also run site abilities that change data and change supported basic settings, such as the tagline or time zone. Available actions depend on the site and its plugins. |
+| **Abilities and code** | Also run PHP, use broader WP-CLI commands, and create, change, delete, or restore files. Confirm **Allow Abilities and code** when prompted. |
+
+The **AI connection** also limits what the app can do. For example, setting a site to **Abilities** won't let a read-only connection edit it.
+
+- In **Assistant Settings > AI Access Policies**, **Read & Write (with confirmation)** supports ordinary text edits through a site ability. PHP, file changes, WP-CLI changes, and destructive tools require **Full Access**. Your site's access level and approval rules still apply.
+- For a [remote connection](/mcp-server/remote/approval-policies), check **View only** or **View and change** and the app's approval policy. For a local MCP server, check its [tool and safety settings](/mcp-server/safety).
+
+<Warning>
+  **Abilities and code** lets an AI run code with broad access to the site, including user accounts and settings. Before enabling it, check whether a site ability already covers the task. Review the actual code or command before approving it.
+</Warning>
+
+## Try a draft edit
+
+Use an existing draft on a test site. Replace the site and draft names in these examples with yours.
+
+1. With **Read only** selected, ask "What's the title and status of the draft about summer hours on example.com?" Check that the reply identifies the right draft.
+2. Set the site to **Abilities** and save. Use a connection that allows edits. If you want to review the request first, [add an Ask rule for post edits on this site](#add-a-rule-for-a-specific-action).
+3. Ask "Rename the Summer Hours draft on example.com to Summer Opening Hours. Keep it as a draft." Review any confirmation, then open the draft in WordPress and verify both its title and status.
+
+With the default **Risky changes only** setting, a routine title edit can run immediately. Open **Agent approvals > Activity** to find the edit. If you see **Undo**, you can restore the old title and check the draft again.
+
+## Review a request
+
+The Assistant can show a confirmation in chat. If it directs you to **Agent approvals**, or a connected app gives you an approval link, open the request in your Dashboard.
+
+<Steps>
+  <Step title="Check the request under Pending">
+    Check the requester, target site, and proposed change. Expand **Show technical details** to inspect the actual arguments, command, or code. Read the backup notice. If the site or action is wrong, click **Deny** and ask for a corrected request.
+  </Step>
+  <Step title="Check how much you are approving">
+    Some requests offer a choice between one change and the whole job. Read the checkbox label before clicking **Approve**.
+
+    - If it says **Approve only this change**, select it to limit approval to the change shown. Leaving it clear approves the job.
+    - If it says **Approve the whole job**, leave it clear to approve only this change.
+
+    A job approval covers eligible follow-up changes for the same job on the approved sites. It doesn't cover later PHP code, raw SQL, or destructive actions. Under **Decisions > Active job approvals**, click **End approval** to stop further use. A job approval expires after 30 minutes of inactivity or four hours in total, whichever comes first.
+  </Step>
+  <Step title="Approve and check the outcome">
+    Click **Approve** only when the details match your request. The card tells you whether the Dashboard will run the change automatically, even with the app closed, or whether the app needs to continue. If the Assistant shows **Continue** after a Dashboard decision, use it to see progress or the result.
+
+    Open **Decisions** to check the outcome. Most cards stay there for seven days. Verify the result on the child site before asking the AI to repeat a change.
+  </Step>
+</Steps>
+
+## Decide when to ask for approval
+
+In **Agent approvals > Settings**, choose **Ask me before** and click **Save Settings**. This setting applies to administrators across your Dashboard.
+
+| Setting | When Agent Bridge asks |
+| --- | --- |
+| **Risky changes only** (default) | Routine edits such as changing a post title can run immediately. Code, file changes, deletions, and edits containing scripts or embeds normally wait for review. |
+| **Every change** | Each change waits unless a matching Allow rule covers it. |
+| **Nothing** | Eligible changes can run unattended. Required backups, Block and Ask rules, protected tags, and built-in store protections still apply. |
+
+For administrators, the Assistant's **Confirmation Level** and this setting are linked. Choosing **Confirm all changes** sets **Every change**. Choosing **Destructive actions only** changes **Every change** back to **Risky changes only** and leaves **Nothing** as it is.
+
+New requests wait seven days by default. Change **Requests wait for approval for** to any whole number from 1 to 30 days. Hosted AI apps use the Dashboard's approval time limit.
+
+### Add a rule for a specific action
+
+For example, you can require review of post edits on one site while keeping the default for other sites.
+
+1. Open **Agent approvals > Rules > Add Rule**. Under **Tool**, choose **Run a site ability that changes the site**.
+2. Set **Rule type** to **Ask** and **Scope** to **Site**. Select the site and enter `mainwp-child/update-post` under **Ability name or namespace**.
+3. Click **Add Rule** and check the entry under **Saved rules**.
+
+If you see **Don't ask again for changes like this** on an approval card, it approves the current change and adds an Allow rule for administrators on that site. To stop the exception, find it under **Rules** and click **Remove Rule**.
+
+**Allow** skips the usual approval for a matching administrator request. **Ask** requires review. **Block** refuses the matching tool and takes precedence. A rule for one tool can't prevent another tool from making a similar edit. Set **Agent access** to **Read only** to prevent all Agent Bridge changes on that site.
+
+Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers every ability for the selected tool. Leaving **WP-CLI command pattern** blank on an Allow rule for WP-CLI changes lets the AI run any command the site permits without the usual review.
+
+<AccordionGroup>
+  <Accordion title="Which rule wins when several match?">
+    After Block and built-in protections, a site rule takes precedence over a client rule, then a tag rule, then **All sites**. Within the same scope, a matching ability or command pattern is more specific than a rule for the entire tool. Ask wins a tie with Allow.
+
+    For a tag or client, Ask and Allow keep the sites selected when you saved the rule. Block also covers sites added later. Changes on sites with one of the requester's protected tags still require approval.
+  </Accordion>
+  <Accordion title="Which WooCommerce changes need a person?">
+    On stores, PHP, WP-CLI changes, and file changes always need administrator approval. Order status changes, customer deletions, and order notes that email the customer also need review. When the Dashboard can't confirm whether a site runs WooCommerce, it still asks before code or file changes.
+
+    Agent Bridge blocks refund abilities and attempts to set an order's status to **Refunded**. Process refunds directly in WooCommerce.
+  </Accordion>
+  <Accordion title="How do staff permissions work?">
+    In [Team Control](/add-ons/agency/team-control-extension), give the role access to the relevant sites, **Access WP Admin**, **Use MainWP abilities and MCP**, and **Agent Bridge** under **Allowed Add-ons**. Choose the Agent Bridge rights the role needs for reads, writes, destructive actions, or code.
+
+    Staff can follow their own requests under **Pending** and **Decisions**. Changes wait for an administrator unless the role also grants a matching **Run without approval** category. Requests to change several sites at once still wait. A Block rule applies to everyone unless you name specific staff users or roles.
+
+    Under **MainWP Settings > Email Settings**, use **Staff request waiting** for requests and reminders. **Daily staff changes** summarizes changes staff made without approval.
+  </Accordion>
+</AccordionGroup>
+
+## Try a change on one site first
+
+<Info>
+  **What is a canary run?**
+
+  Agent Bridge applies the change to one site, then pauses. You can check the result before deciding whether to apply the change to the remaining sites.
+</Info>
+
+You can use a canary run when the AI submits the same WP-CLI command or PHP code for **2 to 50 sites** in one request. For example, ask "Turn off comments on new posts on our three hotel sites." Check that the request names the right sites and leaves existing comments alone.
+
+1. In **Pending**, look under **Rollout strategy**. Select **Canary run**, check which site will change first, and click **Start canary run**. The Dashboard picks a site it can confirm isn't a WooCommerce store. If none qualifies, it can't offer a canary run.
+2. Verify the change on that site. In this example, check the default for new posts under **Settings > Discussion** in WordPress.
+3. Return to the request and choose whether to run the change on the remaining sites or **Stop here**. Stopping leaves the first site's change in place. If the Dashboard can't confirm that the first run succeeded, it leaves the other sites alone.
+
+Each site must allow the requested action. If a site fails the initial access check, the group request stops before any site changes. If a run has already started, check the individual site results before retrying.
+
+**Settings > Offer canary runs** is a personal preference. If you turn it off, changes that need no approval can run on all selected sites immediately. You can still choose a canary run on eligible requests that need approval.
+
+## Check activity and undo changes
+
+Open **Agent approvals > Activity** and filter by date, site, user, agent, or tool. Check the result and expand **Show technical details**. To see the individual site changes associated with a request after a sync, see [Follow one AI request in Network Activity](/sites/network-activity#follow-one-ai-request).
+
+### Undo one change or a job
+
+For up to **seven days**, Activity can offer **Undo** when Agent Bridge recorded enough information to reverse the change. Examples include a post title or text edit, a supported page element, a basic setting, a file change, or a WooCommerce update limited to price and stock.
+
+- For **one change**, click **Undo** or **Undo price change** on the matching entry. Check for an approval request and verify the restored value on the site.
+- For **several related changes**, click **Undo this job** when available. Review the list of changes and sites. Check which steps will be skipped, then choose **Approve and undo**. A later edit to the same item can prevent a step from being reversed. Review the result for each step.
+
+Undo removes a newly created file or restores the saved copy of a file the AI replaced or deleted. Changing a post's status or slug, running arbitrary PHP, and many plugin actions have no individual Undo.
+
+### When a safety backup is needed
+
+Agent Bridge uses WordPress revisions or saved text for supported post text edits and file copies for file edits. Those changes don't need a database backup. For other changes, Agent Bridge normally takes a database snapshot through Built-In Backups. The same user and AI connection can reuse that snapshot on the same site for **30 minutes from the time it was taken**.
+
+Keep safety backups enabled under **Agent approvals > Settings > Safety Backups**. Skipping them removes that recovery option. It leaves approvals and file copies in place.
+
+<Warning>
+  Restoring a database snapshot can also reverse later database changes, including new orders and comments. Check what changed since the snapshot before you [restore a backup](/sites/backups/manage-backups#restore-a-backup). A database snapshot can't restore files changed by custom code or recall an email.
+</Warning>
+
+## Use plugin and theme guides
+
+**Agent approvals > Guides** matches instructions to the site's plugins and theme using the last sync. For example, a guide can explain how to change an Elementor heading without replacing the rest of the layout. A guide gives the AI instructions. It doesn't grant access.
+
+1. Choose a site under **Select Site to Check** and click **Check**. Review which guides the AI receives, their order, and why others don't apply.
+2. Choose **Add Guide** for your own instructions or **Copy to Edit** on a MainWP guide. Specify when the AI should read it, choose where it applies, and enter the steps in Markdown.
+3. Click **Preview**, review the instructions, then click **Publish**. Check the site again. Your published copy replaces the MainWP guide wherever both apply.
+
+**Write a Guide with AI** generates a prompt you can copy into your AI app. Enter the plugin or theme, version, and goal, then click **Copy Prompt**. Use a test site for the proposed steps and review the proposal in **Guides** before publishing it.
+
+## Troubleshooting
+
+<AccordionGroup>
+  <Accordion title="Agent approvals is missing or Agent access is disabled">
+    Check the Add-on's license under **Manage Add-ons** and your user's permission to open Agent Bridge. If the site dropdown is disabled, check the site's connection, update MainWP Child if prompted, and sync it again.
+
+    On the child site, check **Agent Access > Current access level** in MainWP Child. If `MAINWP_CHILD_AGENT_ACCESS` is defined in `wp-config.php`, `read` and `abilities` cap access at those levels. Any other defined value, including `code`, turns access off.
+  </Accordion>
+  <Accordion title="The AI asks for Full Access to make a small edit">
+    Ask which site ability can make the change. For a WordPress draft, try "Find 'Open Monday' in the draft and replace it with 'Open Tuesday'." If a page builder controls the content, check the matching guide. If the ability is missing, verify that the plugin is active and sync the site. If a rule blocked the tool, check **Rules** before changing permissions.
+  </Accordion>
+  <Accordion title="The app is waiting, but I see no request to approve">
+    Check whether the app is showing a preview or asking for confirmation in chat. A preview alone doesn't submit a request. Look in **Decisions** and **Activity** for a result. For a hosted app, the request may require the person who connected it to sign in and decide.
+  </Accordion>
+  <Accordion title="A backup failed or the app timed out">
+    If a required backup failed, the change didn't run. Fix the issue under **MainWP Settings > Backup Settings**, then make a new request.
+
+    A timeout is different. The site may still be working. Check **Decisions**, **Activity**, and the site itself before retrying. Keep the operation ID if your app supplied one. See [MCP timeouts after a site change](/mcp-server/troubleshooting#timeouts-after-a-site-change).
+  </Accordion>
+</AccordionGroup>

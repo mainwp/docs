@@ -3,10 +3,10 @@ title: Parent Theme Lock
 description: >-
   The Parent Theme Lock feature prevents accidental deletion of parent themes
   used by active child themes. If you need to delete a parent theme, first
-  activate a different theme on the Child Site.
+  activate a theme that does not use that parent on the Child Site.
 ---
 
-Parent Theme Lock is an automatic protection that prevents you from deleting a parent theme while a child theme that depends on it is active on any site. This safeguard prevents broken site appearances and PHP errors that would occur if a parent theme were removed while still in use.
+MainWP Child checks each site separately. It prevents you from deleting that site's active theme or the parent theme it depends on.
 
 ## What You'll Learn
 
@@ -36,7 +36,7 @@ Parent Theme Lock is an automatic protection that prevents you from deleting a p
 
 When a child theme is active on a site, it depends on its parent theme for core functionality and styling. Deleting the parent theme would break the site's appearance and potentially cause PHP errors.
 
-Parent Theme Lock prevents this by blocking deletion of any parent theme that has an active child theme depending on it. The lock appears automatically—no configuration required.
+MainWP Child checks the active theme and its parent again when it receives a deletion request, including a bulk deletion. The protection applies automatically.
 
 ---
 
@@ -44,13 +44,13 @@ Parent Theme Lock prevents this by blocking deletion of any parent theme that ha
 
 ### Manage Themes Page
 
-On **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`), locked parent themes show a lock icon. Hover over the icon to see why the theme cannot be deleted.
+On **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`), choose **Inactive** under **Select Status**, select the site and click **Show Themes**. Hover over the lock icon in the parent theme's row to see which active theme depends on it.
 
 ![Parent theme lock icon on Manage Themes page](/images/dashboard/sites-themes-72112c.png)
 
 ### Individual Site Overview
 
-When viewing a specific child site's Overview page, the Themes widget shows the lock status for parent themes.
+On the site's Overview page, open the three-dot menu next to the parent theme in the **Themes** widget. The **Delete** action is disabled while the active theme uses that parent.
 
 ![Parent theme lock icon in Themes widget](/images/dashboard/sites-themes-646ed4.png)
 
@@ -62,7 +62,7 @@ If you need to delete a parent theme that's currently locked:
 
 <Steps>
 <Step title="Access child site admin">
-Navigate to the child site's wp-admin using Jump to WP Admin or by logging in directly.
+In **Sites > Manage Sites**, choose **Go to WP Admin** for the affected site, or log in to that site directly.
 </Step>
 <Step title="Open Themes">
 Go to **Appearance > Themes**.
@@ -71,15 +71,15 @@ Go to **Appearance > Themes**.
 Activate a different theme that does not depend on the parent you want to delete.
 </Step>
 <Step title="Sync the site">
-Return to your MainWP Dashboard and sync the child site to update theme status.
+Return to **Sites > Manage Sites** in your MainWP Dashboard and choose **Sync Data** for that site.
 </Step>
 <Step title="Delete parent theme">
-The parent theme is now unlocked and can be deleted from Manage Themes.
+In **Manage Themes**, select that site, choose **Inactive**, and click **Show Themes**. Click **Delete** in the former parent's row and confirm.
 </Step>
 </Steps>
 
 <Note>
-If multiple child sites use child themes that depend on the same parent, you must switch themes on all of them before the parent becomes deletable.
+You can delete a parent theme on one site while other sites continue using it. Switch themes only on the sites where you want to delete that parent.
 </Note>
 
 ---
@@ -103,7 +103,7 @@ The lock ensures you make a conscious decision to switch themes on affected site
 |--------|--------|
 | Applies to | Theme deletion only (not updates) |
 | Configuration | Automatic—cannot be disabled |
-| Multiple sites | All sites using dependent child themes must switch before deletion |
+| Multiple sites | Each site protects its own active theme and parent |
 | Override | Cannot be overridden from Dashboard |
 
 ---
@@ -119,4 +119,4 @@ The lock ensures you make a conscious decision to switch themes on affected site
 ## Related Resources
 
 - [Manage Themes](/sites/themes/managing-themes-with-mainwp) - Full theme management documentation
-- [Negative Search](/sites/themes/negative-search) - Find sites missing specific themes
+- [Negative Search](/sites/themes/negative-search) - Exclude themes by name from search results

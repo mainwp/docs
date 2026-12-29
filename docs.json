@@ -687,6 +687,7 @@
             "icon": "briefcase",
             "pages": [
               "add-ons/administrative",
+              "add-ons/administrative/agent-bridge",
               "add-ons/administrative/comments-extension",
               "add-ons/posts-pages/url-extractor-extension",
               "add-ons/administrative/woocommerce-shortcuts-extension",
