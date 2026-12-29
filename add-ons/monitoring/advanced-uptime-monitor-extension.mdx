@@ -347,6 +347,13 @@ When there is nothing to show, the Monitors tab and the Advanced Uptime Monitor 
 | Statistics data could not be found or empty. Please, try again later. | Your provider did not return data. Reload the monitors later. |
 | You do not have permission to manage uptime monitors. | Ask a Dashboard administrator for access to the Add-on. |
 
+With NodePing or Site24x7, opening the Monitors tab first reloads the provider's monitor list. The Add-on then removes only the monitors the provider no longer lists, with their settings and event history, and a yellow notice names the removed monitors. A check you deleted and created again for the same address in your provider account keeps its row, site link, settings and history. If the reload fails, the Add-on removes nothing and shows a red message:
+
+| Message | What to do |
+|---------|------------|
+| Unable to load NodePing monitor data. Please, try again later. | Reload the Monitors tab later. |
+| Unable to load Site24x7 monitor data. Please, try again later. | Reload the Monitors tab later. If Site24x7 returns its own error instead, fix the cause it names. |
+
 ### Credential save errors
 
 If a credential save does not reach the database, the integration restores the previously stored key so it stays readable, and shows an error instead of a success message:
@@ -431,7 +438,7 @@ Notes on how this works:
 - Monitors that cannot be matched to a child site (for example, IP-based or standalone endpoints) remain visible to all users so that they are not accidentally hidden.
 - Monitor actions follow the same site access. A restricted role can edit a monitor (NodePing, Site24x7, and Uptime Robot), open the Uptime Robot edit form, delete an Uptime Robot monitor from the Monitors tab, and show an Uptime Robot monitor on the Dashboard only for monitors on its allowed child sites. For any other monitor, the Add-on saves nothing and does not contact the provider. Edit saves show **Monitor could not be loaded. Please refresh and try again.**, and the other actions show **The monitor could not be found.** Administrators, roles with access to the site, and monitors not linked to a child site work as before.
 - When a restricted role reloads monitor data from Uptime Robot, Site24x7, NodePing, or Better Uptime, the Add-on matches each provider monitor to its existing row by provider monitor ID, even when that row's site is hidden from the role. The reload no longer adds a copy of the monitor. Matching by address, the monitor list, and monitor actions still follow the role's site access. When you update the Add-on, it removes the copies that earlier reloads added. For each provider monitor, it keeps the oldest row linked to a site and removes the other copies and their cached history from your Dashboard only, leaving the monitor in your provider account unchanged.
-- When you reload monitor data, two monitors on the same address keep separate rows in your Dashboard instead of being merged. A monitor that you deleted and created again at the same address in your provider account updates its existing row and keeps its site link and history. Better Uptime reloads read every page of monitors, and the Add-on removes monitors missing from Better Uptime only after the last page is saved.
+- When you reload monitor data, two monitors on the same address keep separate rows in your Dashboard instead of being merged. A monitor that you deleted and created again at the same address in your provider account updates its existing row and keeps its site link and history. Better Uptime reloads read every page of monitors, and the Add-on removes monitors missing from Better Uptime only after the last page is saved. If you save the Better Uptime settings and not every page loads, the Settings tab shows **The API token was saved, but not all monitors loaded. Save the settings again to load the rest.** Click **Save Settings** again to resume the reload. When it finishes, the Settings tab shows **Settings saved successfully.**
 - Scheduled uptime checks, WP-CLI commands, and the MainWP REST API are unaffected and continue to process every monitor regardless of the current user's role.
 
 No additional configuration is required. Assign **Allowed Child Sites** to each role in Team Control as described in the [Define Role Permissions](/add-ons/agency/team-control-extension#define-role-permissions) section, and the uptime monitor list will honor those permissions automatically.

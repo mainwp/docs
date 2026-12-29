@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-labelledby="title">
+  <title id="title">An AI assistant with an approval checkmark</title>
+  <circle cx="32" cy="32" r="31" fill="#ffffff" fill-opacity=".08" stroke="#62666b" stroke-opacity=".7"/>
+  <g stroke="#34383c" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M29 14v7M9 30v7m40-7v7" stroke="#8dc63f" stroke-width="4"/>
+    <circle cx="29" cy="12" r="3.5" fill="#8dc63f" stroke="none"/>
+    <rect x="12" y="19" width="34" height="28" rx="8" fill="#fff"/>
+    <path d="M22 28v4m13-4v4M25 38q4 3 8 0"/>
+  </g>
+  <circle cx="46" cy="44" r="12" fill="#8dc63f" stroke="#34383c" stroke-width="2"/>
+  <path d="m40.5 44 3.5 3.5 7.5-8" fill="none" stroke="#fff" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
