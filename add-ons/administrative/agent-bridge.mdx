@@ -15,7 +15,7 @@ keywords: ["Agent Bridge", "Agent approvals", "Agent access", "MainWP Assistant"
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="extension"
-  data-version="0.1.0-alpha"
+  data-version="1.0-rc.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-agent-bridge-extension/"
   data-requirements="MainWP Dashboard 7.0+, WordPress 6.9+, PHP 8.3+"
@@ -160,7 +160,13 @@ Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers ever
 
 ## Try a change on one site first
 
-When the AI submits the same WP-CLI command or PHP code for **2 to 50 sites** in one request, you can start with a **canary run**. For example, ask "Turn off comments on new posts on our three hotel sites." Check that the request names the right sites and leaves existing comments alone.
+<Info>
+  **What is a canary run?**
+
+  Agent Bridge applies the change to one site, then pauses. You can check the result before deciding whether to apply the change to the remaining sites.
+</Info>
+
+You can use a canary run when the AI submits the same WP-CLI command or PHP code for **2 to 50 sites** in one request. For example, ask "Turn off comments on new posts on our three hotel sites." Check that the request names the right sites and leaves existing comments alone.
 
 1. In **Pending**, look under **Rollout strategy**. Select **Canary run**, check which site will change first, and click **Start canary run**. The Dashboard picks a site it can confirm isn't a WooCommerce store. If none qualifies, it can't offer a canary run.
 2. Verify the change on that site. In this example, check the default for new posts under **Settings > Discussion** in WordPress.
