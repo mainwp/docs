@@ -387,9 +387,9 @@ For any other schedule, a backup is on time until it is older than the interval 
 | --- | --- |
 | Protected | The snapshot is on time and its offsite copies are verified. |
 | Local Only | The snapshot is on time, but the site has no storage destination, so the backup is stored only on your Dashboard server. |
-| At Risk | The snapshot is past the on-time limit but not yet Critical, or it is on time but the site has a storage destination and its offsite copies are not verified. On a site with no storage destination, an on-time snapshot shows At Risk instead of Local Only if a newer backup failed. |
-| Critical | The snapshot is older than the Critical limit, or the site has an active schedule and still has no completed backup after more than twice the schedule's interval (48 hours for daily, 14 days for weekly). |
-| No Backup | The site has no completed built-in backup, and either it has no active schedule or its first scheduled backup is not overdue yet. |
+| At Risk | The snapshot is past the on-time limit but not yet Critical, or it is on time but the site has a storage destination and its offsite copies are not verified. On a site with no storage destination, an on-time snapshot shows At Risk instead of Local Only if its earlier offsite upload did not finish or a newer backup failed. |
+| Critical | The snapshot is older than the Critical limit, or the site has no completed backup and has had an active schedule for more than twice the schedule's interval (48 hours for daily, 14 days for weekly). |
+| No Backup | The site has no completed built-in backup, and either it has no active schedule or the schedule has not been active long enough for the site to show as Critical. |
 
 Click a status to filter Manage Sites to the matching sites. If your account can edit backup tasks, the **Manage storage** link under the widget title opens **Backups > Storage**. For **Local Only**, [add a storage destination](#configure-storage). For **At Risk**, check the backup schedule and storage uploads. For **Critical** or **No Backup**, run a backup and confirm it completes.
 
