@@ -25,9 +25,33 @@ You need:
 
 ## Guided Setup in MainWP Dashboard
 
-Open **MainWP > AI > MainWP MCP**. If the page shows tabs, select **Local server**. The setup has four steps: **Credentials**, **Connect**, **Test**, and **Finish**. Access to this page requires a WordPress administrator account with `manage_options`. On MainWP Dashboard 6.4.1 and later, the setup page shows a requirement notice if your Dashboard site is running WordPress earlier than 6.9.
+Open **MainWP > AI > MainWP MCP**. If the page shows tabs, select **Local server**. Access to this page requires a WordPress administrator account with `manage_options`. On MainWP Dashboard 6.4.1 and later, the setup page shows a requirement notice if your Dashboard site is running WordPress earlier than 6.9.
 
 If you run MainWP Dashboard 6.5 or later and your Dashboard is reachable over public HTTPS, use **Connect an app** on the same page to connect Claude, ChatGPT, and other supported AI apps. See [Connect AI Apps to Your Dashboard](/mcp-server/remote/overview).
+
+In MainWP Dashboard 7.0 and later, the guide has three steps: **Connect**, **Test**, and **Finish**.
+
+<Steps>
+  <Step title="Connect">
+    Click **Create Application Password**, review the prefilled name, and click **Create**. The password appears on the page under **Your Application Password**. Click **Copy** and save it in your password manager. You can't see it again after you leave or reload the page. You can also use an Application Password you already have.
+
+    Choose your app's tab: **Claude Desktop**, **Claude Code**, **Codex CLI**, **Cursor**, **VS Code**, or **Another app**. Copy the settings or command and follow the instructions shown with it. Settings contain your Dashboard address, your username, and the password you created on this page. If you use an existing password, put it in place of `YOUR-APPLICATION-PASSWORD`.
+
+    The Claude Code command never contains your password. Put the password in the `MAINWP_APP_PASSWORD` environment variable before you restart Claude Code.
+  </Step>
+  <Step title="Test">
+    Restart your AI app and ask it to **List all my sites**. A working connection returns your child sites by name and URL.
+
+    If you created a password on this page, the step shows whether an app has connected with it. The status starts as "Waiting for the first connection. This updates by itself." and changes to "Connected. MainWP received a request signed in with your new password." If nothing connects within two minutes, run the test again and check the address, username, and password.
+  </Step>
+  <Step title="Finish">
+    Review what your AI app can do and the built-in safeguards. The connection status shows here too. If the test returned an error, go back to **Test**. An empty list is fine if you haven't added any sites yet.
+  </Step>
+</Steps>
+
+### Guided Setup Before MainWP Dashboard 7.0
+
+In earlier versions, the guide has four steps: **Credentials**, **Connect**, **Test**, and **Finish**.
 
 <Steps>
   <Step title="Create an Application Password on the page">

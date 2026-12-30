@@ -2,70 +2,92 @@
 title: MainWP AI Menu
 sidebarTitle: AI Menu
 description: >-
-  Find Knowledge, connect an AI tool through MainWP MCP, and set up MainWP Control
-  from the AI menu in MainWP Dashboard 6.3.
+  Find your way around the AI menu in MainWP Dashboard: the Overview page, AI Connection,
+  Assistant Settings, MainWP MCP, Knowledge, and Agent approvals.
 ---
 
-MainWP Dashboard 6.3 brings **Knowledge**, **MainWP MCP**, and **MainWP Control** together under **MainWP > AI**. Open the AI landing page to choose a workflow, or select a page directly from its submenu.
-
-![The MainWP AI landing page with Knowledge, MainWP MCP, and MainWP Control cards](/images/dashboard/mainwp-ai-menu.jpg)
+The **AI** menu holds the setup pages for the MainWP Assistant and for the AI apps you connect to your Dashboard. This guide describes MainWP Dashboard 7.0 and later. For the earlier layout, see [Before MainWP Dashboard 7.0](#before-mainwp-dashboard-7-0).
 
 ## What You'll Learn
 
-- Choose between Knowledge, MainWP MCP, and MainWP Control
-- Find the new Dashboard pages
-- Create credentials and copy setup instructions from the guided pages
+- What each page in the AI menu is for
+- Where to set up the Assistant, an AI app, or MainWP Control
+- Which permissions and credentials the setup pages need
 
 ## Prerequisites
 
 - MainWP Dashboard 6.3 or later
-- A WordPress administrator account with `manage_options` for the AI landing and setup pages
+- A WordPress administrator account with `manage_options` for the Overview, MainWP MCP, Knowledge, and MainWP Control pages
 - WordPress 6.9 or later for the Abilities API used by connected tools
 - HTTPS on the Dashboard for external connections
 
-## Choose a Workflow
+## Choose a Page
 
-| Page | Use it to | Dashboard path |
-|------|-----------|----------------|
-| **Knowledge** | Save agency, client, and site context, procedures, and work history; review records submitted by AI tools | **MainWP > AI > Knowledge** |
-| **MainWP MCP** | Connect an AI assistant to your Dashboard, directly or through the local MCP server | **MainWP > AI > MainWP MCP** |
-| **MainWP Control** | Run MainWP operations from a terminal, scripts, scheduled jobs, or CI/CD pipelines | **MainWP > AI > MainWP Control** |
+Click **AI** in the main menu to open **Overview**. It has a card for each feature and a link to MainWP Control. The submenu lists the pages in this order:
 
-Knowledge works in the Dashboard before you connect an assistant. Its menu opens **Review** by default; select **Agency** to manage shared records. Client and Site Knowledge remain on their respective client and site pages. See the [Knowledge guide](/dashboard/overview/mainwp-knowledge) for those workflows and permissions.
+| Page | Use it to |
+|------|-----------|
+| **Overview** | See what each AI feature does and open its page |
+| **AI Connection** | Choose the AI that runs the MainWP Assistant |
+| **Assistant Settings** | Turn the Assistant on or off, choose what it may do, and manage your conversation history |
+| **MainWP MCP** | Connect an AI app to your Dashboard, directly or through the local MCP server |
+| **Knowledge** | Save facts and rules, how-to steps, and history for your agency, clients, and sites; review records submitted by AI tools |
+| **Agent approvals** | Approve or deny Agent Bridge requests from AI apps, such as editing content or running code on a site. This page appears when the Agent Bridge add-on is active and your account can use it. |
 
-The local MCP server runs on the computer hosting your AI tool. MainWP Control runs on the computer or server hosting your terminal automation. The Dashboard pages guide setup; they do not install either program or run commands on your computer.
+When requests are waiting in **Agent approvals**, **Overview** shows how many, with a **Review** link. Other changes that need your approval appear on the **Connect an app** tab in **MainWP MCP**. See [The approval page](/mcp-server/remote/approval-policies#the-approval-page).
 
-## Connect an AI Assistant
+**MainWP Control** is under **API Access**, not in the AI menu. See [Set Up Terminal Automation](#set-up-terminal-automation).
+
+## Set Up the MainWP Assistant
+
+The [MainWP Assistant](/dashboard/mainwp-assistant/overview) is a chat panel inside the Dashboard. Docs mode answers MainWP questions from the documentation without an AI key. Sites mode works with your sites through your connected ChatGPT plan or an AI provider API key.
+
+1. Open **MainWP > AI > Assistant Settings** and turn on **MainWP Assistant**. The privacy notice opens. Click **Enable & Continue** to accept it. See [Turn the Assistant On or Off](/dashboard/mainwp-assistant/settings-and-privacy#turn-the-assistant-on-or-off).
+2. For Sites mode, open **MainWP > AI > AI Connection** and connect your ChatGPT plan or add an API key. See [Connect an AI Provider](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider).
+3. Open the chat from **Assistant** in the left navigation.
+
+## Connect an AI App
 
 Open **MainWP > AI > MainWP MCP**. Dashboards that include Remote AI Connections show two tabs; earlier Dashboards show only the local server setup.
 
 - **Connect an app** connects Claude, ChatGPT and other known AI apps with nothing to install. Your Dashboard must be reachable over public HTTPS. See [Connect AI Apps to Your Dashboard](/mcp-server/remote/overview).
-- **Local server** works with private Dashboards and any MCP-compatible tool. Work through **Credentials**, **Connect**, **Test**, and **Finish**: create an Application Password on the page, copy your configuration, and use the instructions for your AI client to finish the connection.
+- **Local server** works with private Dashboards and any app that runs local MCP servers. Its guide has three steps: **Connect**, **Test**, and **Finish**. See [MCP Quickstart](/mcp-server/quickstart#guided-setup-in-mainwp-dashboard).
 
-The Application Password success dialog also provides a **Connect an AI tool** panel with separate configurations for **Claude Code**, **Cursor**, and **VS Code**. See [MCP Quickstart](/mcp-server/quickstart#guided-setup-in-mainwp-dashboard) and [Application Passwords](/api-reference/rest-api/application-passwords#connect-an-ai-tool).
+The local MCP server runs on the computer hosting your AI app. The Dashboard page guides setup; it does not install the server or run commands on your computer.
+
+## Save Knowledge
+
+Knowledge works in the Dashboard before you connect an AI app. The page opens on **Agency**, or on **Review** when there are unverified records you can read. Client and Site Knowledge are on their respective client and site pages. See the [Knowledge guide](/dashboard/overview/mainwp-knowledge).
 
 ## Set Up Terminal Automation
 
-Open **MainWP > AI > MainWP Control** and work through **Credentials**, **Install**, **Test**, and **Finish**. Create a separate Application Password, copy the installation and login commands, and start with the read-only test commands.
+Open **MainWP > API Access > MainWP Control** and work through **Install**, **Sign in**, **Test**, and **Finish**. MainWP Control runs on the computer or server hosting your terminal automation.
 
 Follow the [MainWP Control guide](/api-reference/mainwp-control#guided-setup-in-mainwp-dashboard) for the full setup and command-line options.
-
-## Ask the MainWP Assistant
-
-The [MainWP Assistant](/dashboard/mainwp-assistant/overview) is a chat panel inside the Dashboard, separate from the AI menu. Open it from **Assistant** in the left navigation. Docs mode answers MainWP questions from the documentation without an AI key. Sites mode works with your sites through your connected ChatGPT plan or an AI provider API key. See [AI Connection](/dashboard/mainwp-assistant/settings-and-privacy#connect-an-ai-provider).
 
 ## Permissions and Credentials
 
 An Application Password belongs to the WordPress user who creates it. It does not grant additional site access or MainWP permissions. Connected tools still follow that user's permissions, site restrictions, and the safeguards for each operation.
 
-Use a separate credential per tool. Copy a newly created password before closing its success dialog; the Dashboard cannot retrieve the full value later. Manage or revoke it under **MainWP > API Access > Application Passwords**.
+Use a separate credential per tool. Save a new password before you leave or reload the setup page; the Dashboard cannot retrieve the full value later. Manage or revoke it under **MainWP > API Access > Application Passwords**.
 
 If the AI menu is missing, check the Dashboard version, the account's administrator access, and any menu customization or Team Control restrictions.
+
+## Before MainWP Dashboard 7.0
+
+In MainWP Dashboard 6.3 and later 6.x versions, **MainWP > AI** opens a landing page with cards for **Knowledge**, **MainWP MCP**, and **MainWP Control**.
+
+- **MainWP Control** is at **MainWP > AI > MainWP Control**. Its steps are **Credentials**, **Install**, **Test**, and **Finish**.
+- The local MCP server guide has four steps: **Credentials**, **Connect**, **Test**, and **Finish**. The new Application Password appears in a dialog, which also has a [Connect an AI tool](/api-reference/rest-api/application-passwords#connect-an-ai-tool) panel. Save the password before you close the dialog.
+- **Knowledge** opens on **Review**, and its sections are called **Context**, **Skills**, and **Memory**.
+- In MainWP Dashboard 6.5, **AI Connection** is a tab in **Assistant Settings**. Open those settings from the Assistant panel.
+
+![The AI landing page before MainWP Dashboard 7.0, with Knowledge, MainWP MCP, and MainWP Control cards](/images/dashboard/mainwp-ai-menu.jpg)
 
 ## Related Resources
 
 - [Knowledge](/dashboard/overview/mainwp-knowledge) - Saved instructions and review workflows
 - [MainWP Assistant](/dashboard/mainwp-assistant/overview) - Ask MainWP questions and work with your sites from a chat panel
-- [MCP Quickstart](/mcp-server/quickstart) - Connect an AI assistant
+- [MCP Quickstart](/mcp-server/quickstart) - Connect an AI app through the local MCP server
 - [MainWP Control](/api-reference/mainwp-control) - Terminal setup and automation
 - [Abilities API Overview](/api-reference/abilities-api/overview) - Discovery, authentication, and execution

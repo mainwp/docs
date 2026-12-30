@@ -277,7 +277,9 @@ The following Add-ons support staff access for selected abilities on compatible 
 
 Staff can start an operation that the Dashboard queues as a background job, such as updates across more than 200 sites, but `mainwp/get-batch-job-status-v1` is administrator-only, so they cannot poll that job's status. See [Batch Operations](/api-reference/abilities-api/batch-operations).
 
-The **MainWP > AI** pages, including MCP, Knowledge, and Control setup, stay administrator-only. So do the Dashboard's built-in remote MCP connector and the MainWP Assistant.
+The MainWP MCP, Knowledge, and MainWP Control setup pages stay administrator-only.
+
+In MainWP Dashboard 7.0 and later, staff whose role has **Use MainWP abilities and MCP** and at least one allowed site can approve connections from [supported AI apps](/mcp-server/remote/overview). If the role also has **Access Overview**, they can use the [MainWP Assistant](/dashboard/mainwp-assistant/overview). Turning either feature on or off, connection tokens, and custom web apps stay administrator-only. Before MainWP Dashboard 7.0, connecting AI apps to the Dashboard and using the Assistant are administrator-only.
 
 On older Dashboards, Team Control lends administrator access for a fixed set of core abilities instead. Team Control stops lending that access on a Dashboard that checks Team Control support for each ability.
 
