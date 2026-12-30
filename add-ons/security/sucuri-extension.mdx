@@ -114,24 +114,30 @@ From here, you can:
 - **Show** and **Delete** any of the previous reports
 - Set to be **reminded** if you don't scan this child site (Never, 1 Day, 1 Week, 1 Month).
 
-When you click **Delete** on a report, your Dashboard asks you to confirm with the report date and site name: "Delete the Sucuri report from `date` for `site`? A deleted report can't be recovered." On MainWP Dashboard 7.0 or later, the confirm button reads **Delete Report**. Deleting all reports for the site asks "Delete all Sucuri reports for `site`? Deleted reports can't be recovered." On Dashboard 7.0 or later, the confirm button reads **Delete Reports**. Staff users can only view or delete reports for sites they can access.
+Before you confirm **Delete**, check the site name and report date. If you delete all reports for a site, the confirmation names the site. You can't recover deleted reports. Staff can view and delete reports only for sites they can access.
 
 ## Read the Scan Status Labels
 
-With the Add-on active, the **Status** column shows the malware check and the **Webtrust** column shows the blacklist check. On **Sites > Security > Sucuri**, the sites table shows each site's newest saved report. In **Reports & Settings**, the report list shows the labels for every saved report.
+Go to **Sites > Security > Sucuri** in your MainWP Dashboard. The sites table shows the latest scan for each site. Open **Reports & Settings** to see the results for each saved scan.
+
+**Status** shows the malware check. **Webtrust** shows the blacklist check.
 
 | Label | When it appears | What to do |
 | --- | --- | --- |
-| **No Malware Found** (green) | The malware check found nothing. | Nothing. |
-| **Site is not Blacklisted** (green) | The blacklist check found no listing. | Nothing. |
+| **No Malware Found** (green) | The malware check found nothing. | No action needed. |
+| **Site is not Blacklisted** (green) | The blacklist check found no listing. | No action needed. |
 | **Issues Detected** (red) | The scan returned a malware warning (**Status**) or a blacklist warning (**Webtrust**). | Click **Show** on the report to review the findings. |
 | **Scan failed** (orange) | The scan returned an error or a response the Add-on can't read. If the scan also returned one warning, that warning stays red and the other check shows **Scan failed**. | Click **Show** to read the error, then click **Scan Now** again. For connection errors, see [When a scan cannot connect](#when-a-scan-cannot-connect). |
-| **Not scanned** (grey) | Sites table only. The site has never been scanned. | Click **Scan Now**. |
-| **No report** (grey) | Sites table only. The site has a **Last Scan** date, but the report for that scan was deleted or never saved. | Click **Scan Now** to create a new report. |
+| **Not scanned** (gray) | Sites table only. The site has never been scanned. | Click **Scan Now**. |
+| **No report** (gray) | Sites table only. The site has a **Last Scan** date, but the report for that scan was deleted or never saved. | Click **Scan Now** to create a new report. |
 
-When a scan can't connect to the Sucuri scanner, or the scanner replies with an error, your Dashboard saves a failed report with the same time as **Last Scan**. Failed reports count toward **Total Reports**. Click **Show** on a failed report to see the error message with a **System Error** label. The report window shows links and scripts found during a scan as plain text, so you can't open or run them from the report.
+If Sucuri can't complete a scan, your Dashboard saves the failed report and updates **Last Scan** and **Total Reports**. Click **Show** and look for **System Error**. The report displays links and scripts it found as plain text.
 
-Scan Now, client reports and the `wp mainwp-sucuri scan` WP-CLI command use the same result. A clean scan reads Status **Verified Clear** and Webtrust **Trusted**. A scan with findings lists **Site Blacklisted**, **Site With Warnings** or **Site With Recommendations** in Status, and **Site Blacklisted** in Webtrust. A failed scan reads **Scan failed** for both. When a WP-CLI scan fails, the command saves the failed report, prints its `Status:` and `Webtrust:` lines, and then exits with an error that gives the reason, for example "The scan did not return a readable report." followed by the HTTP status code when one is available.
+### Interpret Client Reports and WP-CLI Results
+
+In client reports and the `wp mainwp-sucuri scan` output, a clean scan shows **Verified Clear** for **Status** and **Trusted** for **Webtrust**. Findings can include **Site Blacklisted**, **Site With Warnings**, or **Site With Recommendations**. Confirmed findings remain visible even if another check fails.
+
+If the scan fails, the command saves the report, prints the **Status** and **Webtrust** results, and exits with an error. Read the error for the reason and the HTTP status code, if available.
 
 ## Delete Scan Reports for Multiple Sites
 
@@ -148,7 +154,7 @@ Check the box next to each site. Your selection is kept when you move between ta
 <Step title="Choose Delete Sucuri Reports from the Bulk Actions menu and click Apply">
 </Step>
 <Step title="Confirm the deletion">
-Your Dashboard names the selected sites and warns that deleted reports can't be recovered, for example "Delete all Sucuri reports for 12 sites: Site A, Site B, ..., and 2 more? Deleted reports can't be recovered." The message lists up to 10 site names. On MainWP Dashboard 7.0 or later, the confirm button reads **Delete Reports**.
+Check the site names before you confirm. Your Dashboard lists up to 10 names and shows how many additional sites you selected. You can't recover deleted reports.
 </Step>
 </Steps>
 
