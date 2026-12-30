@@ -13,6 +13,7 @@ thirdPartyPlugin: Jetpack Protect
 
 - Installing the Jetpack Protect Integration and plugin
 - Viewing and fixing vulnerabilities on child sites
+- Telling unchecked sites apart from clean results
 - Connecting child sites to Jetpack
 - Using bulk actions to manage multiple sites
 
@@ -26,7 +27,7 @@ thirdPartyPlugin: Jetpack Protect
   data-pricing-tier="free"
   data-bundle="Essentials"
   data-addon-type="integration"
-  data-version="5.0.4"
+  data-version="5.3.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-jetpack-protect-extension/"
   data-integrates-with="Jetpack Protect"
@@ -84,9 +85,36 @@ Once the installation process is complete, click the **Activate Add-ons** button
 
 The Vulnerabilities tab shows the child sites that have the Jetpack Protect plugin installed, when the last scan was performed, and the number of vulnerabilities found for WordPress core, plugins, themes, files, and database items. File and database counts require Jetpack Scan data. You can click on the child site row to expand it and reveal detailed information about the detected vulnerabilities.
 
+## Read the Check Status
+
+Check the scan status before you interpret a count. After a failed scan, Jetpack Protect can still show findings from an earlier scan.
+
+| What you see | When it appears | What to do |
+| --- | --- | --- |
+| **Not checked yet** | Jetpack Protect has no completed check for the site. | Install, activate, and connect the plugin, then sync the site. |
+| A gray dash with the **Jetpack Scan required.** tooltip | Jetpack Scan is inactive. Saved findings can still appear. | Activate Jetpack Scan to check files and the database. |
+| **Last scan failed** (red) | The last scan failed. A gray dash replaces zero counts. Earlier findings remain visible. | Check the Jetpack connection, run a new scan on the site, then sync the site. |
+| A number | The number of saved findings in that category. | Click the count to review the findings. Check the scan date to see how recent they are. |
+
+If the **Vulnerabilities** tab, **Overview** tab, or a widget has no results, look for one of these messages. The available actions depend on your permissions.
+
+| Message | What to do |
+| --- | --- |
+| **Jetpack Protect isn't installed** | Click **Install Plugin** to open the plugin installer, then install and activate Jetpack Protect on your sites. The button appears only if you can install plugins. |
+| **Jetpack Protect isn't active** | Click **Activate Plugin**. The button appears only if you can activate plugins. |
+| **Jetpack isn't connected** | Click **Connect Jetpack**. |
+| **No finished checks yet** | Jetpack Protect checks each site once a day. Click **Sync Sites** (or **Sync Site** on a single site) to load the latest results. |
+| **Last scan failed** | Jetpack couldn't finish its last scan of the site. Run a new scan in Jetpack Protect, then click **Sync Site**. |
+| **No Jetpack Protect sites match these tags** | Click **Show All Sites** to clear the tag filter. |
+| **No vulnerabilities found in the latest checks.** | No action needed for the completed checks. |
+
 ### Fix a vulnerability
 
-Then you can click a vulnerability to reveal more information about it. For supported WordPress core, plugin, and theme vulnerabilities, you can update to the fixed version when one is available. For plugin and theme vulnerabilities, you can also delete the affected item. Deleting requires the **Delete Plugins** or **Delete Themes** Dashboard permission, and the item must be flagged in the site's latest scan. ![Animated screenshot showing how to expand vulnerability details and fix options](/images/add-ons/24b9e3ee052e.gif)
+Click a vulnerability to review the details. If a fix is available for WordPress, a plugin, or a theme, click **Update**. Check the item and site name before you confirm. You can't undo the update from this page.
+
+To remove a plugin or theme flagged in the site's latest scan, click **Delete**. You need the **Delete Plugins** or **Delete Themes** permission. Confirm the item and site name carefully. Deleting the item removes its files from the site.
+
+![Animated screenshot showing how to expand vulnerability details and fix options](/images/add-ons/24b9e3ee052e.gif)
 
 ## Overview tab
 
@@ -96,17 +124,31 @@ This page provides you with additional actions related to the Jetpack Protect pl
 
 The **Bulk Actions** menu can activate, update, hide, unhide, connect, or disconnect Jetpack Protect for multiple child sites at once.
 
+Before you confirm **Disconnect**, check the list of sites. Your Dashboard lists up to 10 site names and the number of additional sites, even if the **Site** column is hidden. Jetpack Protect stops checking those sites until you reconnect them. Your Dashboard keeps the saved results.
+
+Resetting the page layout leaves your scan results in place.
+
 ![Animated screenshot demonstrating bulk actions menu for multiple sites](/images/add-ons/04394bef107f.gif)
+
+### Check a Refused Activation
+
+If activation fails, look for a red X in the site row and an error above the table. During bulk activation, your Dashboard shows each distinct error once. Starting another activation clears the message.
+
+1. Note which sites have a red X and read the error above the table.
+2. Fix the cause it names on the affected sites. For the permission message, ask an administrator for the Dashboard permission to activate and deactivate plugins.
+3. Select **Activate Jetpack Protect** from the row's ellipsis menu again, or repeat the **Activate Jetpack Protect** bulk action.
 
 ## Team Control compatibility
 
 The Jetpack Protect Integration respects access restrictions configured by the [Team Control Add-on](/add-ons/agency/team-control-extension). Team members see the Jetpack Protect site page and the **Jetpack Protect** Dashboard widget only when their role includes Jetpack Protect in its **Allowed Add-ons** list. Users whose role does not include it do not see either one.
 
-To grant access, edit the role in **MainWP > Add-ons > Agency > Team Control** and select Jetpack Protect under **Allowed Add-ons**.
+To grant access, edit the role in **Sites > Agency > Team Control** and select Jetpack Protect under **Allowed Add-ons**.
 
 ## Jetpack Protect REST API
 
-The integration registers a v1 REST API endpoint at `wp-json/mainwp/v1/jetpack-protect/result`. All MainWP REST API calls, including full documentation and examples, are publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Please refer to our [REST API documentation](/api-reference/rest-api/overview) for more details on enabling REST API and managing API keys.
+The `/wp-json/mainwp/v1/jetpack-protect/result` endpoint returns a `last_scan_failed` boolean for each site in the response. When you request a single site whose first scan failed, the response includes `last_scan_failed: true`, an empty `data` array, and a `scan_time` of `"0"`.
+
+See [REST API setup](/api-reference/rest-api/overview) for help enabling the API and managing keys. Browse the [MainWP Postman workspace](https://www.postman.com/mainwp/workspace/mainwp/overview) for example requests.
 
 ## Database Health Check
 
@@ -131,8 +173,8 @@ The integration works in tandem with the Jetpack Protect plugin on your Child Si
 </Step>
 <Step title="Install the Jetpack Protect plugin on all desired child sites">
 </Step>
-<Step title="Navigate to MainWP Dashboard > Add-ons > Security > Jetpack Protect">
-Navigate to **MainWP Dashboard > Add-ons > Security > Jetpack Protect**.
+<Step title="Navigate to Sites > Security > Jetpack Protect">
+Navigate to **Sites > Security > Jetpack Protect**.
 
 **NOTE**: If you don't immediately see all Child Sites on which you've installed Jetpack Protect plugin, please Synchronize all sites.
 

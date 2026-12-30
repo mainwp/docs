@@ -120,6 +120,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
       "scan_active": false,
       "plugin_hidden": false,
       "last_scan_at": "2026-10-28T23:46:53Z",
+      "last_scan_failed": false,
       "counts": {
         "total": 3,
         "core": 0,
@@ -144,6 +145,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 | `scan_active` | `true` when the site's stored scan-active flag is set |
 | `plugin_hidden` | `true` when the Jetpack Protect plugin is hidden on the child site |
 | `last_scan_at` | Time of the last stored scan, or `null` |
+| `last_scan_failed` | `true` when Jetpack reported that the site's last scan failed. A later finished scan resets it to `false`. |
 | `counts` | Stored vulnerability counts by type |
 
 The list includes only sites you can access that have stored Jetpack Protect data. `total` is the number of those sites. Increase `page` until you have read `total` sites. A page beyond the last result returns an empty `sites` array.
@@ -165,6 +167,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 ```json
 {
   "scanned_at": "2026-10-28T23:46:53Z",
+  "last_scan_failed": false,
   "counts": {
     "total": 2,
     "core": 0,
@@ -206,7 +209,9 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 The response includes at most 100 vulnerability summaries. When more findings are stored, `truncated` is `true`. `counts` still reports the full stored totals, so use the [Jetpack Protect page](/add-ons/security/jetpack-protect-extension) to review the complete list.
 
-If the site has no stored scan, the response returns `scanned_at: null`, zero counts, an empty `vulnerabilities` array, and `truncated: false`.
+`last_scan_failed` is `true` when Jetpack reported that the site's last scan failed. The response then still returns the findings saved from the previous scan, if any.
+
+If the site has no stored scan, the response returns `scanned_at: null`, zero counts, an empty `vulnerabilities` array, `truncated: false`, and `last_scan_failed: false` unless the site's first scan failed.
 
 ---
 
@@ -260,7 +265,7 @@ Required input is `site_id_or_domain`. This reads stored data and does not conta
 
 ```bash
 curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
-  --data-urlencode 'input_json={"site_id_or_domain":1,"kind":"plugin","limit":25}' \
+  --data-urlencode 'input_json={"site_id_or_domain":1,"kind":"file","limit":25}' \
   'https://your-dashboard.com/wp-json/wp-abilities/v1/abilities/mainwp/list-site-jetpack-protect-findings-v1/run'
 ```
 
@@ -273,7 +278,31 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 The response contains `site_id`, `observed_at`, `findings`, `next_after_finding_ref`, `truncated`, and `revision`. Each finding includes `finding_ref`, `kind`, `title`, `component_name`, and `remediation` (`core_update_available`, `component_update_available`, `component_delete_available`, or `none`). File paths and raw provider details are not returned.
 
-Continue with `next_after_finding_ref` while `truncated` is `true`. A missing or partial stored scan returns `invalid_snapshot`.
+An incomplete scan with saved findings returns `"availability": "partial"`. The field remains present even when a `kind` filter or `after_finding_ref` cursor excludes all findings. An empty page in this response does not establish that the site is clean. [Request a refresh](#request-a-refresh) and check the new results. Complete scans omit `availability`.
+
+**Example partial response**
+
+```json
+{
+  "site_id": 1,
+  "observed_at": "2026-12-27T17:50:47Z",
+  "findings": [
+    {
+      "finding_ref": "c83cabff6b39af1db0e9eedc47a7e5b37c1530bc595d5f72141cf154aa8bd377",
+      "kind": "file",
+      "title": "Malicious code found in file",
+      "component_name": null,
+      "remediation": "none"
+    }
+  ],
+  "next_after_finding_ref": null,
+  "truncated": false,
+  "revision": "61d1ad37252275517b19f296e8148e2ea5af271114e19df9b2cb7694c57bd328",
+  "availability": "partial"
+}
+```
+
+Continue with `next_after_finding_ref` while `truncated` is `true`. A missing stored scan, or a partial one with no stored findings, returns `invalid_snapshot`.
 
 ## List Scan History
 
