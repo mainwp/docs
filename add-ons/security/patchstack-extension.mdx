@@ -67,9 +67,25 @@ The Patchstack add-on connects your MainWP Dashboard with your Patchstack accoun
     Toggle **Email notifications** to receive alerts when Patchstack finds new vulnerabilities.
   </Step>
   <Step title="Save settings">
-    Click **Save Settings**. Saving a new key clears previous site bindings, so plan to resync immediately.
+    Click **Save Settings**. When Patchstack accepts a new key that replaces your current one, your Dashboard clears previous site bindings, so plan to resync immediately.
   </Step>
 </Steps>
+
+### Check the Save Result
+
+After you click **Save Settings**, your Dashboard saves your other settings (sync frequency, email notifications and plan allowance), checks the key with Patchstack and shows one message at the top of the page.
+
+When you replace a saved key with a different one, in the general settings or a site's override, your Dashboard checks the new key before it uses it. If Patchstack rejects the new key or can't be reached, your Dashboard keeps the current key, your site connections and their results. If Patchstack accepts it, including for an account with no sites yet, your Dashboard saves the new key, resets the sites and maps them again.
+
+| Message | What to do |
+| ------- | ---------- |
+| **Settings saved successfully** | Nothing. The key works and your Dashboard can read your Patchstack sites. |
+| **Settings saved. Your Patchstack account has no sites yet.** | Nothing. The key works. [Add sites to Patchstack](#register-and-protect-child-sites) when you are ready. |
+| **Your new key wasn't saved because Patchstack returned an error: ...** | Check the key in your Patchstack account, enter it again, then save. Your sites keep using the current key until Patchstack accepts the new one. |
+| **Settings saved, but Patchstack returned an error: ...** | Shown when you save a key for the first time or your current key fails the check. On a first setup, your Dashboard saves the key anyway. Read the reason Patchstack returned, correct the **Patchstack API key** field, then save again. Your Dashboard maps your sites on the next successful save. |
+| A required-field message, such as **API key is required. Please enter an API key.** | Fill in the field your Dashboard places the cursor in, then save again. Your Dashboard does not save the form until the required fields are complete. |
+
+Your Dashboard replaces your current and new API keys with `[redacted]` in any error text it shows. After a red save message, the Add Sites window stays closed. Fix the error and save again before you add sites.
 
 **Per-site overrides:** Open a child site's **Sites \> Manage Sites \> Patchstack Integration \> Settings**, enable **Override general settings**, and provide site-specific values.
 
@@ -94,6 +110,8 @@ The Patchstack add-on connects your MainWP Dashboard with your Patchstack accoun
   </Step>
   <Step title="Verify completion">
     Close the modal once all rows show a green check. Rerun this flow when you add new child sites.
+
+    If a row shows a red X with a reason under the site name, your Dashboard refused to activate the Patchstack plugin on that site. Read the reason, fix it on the site, then rerun this flow for that site.
   </Step>
 </Steps>
 
