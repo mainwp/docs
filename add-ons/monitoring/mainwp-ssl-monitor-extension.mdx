@@ -56,7 +56,7 @@ The extension also provides all the detailed information about the SSL certifica
 
 ## Browse Certificate Status
 
-On **MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard**, search by site name or URL, sort supported column headings, and use the page and page-size controls to browse your sites. Results load as you change the table controls; wait for the loading indicator to finish before selecting rows or starting a check.
+On **Sites > Monitoring > SSL Monitor > Dashboard**, search by site name or URL, sort supported column headings, and use the page and page-size controls to browse your sites. Results load as you change the table controls; wait for the loading indicator to finish before selecting rows or starting a check.
 
 The **SSL Monitor** widget on the main **Overview** page also supports search, sorting, and paging. Click **SSL Monitor Dashboard** in its footer to open the full table. An individual site's **Overview** widget shows its saved certificate details and links to that site's SSL Monitor page.
 
@@ -87,7 +87,7 @@ Once the installation process is complete, click the **Activate Add-ons** button
 ### For all Sites
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard page.">
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Dashboard page.">
 </Step>
 <Step title="Click the Check SSL Certificate on All Sites button in the top right">
 </Step>
@@ -99,7 +99,7 @@ Once the installation process is complete, click the **Activate Add-ons** button
 ### For individual Sites
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard page.">
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Dashboard page.">
 </Step>
 <Step title="Locate the desired site in the table.">
 </Step>
@@ -113,7 +113,7 @@ Once the installation process is complete, click the **Activate Add-ons** button
 ## View Detailed Certificate Information
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard page.">
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Dashboard page.">
 </Step>
 <Step title="Locate the desired site in the table">
 </Step>
@@ -126,16 +126,17 @@ Once the installation process is complete, click the **Activate Add-ons** button
 
 ## Check Sites for P-256 Certificate Authorities
 
-P-256 checks are available in SSL Monitor 5.6 and later. From March 15, 2027, Chrome may show visitors a full-page warning when a public certificate chain uses an ECDSA P-256 key on an intermediate or root certificate authority. A site's own P-256 key alone is not affected. Each SSL certificate check also inspects the certificate authorities in the chain your Dashboard receives, and the Add-on shows the result in the **P-256 check** column.
+Starting March 15, 2027, [Chrome plans to block connections](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o) if a certificate chain leads to a root in the Chrome Root Store and a root or intermediate certificate authority (CA) uses an ECDSA P-256 key. A P-256 key on the site's own certificate alone does not trigger the block.
 
-Results saved before this check was added show **Not checked** until you check the site again. To review your sites:
+SSL Monitor 5.6 and later checks the chain your MainWP Dashboard receives during each SSL certificate check. Review the **P-256 check** column to see which sites need attention.
 
-1. Go to the **MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard** page.
-2. Click **Check SSL Certificate on All Sites**.
-3. In the **P-256 check** dropdown above the table, select **Action Required**, then **Warning** and **Unknown**. You can also sort the **P-256 check** column to list the most urgent results first.
-4. Click a site's result to open its SSL certificate details and guidance.
+Sites checked before you installed SSL Monitor 5.6 show **Not checked** until you run another check.
 
-Until you dismiss it, your Dashboard shows a notice about the Chrome change on MainWP pages. Click **Review all sites in SSL Monitor** in the notice to open the table sorted by P-256 result. The **SSL Monitor** widget on the **Overview** page also shows a sortable **P-256 check** column.
+1. Go to **Sites > Monitoring > SSL Monitor > Dashboard** and click **Check SSL Certificate on All Sites**.
+2. Use the **P-256 check** filter to review **Action Required** first, then **Warning** and **Unknown**. You can also sort the column by urgency.
+3. Click a result to see the site's certificate details and guidance.
+
+If you see the Chrome notice in your Dashboard, click **Review all sites in SSL Monitor** to open the table sorted by urgency. The **SSL Monitor** widget on **Overview** also includes a sortable **P-256 check** column.
 
 <Note>
 SSL Monitor checks the chain your Dashboard receives. Browsers and other CDN endpoints can receive a different chain, so a result does not confirm what every visitor sees.
@@ -166,24 +167,26 @@ For **Action Required**, **Warning**, and **Unknown** results, the site's SSL ce
 
 **P-256 CA alerts** are off by default. When you turn them on, SSL Monitor emails your SSL Monitor notification recipients once when a site's result becomes **Warning** or **Action Required**. It emails again if a **Warning** becomes **Action Required**, or if a resolved finding returns. Alerts apply only to sites with automated checks enabled. Expiration reminders are sent separately and are unchanged.
 
-1. Go to the **MainWP > Add-ons > Monitoring > SSL Monitor > Settings** page.
+1. Go to the **Sites > Monitoring > SSL Monitor > Settings** page.
 2. Turn on **P-256 CA alerts**.
 3. Click **Save Settings**.
 
-The alert subject reads `MainWP SSL Monitor – <result> – P-256 CA on <hostname>`. To customize the email, copy the `mainwp-ssl-monitor-ca-notification-email.php` template to `wp-content/uploads/mainwp/templates/emails/` on your Dashboard site.
+The subject includes the result and hostname. To customize the email, copy `mainwp-ssl-monitor-ca-notification-email.php` from the Add-on's `templates/emails/` folder to `wp-content/uploads/mainwp/templates/emails/` on your Dashboard site. Edit the copy.
 
-To preview an alert, open the SSL certificate details for a site with a **Warning** or **Action Required** result, expand **Send a test notification**, and click **Send test notification**. The test goes to your own account email and does not change scheduled alerts or their recipients. Only WordPress administrators see this option, and you can send one test per minute.
+To test an alert, open the certificate details for a site with a **Warning** or **Action Required** result. Expand **Send a test notification** and click **Send test notification**.
+
+You need permission to manage WordPress options and access SSL Monitor. The test goes to your account email and leaves scheduled alerts and their recipients unchanged. Wait one minute between tests.
 
 ## Adjust the SSL Monitor Settings
 
 ![Screenshot of SSL Monitor settings page with notification threshold and automated check options](/images/add-ons/ssl-monitor-settings.png)
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Settings page.">
-Go to the **MainWP > Add-ons > Monitoring > SSL Monitor > Settings** page.
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Settings page.">
+Go to the **Sites > Monitoring > SSL Monitor > Settings** page.
     1.  **Notifications threshold (days):** you will be notified by email if an SSL Certificate for any monitored site reaches the threshold you define here.
     2.  **Automated Checks:** you can enable automatic SSL certificate checks and set the frequency for those checks
-    3.  **P-256 CA alerts:** you can get an email when a site's chain uses a P-256 certificate authority. See [Get Email Alerts for P-256 Certificate Authorities](#get-email-alerts-for-p-256-certificate-authorities).
+    3.  [**P-256 CA alerts**](#get-email-alerts-for-p-256-certificate-authorities) send email when an automatic check finds a **Warning** or **Action Required** result.
 </Step>
 <Step title="After you've adjusted the settings, click the Save Settings button">
 </Step>
