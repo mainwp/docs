@@ -84,7 +84,9 @@ When the upload path is inside `wp-content/uploads`, `wp-content/languages`, `wp
 - Uploading to `wp-content/plugins`, `wp-content/themes`, or `wp-content/mu-plugins` requires the plugin or theme editing capabilities. Setting `DISALLOW_FILE_EDIT` on the Dashboard blocks these destinations.
 - In `wp-content/uploads`, File Uploader refuses server-executable and server-configuration files such as `.php` or `.htaccess`.
 
-If you click **Remove File** on a staged file that a pending deployment or rollback is still using, File Uploader keeps the file and shows this message below it: "An active deployment is using this file. Try again when it finishes." Remove the file again after the deployment completes. If your Dashboard cannot confirm the removal, the file stays listed with an error message. Refresh the page to check whether it is still there.
+If a deployment or rollback still needs a staged file, clicking **Remove File** leaves the file in place. File Uploader shows "An active deployment is using this file. Try again when it finishes." Wait for the operation to finish, then click **Remove File** again.
+
+If your Dashboard can't confirm the removal, refresh the page to see whether the file is still listed.
 
 ## Abilities API
 
