@@ -25,7 +25,7 @@ addonType: integration
   data-pricing-tier="free"
   data-bundle="Essentials"
   data-addon-type="integration"
-  data-version="5.4"
+  data-version="5.6"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-advanced-uptime-monitor-extension/"
   data-owned-by="Jestart LLC"
@@ -83,6 +83,8 @@ The integration itself does not check for uptime, nor does it notify in case of 
 5.  Select **alert contacts to notify**
 </Step>
 </Steps>
+
+With Advanced Uptime Monitor 5.6 or later, you can create a monitor for a site URL of up to 2,048 characters. Your Dashboard keeps the full address. When the URL is used as the monitor name and is longer than 256 characters, the Add-on shortens the name to fit.
 
 
 ### Monitor Types
@@ -360,6 +362,18 @@ To get the Better Uptime API token:
 - If you cannot connect your account, try re-creating your Uptime Robot API key and try again.
 - If data is not loading properly from your Uptime Robot account, try resaving the Uptime Robot settings in the Advanced Uptime Monitor Integration.
 </Warning>
+
+### Load Large Better Uptime Monitor Lists
+
+With Advanced Uptime Monitor 5.6 or later, saving the Better Uptime settings loads your Better Stack monitors in batches of five pages. When more pages remain, the Settings tab shows **API token saved. Loading the remaining Better Stack monitors…** and keeps loading on its own. Keep the page open until it finishes.
+
+Your existing monitors, site links, and event history stay in place until the last page loads. The Add-on checks each page before it changes anything, so a malformed response can't remove monitors from your Dashboard.
+
+| Message | What to do |
+|---------|------------|
+| Settings saved successfully. | No action needed. Every page loaded. |
+| The API token was saved, but not all monitors loaded. Save the settings again to load the rest. | Click **Save Settings** again. With the same API token, the reload resumes from the page that failed. With a new token, it starts again from the first page. |
+| The API token was saved, but some Better Stack monitor details exceeded the local storage limits. Shorten those details in Better Stack and save the settings again. | The Add-on skipped the monitors whose name or URL is too long to store. Shorten those names or URLs in your Better Stack account, then click **Save Settings** again. |
 
 ## Abilities API
 

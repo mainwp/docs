@@ -121,7 +121,7 @@ curl -X POST -u 'USERNAME:APPLICATION_PASSWORD' \
   'https://your-dashboard.com/wp-json/wp-abilities/v1/abilities/mainwp/create-site-uptime-monitor-v1/run'
 ```
 
-An existing site/provider mapping returns `mainwp_aum_monitor_exists`. The stored site URL must be no longer than 100 characters. Stored HTTP Basic Authentication credentials are forwarded where supported, except for NodePing. The result reports `stored_http_credentials_forwarded` without exposing those credentials.
+An existing site/provider mapping returns `mainwp_aum_monitor_exists`. The stored site URL must be no longer than 2,048 characters. In Advanced Uptime Monitor 5.5.1 and earlier, the limit was 100 characters. The Add-on uses the site URL as the monitor name, shortened to its first 256 characters when the URL is longer. Stored HTTP Basic Authentication credentials are forwarded where supported, except for NodePing. The result reports `stored_http_credentials_forwarded` without exposing those credentials.
 
 A successful result has `status: created`, a new `local_monitor_id`, `remote_confirmed: true`, and `local_mapping_saved: true`. If provider creation succeeds but the local mapping cannot be saved, synchronize provider inventory before retrying creation.
 
