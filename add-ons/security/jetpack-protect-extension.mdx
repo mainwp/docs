@@ -87,16 +87,16 @@ The Vulnerabilities tab shows the child sites that have the Jetpack Protect plug
 
 ## Read the Check Status
 
-With the Add-on active, your Dashboard shows a count only for sites where Jetpack Protect has finished at least one check. A site without a finished check shows **Not checked yet** instead of a zero, so a clean result always means a finished check found nothing.
+Check the scan status before you interpret a count. After a failed scan, Jetpack Protect can still show findings from an earlier scan.
 
 | What you see | When it appears | What to do |
 | --- | --- | --- |
-| **Not checked yet** | Jetpack Protect hasn't finished a check on the site. It appears in the **Jetpack Protect** column on the **Sites** and Monitoring tables, in the Vulnerabilities tab, and in the Jetpack Protect widgets. The other counts for the site show a grey dash. | Make sure the plugin is installed, active and connected, then sync the site. |
-| A grey dash with the **Jetpack Scan required.** tooltip | The **Files** or **Database** count needs Jetpack Scan, and Jetpack Scan isn't active on the site. | Activate Jetpack Scan on the site to check files and the database. Findings already saved stay visible when Jetpack Scan is off. |
-| **Last scan failed** (red) | Jetpack reported that the site's last scan failed. It replaces the scan date in the Vulnerabilities tab, in the site Overview widget and in the **Jetpack Protect** column on the **Sites** table. Your Dashboard no longer shows the site as clean. Findings saved from the previous scan stay listed, and counts of 0 show a grey dash instead of a green check. | Run a new scan in Jetpack Protect on the site, check that Jetpack is connected (and Jetpack Scan is active if you use it), then sync the site. The warning clears when a later scan finishes. |
-| A number | The latest finished check found that many vulnerabilities. A green check or zero means the check found none. | Click the count to review the findings. |
+| **Not checked yet** | Jetpack Protect has no completed check for the site. | Install, activate, and connect the plugin, then sync the site. |
+| A gray dash with the **Jetpack Scan required.** tooltip | Jetpack Scan is inactive. Saved findings can still appear. | Activate Jetpack Scan to check files and the database. |
+| **Last scan failed** (red) | The last scan failed. A gray dash replaces zero counts. Earlier findings remain visible. | Check the Jetpack connection, run a new scan on the site, then sync the site. |
+| A number | The number of saved findings in that category. | Click the count to review the findings. Check the scan date to see how recent they are. |
 
-When the Vulnerabilities tab, the Overview tab or a widget has no results to show, it says what is missing and offers one action:
+If the **Vulnerabilities** tab, **Overview** tab, or a widget has no results, look for one of these messages. The available actions depend on your permissions.
 
 | Message | What to do |
 | --- | --- |
@@ -106,11 +106,15 @@ When the Vulnerabilities tab, the Overview tab or a widget has no results to sho
 | **No finished checks yet** | Jetpack Protect checks each site once a day. Click **Sync Sites** (or **Sync Site** on a single site) to load the latest results. |
 | **Last scan failed** | Jetpack couldn't finish its last scan of the site. Run a new scan in Jetpack Protect, then click **Sync Site**. |
 | **No Jetpack Protect sites match these tags** | Click **Show All Sites** to clear the tag filter. |
-| **No vulnerabilities found in the latest checks.** | Nothing. The finished checks found no vulnerabilities. |
+| **No vulnerabilities found in the latest checks.** | No action needed for the completed checks. |
 
 ### Fix a vulnerability
 
-Then you can click a vulnerability to reveal more information about it. For supported WordPress core, plugin, and theme vulnerabilities, you can update to the fixed version when one is available. For plugin and theme vulnerabilities, you can also delete the affected item. Deleting requires the **Delete Plugins** or **Delete Themes** Dashboard permission, and the item must be flagged in the site's latest scan. Before it runs, your Dashboard asks you to confirm and names the item and the site, for example "Update `item` on `site`? You can't undo the update from this page." or "Delete `item` from `site`? Its files are removed from the site and can't be recovered." The confirm button reads **Update** or **Delete**. ![Animated screenshot showing how to expand vulnerability details and fix options](/images/add-ons/24b9e3ee052e.gif)
+Click a vulnerability to review the details. If a fix is available for WordPress, a plugin, or a theme, click **Update**. Check the item and site name before you confirm. You can't undo the update from this page.
+
+To remove a plugin or theme flagged in the site's latest scan, click **Delete**. You need the **Delete Plugins** or **Delete Themes** permission. Confirm the item and site name carefully. Deleting the item removes its files from the site.
+
+![Animated screenshot showing how to expand vulnerability details and fix options](/images/add-ons/24b9e3ee052e.gif)
 
 ## Overview tab
 
@@ -120,17 +124,17 @@ This page provides you with additional actions related to the Jetpack Protect pl
 
 The **Bulk Actions** menu can activate, update, hide, unhide, connect, or disconnect Jetpack Protect for multiple child sites at once.
 
-When you disconnect Jetpack, your Dashboard asks you to confirm and names the sites, even when the **Site** column is hidden. For one site the message reads "Disconnect Jetpack on `site`? Jetpack Protect stops checking it until you connect again. Results already saved stay in MainWP." For several sites, the message lists up to 10 site names and adds "and `N` more" for the rest. The confirm button reads **Disconnect**.
+Before you confirm **Disconnect**, check the list of sites. Your Dashboard lists up to 10 site names and the number of additional sites, even if the **Site** column is hidden. Jetpack Protect stops checking those sites until you reconnect them. Your Dashboard keeps the saved results.
 
-Resetting the page layout asks "Reset this page to its original layout? Your results aren't affected."
+Resetting the page layout leaves your scan results in place.
 
 ![Animated screenshot demonstrating bulk actions menu for multiple sites](/images/add-ons/04394bef107f.gif)
 
 ### Check a Refused Activation
 
-When your Dashboard refuses to activate Jetpack Protect on a site, the site row shows a red X and your Dashboard shows the reason in a red message above the sites table, for example "You do not have permission to activate plugins." During a bulk activation, a reason shared by several sites appears once. The message clears when you start activation again.
+If activation fails, look for a red X in the site row and an error above the table. During bulk activation, your Dashboard shows each distinct error once. Starting another activation clears the message.
 
-1. Read the reason in the message above the sites table.
+1. Note which sites have a red X and read the error above the table.
 2. Fix the cause it names on the affected sites. For the permission message, ask an administrator for the Dashboard permission to activate and deactivate plugins.
 3. Select **Activate Jetpack Protect** from the row's ellipsis menu again, or repeat the **Activate Jetpack Protect** bulk action.
 
@@ -142,7 +146,9 @@ To grant access, edit the role in **MainWP > Add-ons > Agency > Team Control** a
 
 ## Jetpack Protect REST API
 
-The integration registers a v1 REST API endpoint at `wp-json/mainwp/v1/jetpack-protect/result`. Each site in the result includes a `last_scan_failed` boolean. If a site's first scan failed, the result returns the site with empty findings (`data`) and a `scan_time` of `"0"` instead of an error. All MainWP REST API calls, including full documentation and examples, are publicly available on [Postman](https://www.postman.com/mainwp/workspace/mainwp/overview). Please refer to our [REST API documentation](/api-reference/rest-api/overview) for more details on enabling REST API and managing API keys.
+The `/wp-json/mainwp/v1/jetpack-protect/result` endpoint returns a `last_scan_failed` boolean for each site in the response. When you request a single site whose first scan failed, the response includes `last_scan_failed: true`, an empty `data` array, and a `scan_time` of `"0"`.
+
+See [REST API setup](/api-reference/rest-api/overview) for help enabling the API and managing keys. Browse the [MainWP Postman workspace](https://www.postman.com/mainwp/workspace/mainwp/overview) for example requests.
 
 ## Database Health Check
 

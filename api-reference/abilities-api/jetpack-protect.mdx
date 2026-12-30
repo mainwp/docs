@@ -265,7 +265,7 @@ Required input is `site_id_or_domain`. This reads stored data and does not conta
 
 ```bash
 curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
-  --data-urlencode 'input_json={"site_id_or_domain":1,"kind":"plugin","limit":25}' \
+  --data-urlencode 'input_json={"site_id_or_domain":1,"kind":"file","limit":25}' \
   'https://your-dashboard.com/wp-json/wp-abilities/v1/abilities/mainwp/list-site-jetpack-protect-findings-v1/run'
 ```
 
@@ -278,9 +278,9 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 The response contains `site_id`, `observed_at`, `findings`, `next_after_finding_ref`, `truncated`, and `revision`. Each finding includes `finding_ref`, `kind`, `title`, `component_name`, and `remediation` (`core_update_available`, `component_update_available`, `component_delete_available`, or `none`). File paths and raw provider details are not returned.
 
-When the stored scan comes from an incomplete check, the response also includes `availability` set to `partial`. This field appears even when a `kind` filter or `after_finding_ref` cursor matches no findings. More threats may exist even when `findings` is empty, so [request a refresh](#request-a-refresh) to read a complete check. Responses from a complete check have no `availability` field.
+An incomplete scan with saved findings returns `"availability": "partial"`. The field remains present even when a `kind` filter or `after_finding_ref` cursor excludes all findings. An empty page in this response does not establish that the site is clean. [Request a refresh](#request-a-refresh) and check the new results. Complete scans omit `availability`.
 
-**Example partial response:**
+**Example partial response**
 
 ```json
 {
