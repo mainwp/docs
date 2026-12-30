@@ -3,7 +3,7 @@ title: Negative Search
 description: >-
   The Negative Search feature lets you search for Plugins or Themes while
   excluding specific keywords from results. Useful for bulk actions when you
-  need to exclude certain items like all WooCommerce-related plugins.
+  need to exclude items with a word like WooCommerce in their names.
 ---
 
 Negative Search inverts the normal search behavior, showing results that do not contain your search term. This helps when you need to perform bulk actions on most items while excluding a specific subset.
@@ -25,14 +25,14 @@ Negative Search inverts the normal search behavior, showing results that do not 
 
 ![Animation showing Negative Search toggle excluding WooCommerce plugins from results](/images/dashboard/sites-themes-511871.gif)
 
-When you enable the **Negative Search** toggle in the search options:
+Use **Exclude plugin** or **Exclude theme** to change how the Dashboard matches names.
 
 | Mode | Behavior |
 |------|----------|
 | Normal search | Shows items matching your keyword |
 | Negative search | Shows items that do not match your keyword |
 
-The feature filters the visible list, making it easy to select and act on the filtered results.
+The Dashboard matches part of a name, regardless of capitalization. Separate keywords with commas to exclude names containing any of them. A plugin that integrates with WooCommerce can still appear if its name omits that word.
 
 ---
 
@@ -45,7 +45,7 @@ Negative Search is available in two locations:
 | Plugins | **Sites > Plugins > Manage Plugins** (`/wp-admin/admin.php?page=PluginsManage`) |
 | Themes | **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`) |
 
-Look for the **Search Options** dropdown, then toggle **Negative Search** before entering your search term.
+The exclusion switch under **Search Options** becomes available when you type a name. Clearing the field turns the switch off.
 
 ---
 
@@ -55,20 +55,20 @@ Look for the **Search Options** dropdown, then toggle **Negative Search** before
 <Step title="Navigate to Manage page">
 Go to **Sites > Plugins > Manage Plugins** (`/wp-admin/admin.php?page=PluginsManage`) or **Sites > Themes > Manage Themes** (`/wp-admin/admin.php?page=ThemesManage`).
 </Step>
-<Step title="Expand search options">
-Click **Search Options** to expand the search panel.
+<Step title="Select sites and status">
+Choose the sites to search. Under **Select Status**, choose **Active**, **Inactive**, or **Active & Inactive**.
 </Step>
-<Step title="Enable Negative Search">
-Toggle on **Negative Search**.
+<Step title="Enter exclusion terms">
+Expand **Search Options** and type the keywords in **Plugin name** or **Theme name**.
 </Step>
-<Step title="Enter exclusion term">
-Type the keyword you want to exclude in the search field.
+<Step title="Enable negative search">
+Turn on **Exclude plugin** or **Exclude theme**.
 </Step>
-<Step title="View filtered results">
-The list now shows only items without your keyword in their names.
+<Step title="Run the search">
+Click **Show Plugins** or **Show Themes**. Review the results for the selected sites and status.
 </Step>
 <Step title="Perform bulk action">
-Select the filtered items and apply your desired bulk action.
+Select the items you want to change, choose an available action from **Bulk actions**, and click **Apply**.
 </Step>
 </Steps>
 
@@ -76,38 +76,35 @@ Select the filtered items and apply your desired bulk action.
 
 ## Common Use Cases
 
-### Exclude WooCommerce Plugins During Updates
+### Exclude Plugins with WooCommerce in Their Names
 
-When updating plugins across your network, you might want to update everything except WooCommerce-related plugins to avoid disrupting active stores.
+To review installed plugins whose names omit WooCommerce, choose **Active & Inactive**, type `WooCommerce`, turn on **Exclude plugin**, and click **Show Plugins**.
 
-1. Enable Negative Search
-2. Search for "WooCommerce"
-3. Select all non-WooCommerce plugins
-4. Apply the Update action
+The filter applies only to Manage Plugins. To install updates, select the plugins separately under **Sites > Updates > Plugins**.
 
 ### Skip Development Plugins During Cleanup
 
-To deactivate all plugins except your development tools:
+To leave plugins with "debug" or "developer" in their names active:
 
-1. Enable Negative Search
-2. Search for "debug" or "developer"
-3. Select all non-development plugins
-4. Apply the Deactivate action
+1. Choose **Active** and enter `debug, developer` in **Plugin name**.
+2. Turn on **Exclude plugin** and click **Show Plugins**.
+3. Review the remaining plugins and select those you want to deactivate.
+4. Choose **Deactivate** and click **Apply**.
 
-### Filter Out Vendor-Specific Themes
+### Exclude Themes by Name During Cleanup
 
-When cleaning up unused themes, exclude your primary theme vendor's products:
+To keep themes with "Starter" in their names:
 
-1. Enable Negative Search
-2. Search for the vendor name (e.g., "Starter")
-3. Select remaining themes for deletion
-4. Apply the Delete action
+1. Choose **Inactive** and enter `Starter` in **Theme name**.
+2. Turn on **Exclude theme** and click **Show Themes**.
+3. Select only unused themes you want to remove. The active theme's parent is protected.
+4. Choose **Delete** and click **Apply**.
 
 ---
 
 ## Self-Check Checklist
 
-- [ ] You can locate the Negative Search toggle
+- [ ] You can enable **Exclude plugin** or **Exclude theme** after typing a name
 - [ ] Enabling Negative Search inverts your search results
 - [ ] You can perform bulk actions on filtered results
 

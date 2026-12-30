@@ -31,7 +31,7 @@ thirdPartyPlugin: Sucuri
   data-pricing-tier="free"
   data-bundle="Essentials"
   data-addon-type="integration"
-  data-version="5.0.5"
+  data-version="5.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-sucuri-extension/"
   data-integrates-with="Sucuri"
@@ -129,7 +129,7 @@ With the Add-on active, the **Status** column shows the malware check and the **
 | **Not scanned** (grey) | Sites table only. The site has never been scanned. | Click **Scan Now**. |
 | **No report** (grey) | Sites table only. The site has a **Last Scan** date, but the report for that scan was deleted or never saved. | Click **Scan Now** to create a new report. |
 
-When a scan can't connect to the Sucuri scanner, or the scanner replies with an error, your Dashboard saves a failed report with the same time as **Last Scan**. Failed reports count toward **Total Reports**. Click **Show** on a failed report to see the error message with a **System Error** label.
+When a scan can't connect to the Sucuri scanner, or the scanner replies with an error, your Dashboard saves a failed report with the same time as **Last Scan**. Failed reports count toward **Total Reports**. Click **Show** on a failed report to see the error message with a **System Error** label. The report window shows links and scripts found during a scan as plain text, so you can't open or run them from the report.
 
 Scan Now, client reports and the `wp mainwp-sucuri scan` WP-CLI command use the same result. A clean scan reads Status **Verified Clear** and Webtrust **Trusted**. A scan with findings lists **Site Blacklisted**, **Site With Warnings** or **Site With Recommendations** in Status, and **Site Blacklisted** in Webtrust. A failed scan reads **Scan failed** for both. When a WP-CLI scan fails, the command saves the failed report, prints its `Status:` and `Webtrust:` lines, and then exits with an error that gives the reason, for example "The scan did not return a readable report." followed by the HTTP status code when one is available.
 
