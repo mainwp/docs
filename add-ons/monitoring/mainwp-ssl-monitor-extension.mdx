@@ -12,6 +12,7 @@ addonType: extension
 
 - Checking SSL certificate status for HTTPS child sites
 - Viewing detailed certificate information
+- Checking sites for P-256 certificate authorities before Chrome's March 15, 2027 change
 - Scheduling automated SSL checks
 - Overwriting general settings for individual sites
 - Reading certificate status through MainWP Abilities
@@ -26,7 +27,7 @@ addonType: extension
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="extension"
-  data-version="5.3"
+  data-version="5.6"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-ssl-monitor-extension/"
   data-owned-by="Jestart LLC"
@@ -55,7 +56,7 @@ The extension also provides all the detailed information about the SSL certifica
 
 ## Browse Certificate Status
 
-On **MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard**, search by site name or URL, sort supported column headings, and use the page and page-size controls to browse your sites. Results load as you change the table controls; wait for the loading indicator to finish before selecting rows or starting a check.
+On **Sites > Monitoring > SSL Monitor > Dashboard**, search by site name or URL, sort supported column headings, and use the page and page-size controls to browse your sites. Results load as you change the table controls; wait for the loading indicator to finish before selecting rows or starting a check.
 
 The **SSL Monitor** widget on the main **Overview** page also supports search, sorting, and paging. Click **SSL Monitor Dashboard** in its footer to open the full table. An individual site's **Overview** widget shows its saved certificate details and links to that site's SSL Monitor page.
 
@@ -86,7 +87,7 @@ Once the installation process is complete, click the **Activate Add-ons** button
 ### For all Sites
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard page.">
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Dashboard page.">
 </Step>
 <Step title="Click the Check SSL Certificate on All Sites button in the top right">
 </Step>
@@ -98,7 +99,7 @@ Once the installation process is complete, click the **Activate Add-ons** button
 ### For individual Sites
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard page.">
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Dashboard page.">
 </Step>
 <Step title="Locate the desired site in the table.">
 </Step>
@@ -112,7 +113,7 @@ Once the installation process is complete, click the **Activate Add-ons** button
 ## View Detailed Certificate Information
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Dashboard page.">
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Dashboard page.">
 </Step>
 <Step title="Locate the desired site in the table">
 </Step>
@@ -123,15 +124,69 @@ Once the installation process is complete, click the **Activate Add-ons** button
 
 ![Animated screenshot showing SSL Certificate Info action and detailed certificate view](/images/add-ons/0906be47c99b.gif)
 
+## Check Sites for P-256 Certificate Authorities
+
+Starting March 15, 2027, [Chrome plans to block connections](https://groups.google.com/a/ccadb.org/g/public/c/E4M_IG6VT_o) if a certificate chain leads to a root in the Chrome Root Store and a root or intermediate certificate authority (CA) uses an ECDSA P-256 key. A P-256 key on the site's own certificate alone does not trigger the block.
+
+SSL Monitor 5.6 and later checks the chain your MainWP Dashboard receives during each SSL certificate check. Review the **P-256 check** column to see which sites need attention.
+
+Sites checked before you installed SSL Monitor 5.6 show **Not checked** until you run another check.
+
+1. Go to **Sites > Monitoring > SSL Monitor > Dashboard** and click **Check SSL Certificate on All Sites**.
+2. Use the **P-256 check** filter to review **Action Required** first, then **Warning** and **Unknown**. You can also sort the column by urgency.
+3. Click a result to see the site's certificate details and guidance.
+
+If you see the Chrome notice in your Dashboard, click **Review all sites in SSL Monitor** to open the table sorted by urgency. The **SSL Monitor** widget on **Overview** also includes a sortable **P-256 check** column.
+
+<Note>
+SSL Monitor checks the chain your Dashboard receives. Browsers and other CDN endpoints can receive a different chain, so a result does not confirm what every visitor sees.
+</Note>
+
+### Read the P-256 Check Result
+
+| Result | What SSL Monitor found | What to do |
+| --- | --- | --- |
+| **Action Required** | A certificate authority in the chain uses a P-256 key, and the site certificate expires on or after March 15, 2027. | Ask your host or CDN to replace the chain before March 15, 2027, then check the site again. After that date, ask them to replace it immediately. |
+| **Warning** | A certificate authority in the chain uses a P-256 key, and the site certificate expires before March 15, 2027. | Ask your host or CDN to confirm the renewal will use a chain without P-256 certificate authorities. Check the site again after renewal. |
+| **Advisory** | Only the site's own key uses P-256. | No action is required for the Chrome change. |
+| **No issues detected** | No P-256 keys in the site certificate or the certificate paths SSL Monitor could check. | No action is required. |
+| **Unknown** | The check could not complete, or one certificate path uses a P-256 certificate authority and another does not. | Check the site again. If the result stays **Unknown**, ask your host or CDN to confirm which chains visitors receive. |
+| **Not checked** | No current P-256 result for the site. | Run **Check SSL Certificate** for the site. |
+
+If the certificate SSL Monitor checked has since expired, run **Check SSL Certificate** again to see the current chain.
+
+### Contact Your Host About an Affected Chain
+
+For **Action Required**, **Warning**, and **Unknown** results, the site's SSL certificate details page includes an email draft for your host or CDN. The Add-on never sends it for you.
+
+1. Open the site's SSL certificate details from its **P-256 check** result, or with the **SSL Certificate Info** action.
+2. Expand **Review the email for your host** to read the draft.
+3. Click **Copy email for your host**, then paste the draft into your email app.
+
+## Get Email Alerts for P-256 Certificate Authorities
+
+**P-256 CA alerts** are off by default. When you turn them on, SSL Monitor emails your SSL Monitor notification recipients once when a site's result becomes **Warning** or **Action Required**. It emails again if a **Warning** becomes **Action Required**, or if a resolved finding returns. Alerts apply only to sites with automated checks enabled. Expiration reminders are sent separately and are unchanged.
+
+1. Go to the **Sites > Monitoring > SSL Monitor > Settings** page.
+2. Turn on **P-256 CA alerts**.
+3. Click **Save Settings**.
+
+The subject includes the result and hostname. To customize the email, copy `mainwp-ssl-monitor-ca-notification-email.php` from the Add-on's `templates/emails/` folder to `wp-content/uploads/mainwp/templates/emails/` on your Dashboard site. Edit the copy.
+
+To test an alert, open the certificate details for a site with a **Warning** or **Action Required** result. Expand **Send a test notification** and click **Send test notification**.
+
+You need permission to manage WordPress options and access SSL Monitor. The test goes to your account email and leaves scheduled alerts and their recipients unchanged. Wait one minute between tests.
+
 ## Adjust the SSL Monitor Settings
 
 ![Screenshot of SSL Monitor settings page with notification threshold and automated check options](/images/add-ons/ssl-monitor-settings.png)
 
 <Steps>
-<Step title="Go to the MainWP > Add-ons > Monitoring > SSL Monitor > Settings page.">
-Go to the **MainWP > Add-ons > Monitoring > SSL Monitor > Settings** page.
+<Step title="Go to the Sites > Monitoring > SSL Monitor > Settings page.">
+Go to the **Sites > Monitoring > SSL Monitor > Settings** page.
     1.  **Notifications threshold (days):** you will be notified by email if an SSL Certificate for any monitored site reaches the threshold you define here.
     2.  **Automated Checks:** you can enable automatic SSL certificate checks and set the frequency for those checks
+    3.  [**P-256 CA alerts**](#get-email-alerts-for-p-256-certificate-authorities) send email when an automatic check finds a **Warning** or **Action Required** result.
 </Step>
 <Step title="After you've adjusted the settings, click the Save Settings button">
 </Step>
