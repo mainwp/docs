@@ -90,9 +90,12 @@ Alternatively, you can use the **Bulk actions** menu to check selected sites, or
 
 When a **Check Domain** lookup succeeds, the row shows **domain lookup completed successfully** and the page reloads after 3 seconds. In Domain Monitor 5.5.1 and later, when the lookup fails, the page does not reload. Domain Monitor restores the row with its **Actions** menu and shows the error message in red under the site name, or in the first visible column if the Site column is hidden. If the lookup returns no error details, the message reads **Domain lookup failed. Please try again.** The message stays in the row when you move between table pages, so you can review it and run **Check Domain** again.
 
-In Domain Monitor 5.7 and later, when both lookups fail, the error message names each one, for example **RDAP: No usable response. WHOIS: The fallback lookup failed.** If the RDAP service limits requests and asks Domain Monitor to wait, the message ends with **Retry after X seconds.**
+If both lookups fail, Domain Monitor 5.7 and later shows a separate reason for **RDAP** and **WHOIS**. If the registry asks you to wait, the message includes the number of seconds before you can retry.
 
-**Check All Sites Domains** and **Bulk actions** check domains one at a time, at least 1.1 seconds apart, so registry services are less likely to reject the requests. When the RDAP service asks Domain Monitor to wait 60 seconds or less, the row shows **Rate limited. Waiting to retry.** and the Add-on retries that domain once after the wait. Domains in manual mode are skipped and show **Skipped. Domain information is maintained manually.**
+**Check All Sites Domains** and **Bulk actions > Check Domain** check one domain at a time, at least 1.1 seconds apart.
+
+- **Rate limited. Waiting to retry.** If the registry requests a delay of 60 seconds or less, Domain Monitor waits and retries that domain once.
+- **Skipped. Domain information is maintained manually.** Edit the domain information manually or switch to automatic lookups.
 
 ### Monitor Domains Not Connected to a Child Site
 
@@ -214,7 +217,9 @@ If your domain is not on the list of supported TLDs, you can add information man
 - **Automatically check domains** - If you want the add-on to automatically run checks, enable this feature.
 - **Automated domain checks frequency** - If automated checks are enabled, here you can set how often you want them to run.
 
-Expiration notifications require a successful latest check and a valid expiration date. If the latest automatic lookup fails, Domain Monitor does not send an expiration alert based on previously saved data. Eligible failed lookups are normally retried after one hour, subject to your Dashboard's background job processing. In Domain Monitor 5.7 and later, if the RDAP service asks for a longer wait, the retry is scheduled after that wait instead. Automatic checks also space their lookups at least 1.1 seconds apart.
+Domain Monitor sends expiration notifications only when the latest check succeeded and returned a valid expiration date. After a failed lookup, it skips the alert even if it has an older date on file.
+
+Automatic checks run at least 1.1 seconds apart. By default, your Dashboard schedules eligible failed lookups for another attempt after one hour. If the registry requests a longer delay, Domain Monitor waits at least that long. The actual retry time depends on when your Dashboard runs its background jobs.
 
 ### Individual Site Settings
 
@@ -284,17 +289,17 @@ See [Domain Monitor Abilities](/api-reference/abilities-api/domain-monitor) for 
 
 ### Read the Domain Status in Reports
 
-With Domain Monitor 5.7 or later, Pro Reports no longer presents saved domain data as current when it may be stale. The `[domain.monitor.status]` token shows one of these values:
+Use `[domain.monitor.status]` in a Pro Reports template to check whether the expiration date is current. Domain Monitor 5.7 and later returns the following values.
 
 | Status | When it appears | What to do |
 | --- | --- | --- |
-| **Valid** | The latest check succeeded and the domain has not expired. | Nothing. |
+| **Valid** | The expiration date is current and the domain has not expired. | No action needed. |
 | **Expired** | The latest check succeeded and the expiration date has passed. | Renew the domain with its registrar. |
-| **Unverified** | The latest lookup failed, so the saved expiration date could not be confirmed. | Run **Check Domain** for the site, or [enter the domain info manually](#enter-domain-info-manually) if lookups keep failing. |
-| **Overdue** | The last check is older than the site's check frequency. Domains in manual mode never show this status. | Make sure [automated checks](#schedule-automated-checks) are enabled and your Dashboard's scheduled jobs are running, or run **Check Domain**. |
+| **Unverified** | The latest lookup failed and a previously saved expiration date is available. | Run **Check Domain** for the site, or [enter the domain info manually](#enter-domain-info-manually) if lookups keep failing. |
+| **Overdue** | The last successful check is older than the site's check interval. This status applies only to automatic lookups with a saved expiration date. | Make sure [automated checks](#schedule-automated-checks) are enabled and your Dashboard's scheduled jobs are running, or run **Check Domain**. |
 | **N/A** | The domain has not been checked yet or has no expiration date. | Run **Check Domain** for the site. |
 
-When the status is **Unverified**, **Overdue**, or **N/A**, the `[domain.monitor.expiry.date]` and `[domain.monitor.expires]` tokens show **N/A** instead of the saved date and day count. The `[domain.monitor.last.check]` token still shows when the last check ran.
+When the status is **Unverified**, **Overdue**, or **N/A**, the `[domain.monitor.expiry.date]` and `[domain.monitor.expires]` tokens show **N/A** instead of the saved date and day count. The `[domain.monitor.last.check]` token shows when the last check ran, if one is available.
 
 ---
 
