@@ -169,11 +169,30 @@ Once the popup screen opens:
 </Step>
 <Step title="Click the Delete button in the corresponding row">
 </Step>
+<Step title="Confirm the deletion">
+The confirmation names the monitor and its address, and says that the monitor is deleted from your provider account (for example, your UptimeRobot account). The deletion can't be undone. Click **Delete monitor** to continue.
+</Step>
 </Steps>
+
+With Site24x7, NodePing, or Better Uptime, the Add-on keeps the monitor row and its history in your Dashboard until the provider confirms the delete:
+
+| Message | What to do |
+|---------|------------|
+| *Monitor name*: *provider reason* | The provider refused the delete, and the row stays in the list. Fix the cause the provider names, then delete the monitor again. |
+| The provider did not confirm the delete. The monitor may still be running. | Check the monitor in your provider account. If it still exists, delete it again. |
 
 <Frame>
   <img src="/images/add-ons/uptime-monitor-delete-button.png" alt="Delete monitor button" />
 </Frame>
+
+### Delete Several Monitors
+
+1. On the Monitors tab, select the checkboxes of the monitors you want to delete.
+2. Select **Delete** in the **Bulk Actions** menu and click **Apply**.
+3. Check the monitors listed in the confirmation. It names up to five monitors, followed by "and N more" when you selected more.
+4. Click **Delete monitors**.
+
+If you click **Apply** without selecting a monitor, the Monitors tab shows **Select at least one monitor to apply a bulk action.** After the deletions finish, the Add-on reports how many monitors were deleted and how many failed. When every monitor is deleted, or you use Uptime Robot, it then reloads the page. When Site24x7, NodePing, or Better Uptime refuses one or more deletes, it shows **N monitors deleted, N failed.** with each refused monitor's reason and does not reload. The refused monitors stay in the table so you can retry them.
 
 ## Create Monitors for All Child Sites
 
@@ -187,6 +206,8 @@ To automatically create monitors for all child sites that don't have correspondi
 <Step title="Go to the Monitors tab">
 </Step>
 <Step title="Click the Create Monitors for All Sites button">
+</Step>
+<Step title="Confirm that you want to create one monitor in your provider for each site without a monitor">
 </Step>
 <Step title="The integration will create monitors for child sites without existing monitors">
 </Step>
@@ -272,7 +293,7 @@ The integration validates the API key when you click **Save Settings**. If Uptim
 The integration connects to the Uptime Robot REST API v3 and detects the permission level of your API key:
 
 - A key with **write access** allows all monitor actions from your MainWP Dashboard.
-- A **read-only** key lets you view monitors and uptime statistics only. The Settings tab shows a **Connected — read-only** notice, and the Create New Monitor, Edit, Delete, Start/Pause, and bulk action controls are disabled.
+- A **read-only** key lets you view monitors and uptime statistics only. The Settings tab shows a **Connected — read-only** notice. The Create New Monitor, Create Monitors for All Sites, and bulk action controls are hidden, and the Edit, Delete, and Start/Pause controls are disabled. Where a site has no monitor, the Add-on shows **Your UptimeRobot API key is read-only. You need a key with write access to create monitors.**
 - If Uptime Robot rejects the key entirely, the Settings tab shows **Authentication failed — the API key must be replaced**. Create a new API key in your Uptime Robot account and save it in the Settings tab.
 
 ### Uptime ratio refresh
@@ -294,6 +315,44 @@ The Settings tab also supports:
 - **Site24x7** - Select the data center, enter the Client ID and Client Secret, then complete the Administrator, Reports, and Operations authorization steps.
 - **NodePing** - Enter the NodePing API Token.
 - **Better Uptime** - Enter the Better Uptime API Key.
+
+### Switch Uptime Providers
+
+When you select Uptime Robot, NodePing, or Better Uptime and enter its key or token, your Dashboard switches to that provider only after the provider accepts the key and the Add-on saves it. If the check fails, the Settings tab shows the reason and keeps your current provider selected, for example **NodePing rejected the API token. Check that the token is valid. UptimeRobot is still your uptime provider.** Site24x7 is selected as soon as you save, because you authorize it in separate steps.
+
+| Message | What to do |
+|---------|------------|
+| Invalid or expired UptimeRobot API key. | Create a new API key in your Uptime Robot account and save it. |
+| The UptimeRobot API key does not have sufficient permissions. | Create the main API key in your Uptime Robot account and save it. |
+| UptimeRobot is temporarily rate-limiting requests. Please try again later. | Wait for the rate limit to expire, then save again. |
+| UptimeRobot validation is temporarily unavailable. Please try again later. | Uptime Robot could not be reached. Save again later. |
+| Could not check the API key with UptimeRobot. Please try again. | Save again. If it keeps failing, re-create the API key. |
+| NodePing rejected the API token. Check that the token is valid. | Copy the API token from your NodePing account again and save it. |
+| Could not check the API token with NodePing. Please try again. | NodePing could not be reached. Save again later. |
+| Better Uptime rejected the API token. Check that the token is valid. | Copy the REST API token again, as described in [How to get a Better Uptime API token](#how-to-get-a-better-uptime-api-token). |
+| The API token does not have permission to read monitors in Better Uptime. | Use a token that can read monitors. Monitor Specific API Keys are not supported. |
+| Could not check the API token with Better Uptime. Please try again. | Better Uptime could not be reached. Save again later. |
+
+### Read the Empty Monitor and Event Messages
+
+When there is nothing to show, the Monitors tab and the Advanced Uptime Monitor widget on a site's Overview page say what is missing and offer one action:
+
+| Message | What to do |
+|---------|------------|
+| *Provider* is not connected. | Click **Settings** and connect your provider to load or create monitors. |
+| No monitors yet. | Click **Create New Monitor**, or click **Create Monitors for All Sites** in the monitor toolbar. |
+| This site has no monitor. | Click **Create New Monitor** in the site widget. The Monitors tab opens with the create form. |
+| No monitors match your search. | Change your search terms. |
+| No events recorded yet. | No action needed. Events appear after your provider records them. |
+| Statistics data could not be found or empty. Please, try again later. | Your provider did not return data. Reload the monitors later. |
+| You do not have permission to manage uptime monitors. | Ask a Dashboard administrator for access to the Add-on. |
+
+With NodePing or Site24x7, opening the Monitors tab first reloads the provider's monitor list. The Add-on then removes only the monitors the provider no longer lists, with their settings and event history, and a yellow notice names the removed monitors. A check you deleted and created again for the same address in your provider account keeps its row, site link, settings and history. If the reload fails, the Add-on removes nothing and shows a red message:
+
+| Message | What to do |
+|---------|------------|
+| Unable to load NodePing monitor data. Please, try again later. | Reload the Monitors tab later. |
+| Unable to load Site24x7 monitor data. Please, try again later. | Reload the Monitors tab later. If Site24x7 returns its own error instead, fix the cause it names. |
 
 ### Credential save errors
 
@@ -377,6 +436,9 @@ Notes on how this works:
 
 - Each monitor is automatically associated with the matching child site based on its URL. Monitors created before this association existed are migrated automatically the first time they are viewed or updated.
 - Monitors that cannot be matched to a child site (for example, IP-based or standalone endpoints) remain visible to all users so that they are not accidentally hidden.
+- Monitor actions follow the same site access. A restricted role can edit a monitor (NodePing, Site24x7, and Uptime Robot), open the Uptime Robot edit form, delete an Uptime Robot monitor from the Monitors tab, and show an Uptime Robot monitor on the Dashboard only for monitors on its allowed child sites. For any other monitor, the Add-on saves nothing and does not contact the provider. Edit saves show **Monitor could not be loaded. Please refresh and try again.**, and the other actions show **The monitor could not be found.** Administrators, roles with access to the site, and monitors not linked to a child site work as before.
+- When a restricted role reloads monitor data from Uptime Robot, Site24x7, NodePing, or Better Uptime, the Add-on matches each provider monitor to its existing row by provider monitor ID, even when that row's site is hidden from the role. The reload no longer adds a copy of the monitor. Matching by address, the monitor list, and monitor actions still follow the role's site access. When you update the Add-on, it removes the copies that earlier reloads added. For each provider monitor, it keeps the oldest row linked to a site and removes the other copies and their cached history from your Dashboard only, leaving the monitor in your provider account unchanged.
+- When you reload monitor data, two monitors on the same address keep separate rows in your Dashboard instead of being merged. A monitor that you deleted and created again at the same address in your provider account updates its existing row and keeps its site link and history. Better Uptime reloads read every page of monitors, and the Add-on removes monitors missing from Better Uptime only after the last page is saved. If you save the Better Uptime settings and not every page loads, the Settings tab shows **The API token was saved, but not all monitors loaded. Save the settings again to load the rest.** Click **Save Settings** again to resume the reload. When it finishes, the Settings tab shows **Settings saved successfully.**
 - Scheduled uptime checks, WP-CLI commands, and the MainWP REST API are unaffected and continue to process every monitor regardless of the current user's role.
 
 No additional configuration is required. Assign **Allowed Child Sites** to each role in Team Control as described in the [Define Role Permissions](/add-ons/agency/team-control-extension#define-role-permissions) section, and the uptime monitor list will honor those permissions automatically.
