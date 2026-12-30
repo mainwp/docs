@@ -120,6 +120,28 @@ From the **MainWP > Add-ons > MainWP Buddy > Overview page****,** you can moni
 
 From the **MainWP > Add-ons > BackupBuddy > Overview page****,** you can **hide/unhide** the BackupBuddy plugin on your child sites, and quickly **access** the plugin settings on a child site or the WP Admin section. Actions are provided in the actions menu. If you know that you have the plugin installed on a child site, but the child site doesn't appear in the list, try to re-sync your sites.
 
+### Show the Add-on on a Child Site
+
+Your Dashboard shows the Buddy tab, the Solid Backups links in the site actions, and the site's Overview widget only on child sites where the last sync found Solid Backups active. If a site is missing them:
+
+1. Install and activate Solid Backups on the child site.
+2. Sync your Dashboard.
+3. Open the site again.
+
+### Fix an Empty Solid Backups Page
+
+When the add-on has no backup data to show, the page displays a message and a button for the next step.
+
+| Message | What to do |
+| --- | --- |
+| Solid Backups isn't installed on any child site. It's a paid plugin, so upload its ZIP file. | Click **Upload Plugin** to open the **Upload .zip file** tab of the plugin install page, then upload the Solid Backups ZIP file. |
+| Solid Backups is installed but inactive on every child site. | Click **Manage Plugins** and activate Solid Backups on your child sites. |
+| Solid Backups is active. Sync sites to load their backup data. | Click **Sync Sites**. |
+| Every site with Solid Backups is disconnected. Reconnect them to load their backups. | Click **Manage Sites** and reconnect the sites. |
+| This site is disconnected. Reconnect it to load its backup data. | Click **Reconnect**. |
+
+The **Upload Plugin** and **Manage Plugins** buttons appear only if your Dashboard user can install or activate plugins.
+
 ## Manage BackupBuddy Settings
 
 The MainWP Buddy Extension allows you to manage BackupBuddy plugin settings. It provides you the ability to manage the following settings:
@@ -202,6 +224,19 @@ The add-on allows you to manage Remote Storage options, including:
 -   sFTP
 
 **Note**: Due to security reasons imposed by the providers of remote storage options, some of them may need to be authenticated on the child site itself. After that initial authentication, the rest of the setup can be performed via your MainWP Dashboard.
+
+Pop-up screens such as the destination picker, backup file browser, and logs open only for users with access to the Add-on and to that site. Team Control users who were granted the Add-on can use them on the sites they can access. Other users see **Access Denied**.
+
+### Confirm Deletions and Disconnects
+
+Your Dashboard asks you to confirm before it deletes or disconnects anything. The confirmation lists the affected site names.
+
+| Action | What is kept |
+| --- | --- |
+| Delete a remote destination | Your Dashboard removes the destination settings and removes the destination from any schedules that use it. Backups already stored at the destination are kept. |
+| Delete selected schedules | Scheduled backups stop running. Existing backup files are kept. |
+| Delete selected backups | Nothing. The selected backup files are deleted from that location, and this can't be undone. |
+| Disconnect from Stash Live | Stash Live stops taking snapshots for the site. Existing snapshots are kept. |
 
 ## Backup Your Child Sites With BackupBuddy
 
@@ -341,6 +376,30 @@ When editing a schedule created for a Single Site, Site selection is not availab
 -   If you unselect a child site, the schedule will be deleted from it
 -   If you select a new site, the schedule will be added to the site
 
+### Confirm Site Changes to a General Schedule
+
+When you click **Save Schedule** on a general schedule, your Dashboard first checks which sites have the schedule and shows **Checking sites: X of Y**. It then asks you to confirm the changes in a **Save changes to “Schedule name”?** dialog.
+
+| List in the dialog | What to do |
+| --- | --- |
+| **Sites that will lose this schedule (n)** | Check that you want to remove the schedule from these sites. Scheduled backups stop on them, and existing backup files are kept. |
+| **Couldn’t check (n)** | Nothing. These sites keep their schedules. To remove the schedule from them, save again once your Dashboard can reach them. |
+| **Sites that have this schedule now (n)** | Nothing. These sites already have the schedule. |
+
+The confirm button is **Save and Remove** when any site loses the schedule, and **Save Schedule** otherwise.
+
+Your Dashboard removes the schedule only after every chosen site saved the edited schedule. If any chosen site fails to save it, the sites marked for removal show **Kept, because the schedule couldn’t be saved on every chosen site.** and keep the schedule.
+
+When a Team Control user without the administrator role edits a general schedule, sites and tags they can't access stay on the schedule, and your Dashboard doesn't remove the schedule from them. The confirmation dialog and the **Sites with Override general settings enabled were skipped.** notice include only the sites that user can access.
+
+If your selection has no site that can receive the schedule, your Dashboard saves nothing and shows one of these messages:
+
+| Message | What to do |
+| --- | --- |
+| Nothing was saved. The selected sites have Override general settings turned on. | Choose sites that use the general settings, or edit the schedule on each site from its Buddy page. |
+| None of the selected sites has Solid Backups active. | Activate Solid Backups on the sites and sync your Dashboard. |
+| None of the selected sites uses general scheduling. | Choose at least one site that uses the general settings. |
+
 ## Run BackupBuddy Schedules
 
 <Steps>
@@ -356,6 +415,13 @@ When editing a schedule created for a Single Site, Site selection is not availab
 </Step>
 </Steps>
 
+
+## Choose the Sites for Backups, Schedules, and Profiles
+
+When you create a backup, save a schedule, or save a profile from the Buddy page, the Add-on sends it only to the sites and tags you chose.
+
+- Sites with **Override general settings** turned on are skipped, and your Dashboard shows **Sites with Override general settings enabled were skipped.**
+- If none of the chosen sites has Solid Backups active, your Dashboard sends nothing and shows **None of the selected sites has Solid Backups active.** with a **Return to Backup** or **Return to Schedules** button. Running a schedule works the same way.
 
 ## Manage BackupBuddy Backup Files
 
