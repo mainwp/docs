@@ -77,13 +77,18 @@ You pick the policy on the consent screen, or when you [create a connection toke
 
 ### Standard
 
-The default. Tools use the tiers in the table above. The consent screen describes it as "Risky changes need your confirmation in the app or your approval on this Dashboard."
+The default. Tools use the tiers in the table above. The consent screen describes it as "Ordinary changes run right away. Some are confirmed with you in the app, and the riskiest wait for your approval on this Dashboard."
+
+For staff without full access, the consent screen adds that Agent Bridge changes follow their Team Control role and some wait for an administrator's approval.
 
 ### Strict
 
-Every write and confirm tool moves to the **Dashboard** tier. Read tools still run directly. The consent screen describes it as "Every change needs your approval on this Dashboard."
+Every write and confirm tool moves to the **Dashboard** tier. Read tools still run directly.
 
-Use Strict when you want to see every change on the Dashboard before it runs, for example on a connection from an app you're still evaluating.
+- **Administrators** see "Every change waits for your approval on this Dashboard, except changes an add-on's own approval settings let run, such as Agent Bridge rules."
+- **Staff without full access** see "Every change waits for your approval on this Dashboard, except Agent Bridge changes. Those follow your Team Control role, and some wait for an administrator's approval."
+
+Use Strict when you want Dashboard approval before changes run, for example on a connection from an app you're still evaluating. If you're a staff member without full access, your Team Control role still determines which Agent Bridge changes need an administrator's approval.
 
 ### Hands-off
 
@@ -102,7 +107,7 @@ The first three could send a site's keys to another address or run code on the D
 Hands-off is offered only to users without Team Control limits. If the user gains limits later, the connection behaves as Standard until its policy is changed.
 
 <Warning>
-Hands-off gives up the one check that proves a person approved. The consent screen says: "Changes that would need your approval on this Dashboard only need a confirmation in the app. MainWP can no longer check that a person approved them, and instructions hidden in site content could lead the app to make them." A post, comment or plugin description on a child site could contain such instructions.
+Hands-off gives up the one check that proves a person approved. The consent screen says "Changes that would wait for your approval on this Dashboard are confirmed with you in the chat instead. Adding sites, restoring or deleting backups or backup tasks, changing backup retention, changing a site's URL or SSL settings, and replacing the custom dashboard snippet still wait for your approval here. Changes an add-on's own approval settings hold, such as Agent Bridge rules, also wait for your approval on this Dashboard. MainWP can't tell whether a person approved in the chat, and instructions hidden in a site's content could get the app to make changes." A post, comment or plugin description on a child site could contain such instructions.
 </Warning>
 
 ## Change a connection's policy
