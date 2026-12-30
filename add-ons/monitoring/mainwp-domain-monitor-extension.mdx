@@ -18,7 +18,7 @@ addonType: "integration"
 
 ---
 
-<div id="addon-data" style={{display: 'none'}} data-title="Domain Monitor" data-purchase-url="https://mainwp.com/extension/domain-monitor/" data-pricing-tier="pro" data-bundle="MainWP Pro" data-addon-type="integration" data-version="5.5.1" data-developer="MainWP" data-changelog-url="https://mainwp.com/changelog/mainwp-domain-monitor-extension/" data-owned-by="Jestart LLC" data-privacy-url="https://mainwp.com/mainwp-plugin-privacy-policy/" />
+<div id="addon-data" style={{display: 'none'}} data-title="Domain Monitor" data-purchase-url="https://mainwp.com/extension/domain-monitor/" data-pricing-tier="pro" data-bundle="MainWP Pro" data-addon-type="integration" data-version="5.7" data-developer="MainWP" data-changelog-url="https://mainwp.com/changelog/mainwp-domain-monitor-extension/" data-owned-by="Jestart LLC" data-privacy-url="https://mainwp.com/mainwp-plugin-privacy-policy/" />
 
 <iframe className="w-full aspect-video rounded-xl" src="https://www.youtube.com/embed/QMziJ1BxEcE" title="Domain Monitor - Video Tutorial" frameBorder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowFullScreen />
 
@@ -77,7 +77,7 @@ To retrieve domain information immediately, use one of the manual check actions 
 ### Run Manual Checks
 
 <Steps>
-  <Step title="Go to Add-ons > Monitoring > Domain Monitor > Dashboard">
+  <Step title="Go to Sites > Monitoring > Domain Monitor > Dashboard">
   </Step>
   <Step title="Locate the Check All Sites Domains button">
     ![Locate the Check All Sites Domains button](/images/add-ons/4bff4539063a.png)
@@ -90,6 +90,13 @@ Alternatively, you can use the **Bulk actions** menu to check selected sites, or
 
 When a **Check Domain** lookup succeeds, the row shows **domain lookup completed successfully** and the page reloads after 3 seconds. In Domain Monitor 5.5.1 and later, when the lookup fails, the page does not reload. Domain Monitor restores the row with its **Actions** menu and shows the error message in red under the site name, or in the first visible column if the Site column is hidden. If the lookup returns no error details, the message reads **Domain lookup failed. Please try again.** The message stays in the row when you move between table pages, so you can review it and run **Check Domain** again.
 
+If both lookups fail, Domain Monitor 5.7 and later shows a separate reason for **RDAP** and **WHOIS**. If the registry asks you to wait, the message includes the number of seconds before you can retry.
+
+**Check All Sites Domains** and **Bulk actions > Check Domain** check one domain at a time, at least 1.1 seconds apart.
+
+- **Rate limited. Waiting to retry.** If the registry requests a delay of 60 seconds or less, Domain Monitor waits and retries that domain once.
+- **Skipped. Domain information is maintained manually.** Edit the domain information manually or switch to automatic lookups.
+
 ### Monitor Domains Not Connected to a Child Site
 
 Domain Monitor 5.5 and later can monitor domains that are not MainWP child sites, such as non-WordPress sites or parked domains. These domains appear in the same Domain Monitor table as your child sites.
@@ -99,7 +106,7 @@ Domain Monitor 5.5 and later can monitor domains that are not MainWP child sites
 </Note>
 
 <Steps>
-  <Step title="Go to Add-ons > Monitoring > Domain Monitor > Dashboard">
+  <Step title="Go to Sites > Monitoring > Domain Monitor > Dashboard">
   </Step>
   <Step title="Click the Add Domain Monitor button">
     The button is next to **Check All Sites Domains**. It opens the **Add Domain Monitor** modal.
@@ -159,7 +166,7 @@ Domain Monitor adds widgets to your MainWP Dashboard Overview pages:
 If your domain is not on the list of supported TLDs, you can add information manually by following the steps below. <img src="/images/add-ons/domain-monitor-widget.png" alt="Screenshot showing Manual Domain information entry toggle in settings" />
 
 <Steps>
-  <Step title="Go to Add-ons > Monitoring > Domain Monitor > Dashboard">
+  <Step title="Go to Sites > Monitoring > Domain Monitor > Dashboard">
   </Step>
   <Step title="Choose Domain Info from the site's Actions menu">
   </Step>
@@ -177,7 +184,7 @@ If your domain is not on the list of supported TLDs, you can add information man
 ## See Domain Info
 
 <Steps>
-  <Step title="Go to Add-ons > Monitoring > Domain Monitor > Dashboard">
+  <Step title="Go to Sites > Monitoring > Domain Monitor > Dashboard">
   </Step>
   <Step title="Locate the site or domain and choose Domain Info from the Actions menu">
     Locate the site/domain you want to check in the list and use the **Domain Info** action from the **Actions** menu.
@@ -191,7 +198,7 @@ If your domain is not on the list of supported TLDs, you can add information man
 ## Schedule Automated Checks
 
 <Steps>
-  <Step title="Go to Add-ons > Monitoring > Domain Monitor > Settings">
+  <Step title="Go to Sites > Monitoring > Domain Monitor > Settings">
   </Step>
   <Step title="Locate the Automatically check domains option and enable it">
   </Step>
@@ -210,14 +217,16 @@ If your domain is not on the list of supported TLDs, you can add information man
 - **Automatically check domains** - If you want the add-on to automatically run checks, enable this feature.
 - **Automated domain checks frequency** - If automated checks are enabled, here you can set how often you want them to run.
 
-Expiration notifications require a successful latest check and a valid expiration date. If the latest automatic lookup fails, Domain Monitor does not send an expiration alert based on previously saved data. Eligible failed lookups are normally retried after one hour, subject to the Dashboard's background job processing.
+Domain Monitor sends expiration notifications only when the latest check succeeded and returned a valid expiration date. After a failed lookup, it skips the alert even if it has an older date on file.
+
+Automatic checks run at least 1.1 seconds apart. By default, your Dashboard schedules eligible failed lookups for another attempt after one hour. If the registry requests a longer delay, Domain Monitor waits at least that long. The actual retry time depends on when your Dashboard runs its background jobs.
 
 ### Individual Site Settings
 
 You can override the general settings for a specific child site:
 
 <Steps>
-  <Step title="Go to Add-ons > Monitoring > Domain Monitor > Dashboard">
+  <Step title="Go to Sites > Monitoring > Domain Monitor > Dashboard">
   </Step>
   <Step title="Choose Domain Info from the site's Actions menu">
   </Step>
@@ -275,8 +284,22 @@ See [Domain Monitor Abilities](/api-reference/abilities-api/domain-monitor) for 
 - `[domain.monitor.creation.date]` - Displays the domain creation date.
 - `[domain.monitor.expiry.date]` - Displays the domain expiry date.
 - `[domain.monitor.expires]` - Displays the number of days left before the domain expires.
-- `[domain.monitor.status]` - Displays the domain status.
+- `[domain.monitor.status]` - Displays the domain status: **Valid**, **Expired**, **Unverified**, **Overdue**, or **N/A**.
 - `[domain.monitor.last.check]` - Displays the last check timestamp.
+
+### Read the Domain Status in Reports
+
+Use `[domain.monitor.status]` in a Pro Reports template to check whether the expiration date is current. Domain Monitor 5.7 and later returns the following values.
+
+| Status | When it appears | What to do |
+| --- | --- | --- |
+| **Valid** | The expiration date is current and the domain has not expired. | No action needed. |
+| **Expired** | The latest check succeeded and the expiration date has passed. | Renew the domain with its registrar. |
+| **Unverified** | The latest lookup failed and a previously saved expiration date is available. | Run **Check Domain** for the site, or [enter the domain info manually](#enter-domain-info-manually) if lookups keep failing. |
+| **Overdue** | The last successful check is older than the site's check interval. This status applies only to automatic lookups with a saved expiration date. | Make sure [automated checks](#schedule-automated-checks) are enabled and your Dashboard's scheduled jobs are running, or run **Check Domain**. |
+| **N/A** | The domain has not been checked yet or has no expiration date. | Run **Check Domain** for the site. |
+
+When the status is **Unverified**, **Overdue**, or **N/A**, the `[domain.monitor.expiry.date]` and `[domain.monitor.expires]` tokens show **N/A** instead of the saved date and day count. The `[domain.monitor.last.check]` token shows when the last check ran, if one is available.
 
 ---
 
