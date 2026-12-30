@@ -21,7 +21,7 @@ The [MainWP MCP Server](/mcp-server/overview) runs on your own computer and sign
 | Hosted apps (claude.ai, ChatGPT) | Not supported | Supported |
 | Tool names | `list_sites_v1`, `run_updates_v1` and so on | The same names |
 
-Both can be used side by side. If your app can't connect remotely, the local server remains the fallback: see [Connect Your AI Client](/mcp-server/clients).
+Both can be used side by side. If your app can't connect remotely, the local server remains the fallback: see [Connect Your AI App](/mcp-server/clients).
 
 ## Requirements
 
@@ -77,15 +77,15 @@ Copy the address from the panel rather than typing it. Connections are tied to t
 
 ## What you see when an app connects
 
-The app opens your Dashboard in a browser. If you aren't signed in, WordPress asks you to sign in first. Then the consent screen, titled **An app wants to connect to your Dashboard**, shows:
+The app opens your Dashboard in a browser. If you aren't signed in, WordPress asks you to sign in first. Then the consent screen shows:
 
-- the app's name and the host its identity comes from, for example **Claude Code (claude.ai)**. An app on your computer that named itself shows that name followed by "(name not checked by MainWP), an app on this computer".
-- the warning "Only approve if you just started this in your own app."
-- where you return after deciding: "After you decide, you'll return to" followed by a host name
+- the app's name and the host its details come from, for example "Claude Code wants to connect" and "From claude.ai." An app on your computer that named itself shows "An app on this computer. The name is the app's own; MainWP hasn't checked it."
+- the warning "Only approve if you started this yourself, just now, in" followed by the app's name, then "If you didn't, choose Deny."
+- where you return after deciding: "You'll go back to" followed by a host name and "after you decide."
 - the account you're signed in as, with **Not you? Log out**
 - a Team Control line when your account is limited to some sites, because the app sees only what you can see
 - **What the app can do**: **View and make changes** or **View only**. Apps that ask only for view access show no choice.
-- **Approval policy**: **Standard** or **Strict**, plus **Hands-off** for users without Team Control limits. It appears only when the app asks to make changes. See [Approval Policies](/mcp-server/remote/approval-policies).
+- **When should MainWP ask you before the app changes something?**: **Standard** or **Strict**, plus **Hands-off** for users without Team Control limits. It appears only when the app asks to make changes. See [Approval Policies](/mcp-server/remote/approval-policies).
 
 Click **Approve** or **Deny**. The screen appears on every new connection; there is no "remember this app".
 
