@@ -302,6 +302,8 @@ File Uploader repeats the Child check before it queues the deployment. If the ta
 
 The deployment never runs inside the request. WP-Cron transfers the file, and MainWP Child verifies the byte count and SHA-256 digest before File Uploader marks it complete. Retrying with the same `request_ref` and input returns the original response.
 
+With File Uploader 5.1.2 or later, the start and rollback abilities return the queued operation even when WP-Cron can't save the one-off event. Follow it with the status ability.
+
 ### Check deployment status
 
 **Ability:** `mainwp/get-file-deployment-status-v1`<br />
@@ -337,7 +339,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 
 | `status` | Meaning |
 |----------|---------|
-| `requested` | Queued and waiting for WP-Cron |
+| `requested` | Queued and waiting for WP-Cron. File Uploader checks for queued operations every five minutes, so the operation still runs if its scheduled event is missed |
 | `running` | Transfer or rollback in progress |
 | `completed` | The Child wrote the file and its digest matched |
 | `failed` | The operation stopped; see `code` |

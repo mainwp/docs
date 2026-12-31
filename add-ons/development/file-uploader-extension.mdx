@@ -26,7 +26,7 @@ addonType: extension
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="extension"
-  data-version="5.1.1"
+  data-version="5.1.2"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-file-uploader-extension/"
   data-owned-by="Jestart LLC"
@@ -83,6 +83,12 @@ When the upload path is inside `wp-content/uploads`, `wp-content/languages`, `wp
 - Staged files are limited to 50 MiB each, 100 files, and 500 MiB in total per Dashboard user.
 - Uploading to `wp-content/plugins`, `wp-content/themes`, or `wp-content/mu-plugins` requires the plugin or theme editing capabilities. Setting `DISALLOW_FILE_EDIT` on the Dashboard blocks these destinations.
 - In `wp-content/uploads`, File Uploader refuses server-executable and server-configuration files such as `.php` or `.htaccess`.
+
+With File Uploader 5.1.2 or later, each file row shows the progress of a verified upload:
+
+- **Queued** means your Dashboard saved the upload and is waiting to send it. File Uploader checks for waiting uploads every five minutes, so a queued upload still goes out if WordPress misses its scheduled event.
+- **Uploading** means the transfer to the Child site has started.
+- A yellow clock icon means the upload was still in progress after 10 minutes. Check the deployment status before you upload the file again.
 
 If a deployment or rollback still needs a staged file, clicking **Remove File** leaves the file in place. File Uploader shows "An active deployment is using this file. Try again when it finishes." Wait for the operation to finish, then click **Remove File** again.
 
