@@ -13,6 +13,7 @@ addonType: extension
 - Redirecting frontend traffic to hide your Dashboard site
 - Restricting wp-admin access by IP address
 - Adding HTTP Basic Authentication to wp-admin and wp-login
+- Fixing messages when settings don't save
 - Manually removing Dashboard locks if locked out
 - Reading Dashboard Lock settings with the Abilities API
 
@@ -26,7 +27,7 @@ addonType: extension
   data-pricing-tier="free"
   data-bundle="Essentials"
   data-addon-type="extension"
-  data-version="5.1"
+  data-version="5.2.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-dashboard-lock-extension/"
   data-owned-by="Jestart LLC"
@@ -105,7 +106,14 @@ Do not add a full-page URL in the box. It's enough to add just a page slug. For 
 
 #### Important Notes
 
-The Frontend Redirect Rules automatically skip requests containing `cron` and `/wp-json`. Use the Exclude slugs from redirection option for any additional pages or slugs that must stay accessible. ![Redirect front traffic options](/images/add-ons/dashboard-lock-redirect-rules.png)
+The Frontend Redirect Rules apply to signed-out visitors, also when the Team Control Add-on is active. They automatically skip these requests:
+
+- WP Admin pages, `wp-login.php`, and AJAX and cron requests
+- REST API requests, under your site's REST path (normally `/wp-json`) or with a `rest_route` query parameter
+- `/.well-known/` paths, used by discovery endpoints
+- Your Dashboard's app sign-in and approval pages (`/mainwp-oauth/authorize` and `/mainwp-oauth/approve`)
+
+Use the Exclude slugs from redirection option for any additional pages or slugs that must stay accessible. ![Redirect front traffic options](/images/add-ons/dashboard-lock-redirect-rules.png)
 
 ### Back up the Dashboard with a frontend redirect
 
@@ -164,7 +172,7 @@ Locate the **Admin area lock** option ![Admin area lock settings](/images/add-on
 </Steps>
 
 
-After enabling the Admin area lock, before accessing any WP Admin page (../wp-admin/..) HTTP Basic Authentication will be required.
+After enabling the Admin area lock, HTTP Basic Authentication is required for every request to a WP Admin page (../wp-admin/..). MainWP signed download links keep working without these credentials, so your Dashboard can still download backup archives from itself.
 
 ### Lock the /wp-login.php page
 
@@ -189,7 +197,25 @@ After enabling the Login page lock, before accessing any Login page (../wp-login
 
 #### Important Notes
 
+Each lock password can contain up to 72 bytes. Some characters, such as accented letters and emoji, use more than one byte.
+
 If you are having issues with the **Admin area lock** and **Login page lock**, please check [here](#http-basic-authentication-not-working). Some hosts don't allow HTTP basic authentication, and this can create an infinite redirection loop. This can make accessing your MainWP Dashboard site hard. In case you experience this issue, please [remove Admin area and login page locks](#remove-dashboard-locks). If this doesn't help, it is highly recommended to contact your host support. In case you have lost your HTTP Basic Auth credentials, [remove Admin area and Login page locks](#remove-dashboard-locks).
+
+### Fix Messages When Settings Don't Save
+
+With Dashboard Lock 5.2.1 or later, your Dashboard saves the settings only after it updates every lock file. If a file write fails, Dashboard Lock restores the files it already changed and shows a red message instead of **Settings saved.**
+
+| Message | What to do |
+| --- | --- |
+| Enter an admin area lock password of 72 bytes or fewer. | Enter a shorter **Admin area lock** password and click **Save Settings**. |
+| Enter a login page lock password of 72 bytes or fewer. | Enter a shorter **Login page lock** password and click **Save Settings**. |
+| Dashboard Lock is updating the lock files. Please try again. | Wait a few minutes, then click **Save Settings** again. |
+| The lock password could not be saved. Please enter a new password. | Enter a new password for the lock and click **Save Settings**. |
+| Settings were not saved. Check that WordPress can update `<file>`, then try again. | Make the named `.htaccess` or `.htpasswd` file (or its directory) writable by WordPress, then save again. Ask your host if you can't change file permissions. |
+| Dashboard Lock could not restore `<file>`. Check the Apache lock files before retrying. | Open the named file and check the Dashboard Lock sections before you save again. If you are locked out, [remove the locks manually](#manually-remove-mainwp-dashboard-locks). |
+| Dashboard Lock could not save the settings. Please try again. | Click **Save Settings** again. |
+
+When you update to 5.2.1, Dashboard Lock rewrites your existing Admin area and Login page locks on the next page load. Your saved usernames and passwords keep working. Locks you removed manually stay removed.
 
 ## HTTP Basic Authentication Not Working
 
