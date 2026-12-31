@@ -345,7 +345,7 @@ curl -G -u 'USERNAME:APPLICATION_PASSWORD' \
 | `rolled_back` | A rollback restored the previous state |
 | `rollback_failed` | A rollback could not restore the previous state |
 
-`kind` is `deploy` or `rollback`. `attempts` counts dispatch attempts, up to 3. For failures, `code` is one of `access_denied`, `stale_preview`, `destination_forbidden`, `object_rejected`, `remote_failure`, `write_failed`, `retry_exhausted`, or `outcome_unknown`.
+`kind` is `deploy` or `rollback`. `attempts` counts dispatch attempts, up to 3. For failures, `code` is one of `access_denied`, `stale_preview`, `destination_forbidden`, `object_rejected`, `remote_failure`, `write_failed`, `storage_unavailable`, `retry_exhausted`, or `outcome_unknown`. `storage_unavailable` means the Child site couldn't use its private storage folder for the deployment or rollback. Check file permissions on that Child site before you retry.
 
 `bytes` and `sha256` are set only for completed operations. `bytes` becomes `null` after the staged object is removed. `rollback_available` reports the completion-time window. Rollback can still be refused if the staged object or Child backup is gone or the destination has changed.
 
