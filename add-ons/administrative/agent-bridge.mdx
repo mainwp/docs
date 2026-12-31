@@ -152,11 +152,22 @@ Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers ever
   <Accordion title="How do staff permissions work?">
     In [Team Control](/add-ons/agency/team-control-extension), give the role access to the relevant sites, **Access WP Admin**, **Use MainWP abilities and MCP**, and **Agent Bridge** under **Allowed Add-ons**. Choose the Agent Bridge rights the role needs for reads, writes, destructive actions, or code.
 
-    Staff follow the same approval settings and rules as administrators for changes their role permits on their assigned sites. With the default settings, routine changes run right away. Staff confirm their own risky changes, including changes to several sites at once and code on a store. A **Run without approval** option lets that role skip confirmation for the kind of change it covers, subject to required approvals. If the role can't run code, text containing a script and changes made through other plugins wait for an administrator unless a matching **Run without approval** option is on. Block rules still apply.
+    Staff follow the same approval settings and rules as administrators for changes their role permits on their assigned sites. With the default settings, routine changes run right away. Staff confirm their own risky changes, including changes to several sites at once and code on a store. A **Run without approval** option lets that role skip confirmation for the kind of change it covers, subject to required approvals. If the role can't run code, a text edit that adds a script always needs an administrator's approval, regardless of which **Run without approval** options are on. Block rules still apply.
 
     Under **MainWP Settings > Email Settings**, **Staff request waiting** sends emails and reminders only for requests that need an administrator. **Daily staff changes** summarizes changes staff made without approval.
   </Accordion>
 </AccordionGroup>
+
+### When staff changes go through another plugin
+
+If the role can't run code, changes made through another plugin wait for an administrator unless a matching **Run without approval** option is on.
+
+To let staff make covered changes without waiting, an administrator opens the role in **Team Control** and turns on the matching option under **Run without approval**.
+
+- **Page design (Elementor)** covers building and editing Elementor pages.
+- **Forms (WPForms)** covers creating forms and editing their fields.
+
+The option applies to later changes. A request that's already waiting still needs a decision. Changes with no matching option, such as edits to WooCommerce products, Yoast SEO data, or WPForms form settings, need an administrator's approval each time. The waiting message names the option and the role, or says that no option covers the change.
 
 ## Try a change on one site first
 
