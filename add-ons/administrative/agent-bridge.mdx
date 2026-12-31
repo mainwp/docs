@@ -152,7 +152,7 @@ Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers ever
   <Accordion title="How do staff permissions work?">
     In [Team Control](/add-ons/agency/team-control-extension), give the role access to the relevant sites, **Access WP Admin**, **Use MainWP abilities and MCP**, and **Agent Bridge** under **Allowed Add-ons**. Choose the Agent Bridge rights the role needs for reads, writes, destructive actions, or code.
 
-    Staff follow the same approval settings and rules as administrators for changes their role permits on their assigned sites. With the default settings, routine changes run right away. Staff confirm their own risky changes, including changes to several sites at once and code on a store. A **Run without approval** option lets that role skip confirmation for the kind of change it covers, subject to required approvals. If the role can't run code, a text edit that adds a script always needs an administrator's approval, regardless of which **Run without approval** options are on. Block rules still apply.
+    Staff follow the same approval settings and rules as administrators for changes their role permits on their assigned sites. With the default settings, routine changes run right away. Staff confirm their own risky changes, including changes to several sites at once and code on a store, when their role permits them. [Changes made through another plugin](#when-staff-changes-go-through-another-plugin) depend on whether that plugin provides its own tools. A **Run without approval** option skips confirmation for covered changes, subject to required approvals. If the role can't run code, a text edit that adds a script always needs an administrator's approval. Block rules still apply.
 
     Under **MainWP Settings > Email Settings**, **Staff request waiting** sends emails and reminders only for requests that need an administrator. **Daily staff changes** summarizes changes staff made without approval.
   </Accordion>
@@ -160,14 +160,13 @@ Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers ever
 
 ### When staff changes go through another plugin
 
-If the role can't run code, changes made through another plugin wait for an administrator unless a matching **Run without approval** option is on.
+**The plugin adds its own tools to the site.** An administrator opens the role in **Team Control** and turns on **Make changes through any plugin**. The role also needs the matching write or destructive right. Staff can then make those changes themselves and confirm risky ones. This permission is off by default, so each change waits for an administrator until it is on. MainWP can't fully check what another plugin saves. Give this permission only to people you trust with the site.
 
-To let staff make covered changes without waiting, an administrator opens the role in **Team Control** and turns on the matching option under **Run without approval**.
+**The plugin has no tools of its own.** Changing it requires PHP, WP-CLI, or file access, so the role needs **Run code on child sites**. This permission can reach everything on the site. If the role lacks it, MainWP refuses the change and names the missing permission. An administrator can turn it on for the role or make the change themselves.
 
-- **Page design (Elementor)** covers building and editing Elementor pages.
-- **Forms (WPForms)** covers creating forms and editing their fields.
+If the role can't run code, requests that staff can submit still wait for an administrator when they run code or contain a script.
 
-The option applies to later changes. A request that's already waiting still needs a decision. Changes with no matching option, such as edits to WooCommerce products, Yoast SEO data, or WPForms form settings, need an administrator's approval each time. The waiting message names the option and the role, or says that no option covers the change.
+Under **Run without approval**, **Page design (Elementor)** and **Forms (WPForms)** still let staff skip confirmation for the changes those options cover. A request that's already waiting still needs a decision.
 
 ## Try a change on one site first
 
