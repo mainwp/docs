@@ -25,7 +25,7 @@ addonType: integration
   data-pricing-tier="free"
   data-bundle="Essentials"
   data-addon-type="integration"
-  data-version="5.4"
+  data-version="5.6.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-advanced-uptime-monitor-extension/"
   data-owned-by="Jestart LLC"
@@ -275,12 +275,19 @@ The integration connects to the Uptime Robot REST API v3 and detects the permiss
 - A **read-only** key lets you view monitors and uptime statistics only. The Settings tab shows a **Connected — read-only** notice, and the Create New Monitor, Edit, Delete, Start/Pause, and bulk action controls are disabled.
 - If Uptime Robot rejects the key entirely, the Settings tab shows **Authentication failed — the API key must be replaced**. Create a new API key in your Uptime Robot account and save it in the Settings tab.
 
+With Advanced Uptime Monitor 5.6.1 or later, a rejected saved key is also flagged outside the Settings tab. The Monitors tab, the Incidents tab, and the Advanced Uptime Monitor widget on a site's Overview page show **UptimeRobot rejected the API key.** with **Enter a valid API key in Settings.** and a **Settings** button. If Uptime Robot rejects the key while the Monitors tab loads the monitor list, the tab shows the same message in red. To fix it:
+
+1. Create a new API key in your Uptime Robot account.
+2. Click **Settings** in the message, or open the Settings tab.
+3. Enter the new key and click **Save Settings**.
+
 ### Uptime ratio refresh
 
 The integration stores uptime ratios for each Uptime Robot monitor and refreshes them in the background:
 
 - The monitor list shows the last 24-hour uptime ratio. The Uptime Robot REST API v3 does not provide an all-time uptime ratio for individual monitors.
 - Reports include Uptime Robot uptime ratios for the last 7, 15, 30, 45, and 60 days. The all-time uptime ratio is not available for Uptime Robot monitors in reports.
+- If Uptime Robot can't return monitor data for a report (for example, the key is rejected, the request times out, or Uptime Robot rate limits it), Pro Reports still finish the preview and the PDF. This requires Advanced Uptime Monitor 5.6.1 or later. The report then has no uptime data for that site.
 - When monitors are missing their 24-hour ratio, opening the Monitors tab starts a synchronization dialog. The dialog refreshes each monitor and reports progress as it goes. If Uptime Robot rate limits the requests, the dialog shows a retry countdown and continues automatically after the wait period.
 - A scheduled job named **MainWP AUM UptimeRobot refresh** runs once hourly. Each run refreshes the 24-hour ratio for a small batch of monitors, rotating through all monitors across successive runs, and synchronizes recent incidents from your Uptime Robot account.
 - To reload monitor data from Uptime Robot on demand, click the **Reload Uptime Robot data** button on the Monitors tab.
