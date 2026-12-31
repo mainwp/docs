@@ -15,7 +15,7 @@ thirdPartyPlugin: Matomo
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="integration"
-  data-version="5.3"
+  data-version="5.3.1"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-matomo-extension/"
   data-integrates-with="Matomo"
@@ -144,7 +144,10 @@ The Add-on reloads the Matomo property list, then requests analytics for the sel
 | Visitor data refreshed for this site. Some Matomo reports are unavailable. | Check the MainWP log for missing reports. Widgets can show earlier values for the same property and period, including pageviews. |
 | Another refresh saved visitor data for this site. | Review the results saved by the other refresh. |
 | The reporting day changed during the refresh. | Reload **Visitor Data** to fetch the new date range. |
-| Matomo did not return a usable visitor summary for this site. | Check the Matomo connection and try again. The Add-on keeps any previously cached data. |
+| MainWP could not get visitor data from Matomo for this site, so the saved visitor data was not changed. | Check that Matomo is online and accepts requests from your Dashboard, then click **Fetch Latest Data** again. |
+| Matomo refused the request for this site's visitor data, so the saved visitor data was not changed. | Check that the API token is current and can view this site in Matomo, then click **Fetch Latest Data** again. |
+| Matomo's answer for this site did not include a visit count, so the saved visitor data was not changed. | Check the site's visits in Matomo, then click **Fetch Latest Data** again. |
+| Matomo sent a visit count for this site that MainWP could not read, so the saved visitor data was not changed. | Contact MainWP support and include the message. |
 | Visitor data could not be refreshed. | Check your access to the site, its connection to your Dashboard, and its Matomo property assignment. |
 
 After a partial refresh, the Add-on waits at least 15 minutes before retrying missing reports on a page load. You can click **Fetch Latest Data** to request all reports again sooner.
@@ -156,6 +159,8 @@ The **Summary** widget compares the selected period with the previous period of 
 - **Unavailable** means a summary value is missing. If either period lacks a value, the widget omits the percentage change.
 - **Report unavailable** means the widget has no data for that report.
 - **Visitor summary unavailable** means the visit total is missing.
+
+With Matomo Integration 5.3.1 or later, the Add-on reads bounce rates in the localized formats Matomo returns, such as `42,5 %` or `%42`. If a bounce rate still can't be read, the Add-on leaves out only that rate and records `unreadable Matomo field: bounce_rate` in the MainWP log. Other visitor data and **Pages and Screens** rows still display.
 
 ## After Updating to Matomo 5.2
 
