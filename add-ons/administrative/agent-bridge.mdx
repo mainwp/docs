@@ -132,9 +132,9 @@ For example, you can require review of post edits on one site while keeping the 
 2. Set **Rule type** to **Ask** and **Scope** to **Site**. Select the site and enter `mainwp-child/update-post` under **Ability name or namespace**.
 3. Click **Add Rule** and check the entry under **Saved rules**.
 
-If you see **Don't ask again for changes like this** on an approval card, it approves the current change and adds an Allow rule for administrators on that site. To stop the exception, find it under **Rules** and click **Remove Rule**.
+If you see **Don't ask again for changes like this** on an approval card, it approves the current change and adds an Allow rule on that site. To stop the exception, find it under **Rules** and click **Remove Rule**.
 
-**Allow** skips the usual approval for a matching administrator request. **Ask** requires review. **Block** refuses the matching tool and takes precedence. A rule for one tool can't prevent another tool from making a similar edit. Set **Agent access** to **Read only** to prevent all Agent Bridge changes on that site.
+**Allow** skips the usual approval for a matching request. **Ask** requires review. Both rules apply to administrators and staff, and only administrators can save them. **Block** refuses the matching tool and takes precedence. A rule for one tool can't prevent another tool from making a similar edit. Set **Agent access** to **Read only** to prevent all Agent Bridge changes on that site.
 
 Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers every ability for the selected tool. Leaving **WP-CLI command pattern** blank on an Allow rule for WP-CLI changes lets the AI run any command the site permits without the usual review.
 
@@ -145,18 +145,28 @@ Keep Allow rules narrow. Leaving **Ability name or namespace** blank covers ever
     For a tag or client, Ask and Allow keep the sites selected when you saved the rule. Block also covers sites added later. Changes on sites with one of the requester's protected tags still require approval.
   </Accordion>
   <Accordion title="Which WooCommerce changes need a person?">
-    On stores, PHP, WP-CLI changes, and file changes always need administrator approval. Order status changes, customer deletions, and order notes that email the customer also need review. When the Dashboard can't confirm whether a site runs WooCommerce, it still asks before code or file changes.
+    On stores, PHP, WP-CLI changes, and file changes always need approval. Order status changes, customer deletions, and order notes that email the customer also need review. When the Dashboard can't confirm whether a site runs WooCommerce, it still asks before code or file changes.
 
     Agent Bridge blocks refund abilities and attempts to set an order's status to **Refunded**. Process refunds directly in WooCommerce.
   </Accordion>
   <Accordion title="How do staff permissions work?">
     In [Team Control](/add-ons/agency/team-control-extension), give the role access to the relevant sites, **Access WP Admin**, **Use MainWP abilities and MCP**, and **Agent Bridge** under **Allowed Add-ons**. Choose the Agent Bridge rights the role needs for reads, writes, destructive actions, or code.
 
-    Staff can follow their own requests under **Pending** and **Decisions**. Changes wait for an administrator unless the role also grants a matching **Run without approval** category. Requests to change several sites at once still wait. A Block rule applies to everyone unless you name specific staff users or roles.
+    Staff follow the same approval settings and rules as administrators for changes their role permits on their assigned sites. With the default settings, routine changes run right away. Staff confirm their own risky changes, including changes to several sites at once and code on a store, when their role permits them. [Changes made through another plugin](#when-staff-changes-go-through-another-plugin) depend on whether that plugin provides its own tools. A **Run without approval** option skips confirmation for covered changes, subject to required approvals. If the role can't run code, a text edit that adds a script always needs an administrator's approval. Block rules still apply.
 
-    Under **MainWP Settings > Email Settings**, use **Staff request waiting** for requests and reminders. **Daily staff changes** summarizes changes staff made without approval.
+    Under **MainWP Settings > Email Settings**, **Staff request waiting** sends emails and reminders only for requests that need an administrator. **Daily staff changes** summarizes changes staff made without approval.
   </Accordion>
 </AccordionGroup>
+
+### When staff changes go through another plugin
+
+**The plugin adds its own tools to the site.** An administrator opens the role in **Team Control** and turns on **Make changes through any plugin**. The role also needs the matching write or destructive right. Staff can then make those changes themselves and confirm risky ones. This permission is off by default, so each change waits for an administrator until it is on. MainWP can't fully check what another plugin saves. Give this permission only to people you trust with the site.
+
+**The plugin has no tools of its own.** Changing it requires PHP, WP-CLI, or file access, so the role needs **Run code on child sites**. This permission can reach everything on the site. If the role lacks it, MainWP refuses the change and names the missing permission. An administrator can turn it on for the role or make the change themselves.
+
+If the role can't run code, requests that staff can submit still wait for an administrator when they run code or contain a script.
+
+Under **Run without approval**, **Page design (Elementor)** and **Forms (WPForms)** still let staff skip confirmation for the changes those options cover. A request that's already waiting still needs a decision.
 
 ## Try a change on one site first
 
