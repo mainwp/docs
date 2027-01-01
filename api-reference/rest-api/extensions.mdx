@@ -173,7 +173,7 @@ If the API key's user lacks access to the Time Tracker Add-on, Time Tracker retu
 | Start, pause, or stop a timer | View tasks and Track time |
 | List buckets, including buckets for a client, or get one bucket | View buckets |
 
-For users restricted to selected sites, every site on a task must be accessible. A client is visible if the user can access at least one of its sites. The client response includes only those sites. Creating or editing a task also requires **Track time** if the request changes its timer state or hours, or includes time logs.
+For users restricted to selected sites, every site on a task must be accessible. A client is visible if the user can access at least one of its sites. The client response includes only those sites. Editing a task also requires **Track time** if the request changes its timer state or hours, or includes time logs. In Time Tracker 5.4 and later, a user without **Track time** can still create a task. Time Tracker saves it as paused and ignores the request's state, hours, and time logs.
 
 The settings and client routes use these access rules.
 
