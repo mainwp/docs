@@ -13,6 +13,7 @@ Type a question in the Assistant panel and choose the mode that fits it: **Docs*
 - Ask a question in Docs mode and use the answer controls
 - Switch to Sites mode and what happens when it isn't set up
 - Confirm or cancel an action Sites mode wants to run
+- Attach files, and add your own images to a child site
 - Find, export, and delete saved conversations
 
 ## Prerequisites
@@ -112,6 +113,46 @@ Which actions need a confirmation depends on your settings:
 | **Read & Write (with confirmation)** or **Full Access**, with **Destructive actions only** | Changes such as syncing or adding sites run without asking. Actions that delete or remove data still ask. |
 
 Actions with their own preview step, such as running updates, always ask. See [Access Mode and Confirmations](/dashboard/mainwp-assistant/settings-and-privacy#access-mode-and-confirmations).
+
+### Attach Files and Images
+
+In Sites mode, you can send files with your message. Click **Attach files** (the paperclip) next to the message box, drag files onto the box, or paste a copied image. To remove a file before you send the message, click the **x** on it.
+
+| File type | Limit |
+|---|---|
+| CSV, TXT, LOG, JSON, MD, XML | 100 KB for each file and 200 KB in total. Files must be UTF-8 text. |
+| PNG, JPG, WebP | Large images are resized to fit 2,048 pixels on the longest side before the AI model sees them. |
+| PDF | 10 MB, or less if your Dashboard's hosting has a lower upload limit. |
+
+You can attach up to five files to a message. Images and PDFs need an AI model that can read them.
+
+Attachments go to your AI provider. See [What the Assistant Sends and Where](/dashboard/mainwp-assistant/settings-and-privacy#what-the-assistant-sends-and-where).
+
+### Add an Attached Image to a Child Site
+
+The Assistant can add an attached PNG, JPG, or WebP to a child site's Media Library and use it on a page. Each image can be up to 750 KB. The site gets your original file, so a transparent PNG stays transparent.
+
+You need:
+
+- The [Agent Bridge](/add-ons/administrative/agent-bridge) add-on, with agent access that lets the Assistant change the site
+- A version of Agent Bridge and of MainWP Child on that site that accepts attached images. If either one is too old, the Assistant tells you which to update.
+
+<Steps>
+<Step title="Attach the images">
+In **Sites** mode, attach each image you want on the page. Give the files clear names, such as `logo.png` and `team.jpg`.
+</Step>
+<Step title="Say where each image goes">
+For example: "Create a draft page called About Us on Example Site. Put logo.png at the top and team.jpg below the introduction."
+</Step>
+<Step title="Approve the upload if asked">
+If your settings ask first, the request shows the file name and size, such as **Add the image "logo.png" (176 KB) to the Media Library.** Approve it within 10 minutes of sending your message. After that, attach the image again.
+</Step>
+<Step title="Check the reply">
+The Assistant is told to list each image it couldn't add, with the reason. Open the draft and check it before you publish.
+</Step>
+</Steps>
+
+Images inside a PDF can't be added to a site. Save them as separate files and attach those.
 
 ### Long Operations
 

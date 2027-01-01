@@ -14,6 +14,7 @@ Find the message or symptom you see, then follow the fix.
 - How to fix Sites mode and AI provider messages
 - What the documentation service and spend limit messages mean
 - Why an action was blocked
+- Why a file couldn't be attached or an image wasn't added to a site
 
 ## Prerequisites
 
@@ -94,6 +95,40 @@ Sites mode ran as many actions as it can for one request. Split the work into sm
 
 **"Message is too long. Please keep it under 2000 characters."**
 Shorten your message.
+
+## Attachment Messages
+
+In these messages, `photo.png` stands for your file's name.
+
+### The File Can't Be Attached
+
+**"photo.png can't be attached. Supported files: CSV, TXT, LOG, JSON, MD, XML, PNG, JPG, WebP and PDF."**
+The file type isn't supported, or the file isn't the type its name says. Save it in a supported format and attach it again.
+
+**"Your AI model can't read images. Choose a model that supports images in AI Connection, or remove the image."**
+Choose another model under **AI Connection**, or send the message without the image. PDFs have a similar message.
+
+**"photo.png is too large even after resizing. Crop it and try again."**
+Attach a smaller part of the image.
+
+### The Image Isn't Added to the Site
+
+The Assistant may put these messages in its own words.
+
+**"photo.png is 2.4 MB. Images added to a site can be up to 750 KB."**
+Save a smaller or more compressed copy, then attach it and ask again.
+
+**"The image is no longer available. Attach it again and ask again."**
+More than 10 minutes passed since you sent the image, or you attached it to an earlier message. Attach it to a new message.
+
+**"photo.png didn't fit in this message. Attach it by itself and ask again."**
+Send the image in a message without other files.
+
+**"Update the Agent Bridge add-on to add attached images to a site."**
+Update Agent Bridge on your Dashboard, then ask again.
+
+**"This site needs a newer version of MainWP Child before it can take an attached image. Update MainWP Child on the site, then try again."**
+Update MainWP Child on that child site. Other sites aren't affected.
 
 ## Documentation Service Messages
 
