@@ -121,8 +121,8 @@ In Sites mode, you can send files with your message. Click **Attach files** (the
 | File type | Limit |
 |---|---|
 | CSV, TXT, LOG, JSON, MD, XML | 100 KB for each file and 200 KB in total. Files must be UTF-8 text. |
-| PNG, JPG, WebP | Large images are resized to fit 2,048 pixels on the longest side before the AI model sees them. |
-| PDF | 10 MB, or less if your Dashboard's hosting has a lower upload limit. |
+| PNG, JPG, WebP | Large images are resized to fit 2,048 pixels on the longest side before the AI model sees them. The resized copy can be up to 2 MB. |
+| PDF | 10 MB, or about 65% of PHP's `post_max_size` on your Dashboard if that is lower. For example, 8 MB allows a PDF of about 5.2 MB. |
 
 You can attach up to five files to a message. Images and PDFs need an AI model that can read them.
 
