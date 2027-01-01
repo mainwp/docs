@@ -36,7 +36,7 @@ In Time Tracker 5.3 and later, [Team Control](/add-ons/agency/team-control-exten
 | Replace task | View tasks, Edit task |
 | Archive task | View tasks, Delete task |
 | List buckets | View buckets |
-| Create bucket, replace bucket | View buckets, Create bucket or Edit bucket, Manage billing. Staff restricted to selected sites also need View billing. |
+| Create bucket, replace bucket | View buckets, Create bucket or Edit bucket, Manage billing. In Time Tracker 5.4 and later, staff restricted to selected sites without View billing send `rate_minor` and `currency` as `null`. |
 | Archive bucket | View buckets, Delete bucket. Staff restricted to selected sites also need Edit bucket, View billing, and Manage billing to move tasks to a replacement bucket. |
 | Start timer, pause timer | View tasks, Track time |
 | Complete task | View tasks, Track time |
@@ -136,7 +136,7 @@ The response contains `task_ref`, `title`, `description`, `client_ref`, `bucket_
 
 | Input | Meaning |
 |-------|---------|
-| `title` | 1-256 characters |
+| `title` | 1-256 characters. In Time Tracker 5.4 and later, HTML tags are removed, and a title that is empty afterward returns `invalid_input` |
 | `description` | Up to 4000 characters |
 | `client_ref` | Client reference, or `null` |
 | `bucket_ref` | Bucket reference, or `null` |
@@ -193,12 +193,12 @@ Inputs are `client_ref` (or `null`), `limit` (1-100), and `after_bucket_ref` (or
 
 | Input | Meaning |
 |-------|---------|
-| `title` | 1-256 characters |
+| `title` | 1-256 characters. In Time Tracker 5.4 and later, HTML tags are removed, and a title that is empty afterward returns `invalid_input` |
 | `description` | Up to 4000 characters |
 | `general` | `true` for a general bucket available to all clients |
 | `client_refs` | Client references. Must be empty for a general bucket and non-empty otherwise |
-| `rate_minor` | Hourly rate in minor units |
-| `currency` | Three-letter code that matches the currency in Time Tracker settings, such as `USD` |
+| `rate_minor` | Hourly rate in minor units. Required with **View billing**. Without it, send `null` to create the bucket with no rate |
+| `currency` | Three-letter code that matches the currency in Time Tracker settings, such as `USD`. Required with **View billing**. Without it, send `null` to use the Time Tracker currency |
 | `request_ref` | UUID identifying this request |
 
 ```bash
@@ -215,7 +215,7 @@ The response contains `request_id`, `bucket_ref`, `client_count`, and `revision`
 **Ability:** `mainwp/replace-time-tracker-bucket-v1`<br />
 **Method:** DELETE
 
-Send `bucket_ref`, the complete `title`, `description`, `general`, `client_refs`, `rate_minor`, and `currency` fields, `if_match`, and the preview and confirm fields. Recurrence and hour-limit settings are kept. Time Tracker checks that tasks already assigned to the bucket still match its clients. The response contains `mode`, `request_id`, `bucket_ref`, `affected_task_count`, `revision`, and `preview_token`.
+Send `bucket_ref`, the complete `title`, `description`, `general`, `client_refs`, `rate_minor`, and `currency` fields, `if_match`, and the preview and confirm fields. Recurrence and hour-limit settings are kept. Without **View billing**, send `rate_minor` and `currency` as `null` to keep the bucket's current rate and currency. Time Tracker checks that tasks already assigned to the bucket still match its clients. The response contains `mode`, `request_id`, `bucket_ref`, `affected_task_count`, `revision`, and `preview_token`.
 
 ### Archive a bucket
 

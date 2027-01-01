@@ -13,7 +13,7 @@ addonType: extension
   data-pricing-tier="pro"
   data-bundle="MainWP Pro"
   data-addon-type="extension"
-  data-version="5.3.1"
+  data-version="5.4"
   data-developer="MainWP"
   data-changelog-url="https://mainwp.com/changelog/mainwp-time-tracker-extension/"
   data-owned-by="Jestart LLC"
@@ -70,19 +70,29 @@ The Time Tracker Extension allows users to track the work they do for their clie
 
 The Buckets Page allows for the creation and management of buckets, showing details like hours, recurrence, and pricing. Users can view detailed usage of buckets and edit or delete them as needed. ![Time Tracker Manage buckets](/images/add-ons/time-tracker-buckets-page.png)
 
-### Deleting a bucket
+### Change a Bucket's Clients
 
-When you delete a bucket that has an hourly price, the delete dialog shows a **Move tracked time to** field. Select another bucket to keep the tracked time from priced tasks, or select **None** to delete the bucket without moving anything.
+In Time Tracker 5.4 and later, a bucket must keep every client that has tasks in it. If you remove such a client in the bucket form and click **Save Bucket**, Time Tracker keeps the bucket unchanged. The message names each blocked client and says to move those tasks to another bucket first.
 
-When you select a destination bucket, Time Tracker does the following:
+A general bucket that holds tasks without a client can't become client-specific. Time Tracker shows **Move tasks without a client to another global bucket before making this bucket client-specific.** Move those tasks to another general bucket first.
 
-- Moves each task that has a total price into the destination bucket.
-- Recalculates each moved task's tracked time as the task's total price divided by the destination bucket's hourly price.
-- Applies the deleted bucket's hourly price to the destination bucket if the destination has no hourly price.
-- Adds the clients of the moved tasks to the destination bucket, unless the destination is a general bucket. The destination keeps its existing clients.
-- Records the move in the destination bucket's history.
+### Delete a Bucket
 
-If Time Tracker can't update the destination bucket, it shows **Update bucket failed. Please try again.** and stops before moving any tasks. The bucket you tried to delete is kept, so you can retry the deletion. The same error appears if priced tasks need to be moved and neither bucket has a positive hourly price.
+In Time Tracker 5.4 and later, you can delete a bucket that has tasks only after you select a bucket to move them to. This requires the **Delete bucket**, **Edit bucket**, **View billing**, and **Manage billing** permissions.
+
+1. On the **Buckets** page, open the bucket's three-dot menu and select **Delete**.
+2. In **Move tasks to**, select the bucket that should receive the tasks. A bucket with no tasks doesn't show this field.
+3. Click **Delete Bucket** and confirm the deletion.
+
+Time Tracker moves every task to the selected bucket with its tracked time and total price unchanged. If the selected bucket isn't a general bucket, Time Tracker adds the moved tasks' clients to it. If any step fails, Time Tracker keeps the original bucket and its tasks and shows **Delete failed. Please try again.**
+
+If **Delete Bucket** stays disabled, the delete dialog shows the reason:
+
+| Message | What to do |
+|---|---|
+| This bucket has tasks. To move them, you need the Edit bucket, View billing and Manage billing permissions. | Ask an administrator for the missing permissions. |
+| This bucket has tasks, and there is no other bucket to move them to. Create another bucket first. | Create a bucket, then delete this one. |
+| This bucket has tasks without a client. They can only move to a global bucket. Create one first. | Create a general bucket, then delete this one. |
 
 ### **Settings**
 
@@ -109,13 +119,16 @@ To start tracking a task, open the Time Tracker form.
 Click the stopwatch icon in the header actions and select **New Task**. In Time Tracker 5.3.1 and later, you can also go to **MainWP > Add-ons > Time Tracker > Logs** and click **New task** if your role can start a task.
 </Step>
 <Step title="Select the client, sites (if applicable), buckets, and enter task details.">
-In Time Tracker 5.3.1 and later, if the selected client has no bucket and your role can create buckets and **Manage billing**, click **Create bucket**. If the bucket form opens on the same page, save the bucket there to select it in your task form. If the **Buckets** tab opens in a new browser tab, save the bucket there and then click **Load new bucket** in the task form. You can try **Load new bucket** again after saving. Both paths keep your task draft. On earlier versions, create the bucket from **Buckets** before opening the task form.
+In Time Tracker 5.3.1 and later, if the selected client has no bucket and your role can create buckets and **Manage billing**, click **Create bucket**. The bucket sets the hourly rate for the task. If the bucket form opens on the same page, save the bucket there to select it in your task form. If the **Buckets** tab opens in a new browser tab, save the bucket there and then click **Load new bucket** in the task form. You can try **Load new bucket** again after saving. Both paths keep your task draft. On earlier versions, create the bucket from **Buckets** before opening the task form.
 </Step>
 <Step title="Choose the timer type (Counting Up/Down) and start the timer.">
+In Time Tracker 5.4 and later, if your role has **View tasks** and **Create task** but not **Track time**, the button reads **Create Task**. Click it to save the task as paused. Time Tracker shows **Task created and paused.** and doesn't start a timer.
 </Step>
 </Steps>
 
 ![Start a task in Time Tracker](/images/add-ons/time-tracker-start-task.gif)
+
+In Time Tracker 5.4 and later, a Count Down timer counts up instead when you can't see every task in its bucket, for example when your access is limited to some of the client's sites.
 
 In Time Tracker 5.3.1 or later, click the down arrow in the timer window to minimize it. The timer keeps running. To reopen it, click the stopwatch icon in your Dashboard header and select the task.
 
@@ -130,6 +143,14 @@ To finish tracking, click **Stop and Submit** in the timer window. You can also 
 ### Edit a Task
 
 Navigate to the Time Tracker **Logs** page, locate the running task, and from the ellipsis menu, select **Edit**. From the popup modal, you can change all information related to the task that you selected earlier when starting it. In addition to that information, you can now also change the **Payment status** and **Task status** of the task.
+
+### Keep a Task's Price
+
+In Time Tracker 5.4 and later, Time Tracker recalculates a task's total price from its tracked time and its bucket's hourly rate when you pause or complete the task or change its hours. It keeps the saved total instead when the task:
+
+- Has the **Paid** payment status.
+- Has a total price you entered by hand that differs from the calculated price.
+- Is already included in a billing record.
 
 ### Delete a task
 
