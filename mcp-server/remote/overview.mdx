@@ -55,13 +55,13 @@ Port 443 is the safe choice. If your site address uses another port, the self-te
     When it works, the panel shows "Remote AI connections are on." and the switch reads "Apps you approve can reach this Dashboard over the internet."
   </Step>
   <Step title="Connect your app">
-    Under **Which app are you connecting?**, choose your app in **Select an app**. [Set Up Your AI App](/mcp-server/remote/connect-apps) has the steps for each app.
+    Under **Connect your app**, open your app's tab. For other apps, open **More apps** and use **Select an app**. [Set Up Your AI App](/mcp-server/remote/connect-apps) has the steps for each app.
   </Step>
 </Steps>
 
 ### Your MCP address
 
-Every app connects to the same address. With pretty permalinks it is:
+Every app connects to the address shown in **Server URL**. With pretty permalinks it is:
 
 ```text
 https://your-dashboard.com/wp-json/mainwp-remote/v1/mcp
@@ -73,7 +73,9 @@ With plain permalinks the panel shows the query form instead:
 https://your-dashboard.com/?rest_route=/mainwp-remote/v1/mcp
 ```
 
-Copy the address from the panel rather than typing it. Connections are tied to this exact address, so changing your site address or switching permalink modes means each app has to connect again.
+Click **Copy** beside **Server URL** to copy the address. Connections are tied to this exact address, so changing your site address or switching permalink modes means each app has to connect again.
+
+Open **Read as Markdown** and click **Copy** for a text version of the setup guide. Below the guide, use **Connected apps** to manage connections. Expand **Advanced** to find **Connection Tokens**, **Allowed Apps**, **Allowed Tools** and **Connection Checks**.
 
 ## What you see when an app connects
 
@@ -105,7 +107,7 @@ The connection's approval policy moves tools between tiers. The Dashboard tier i
 
 **Only known apps can connect.** The Dashboard ships the sign-in details of seven apps: Claude, Claude Code, ChatGPT, VS Code, Codex CLI, Zed and Goose. Cursor and Gemini CLI use fixed client IDs. Apps on your own computer can register themselves, but only with a callback address on that computer. Multi-user web apps such as Open WebUI need an administrator to add them. Any other app is refused before sign-in with "MainWP doesn't support this app yet". The Dashboard never downloads an app's details from the internet.
 
-**You control the tools.** The **Allowed Tools** tab under **Advanced** in the panel has a switch per category and per tool. A tool you switch off is neither listed nor callable. Extension tools that MainWP hasn't reviewed appear under **Not reviewed by MainWP** and always need your approval on the Dashboard, unless the connection uses Hands-off.
+**You control the tools.** Click **Explore the tools** to see your Dashboard's **Tools** list, with a count for each group. To change which tools AI apps can use, open **Advanced > Allowed Tools**. A tool you switch off is neither listed in the app nor callable. Extension tools that MainWP hasn't reviewed appear under **Not reviewed by MainWP** and always need your approval on the Dashboard, unless the connection uses Hands-off.
 
 **Large jobs run in the background.** By default, an action over more than 10 sites runs as a background job in steps of 10 sites. The app follows its progress with the `get_remote_job_status_v1` tool.
 
