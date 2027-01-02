@@ -212,7 +212,7 @@ The response includes `site_id`, `availability`, `period` (`week`, `month`, or `
 | `stale` | The mapping or cached observation is stale; check the returned fields before using metrics |
 | `malformed` | Stored data could not be validated for this response |
 
-`totals` contains `clicks`, `impressions`, `click_through_rate`, `average_position`, `sitemap_submitted`, `sitemap_indexed`, `sitemap_errors`, and `indexing_rate`. Click-through rate is a fraction from `0` to `1`; indexing rate is a percentage from `0` to `100`.
+`totals` contains `clicks`, `impressions`, `click_through_rate`, `average_position`, `sitemap_submitted`, `sitemap_indexed`, `sitemap_errors`, and `indexing_rate`. Click-through rate is a fraction from `0` to `1`. The `sitemap_indexed` and `indexing_rate` values are always `null` because Google no longer reports the indexed sitemap URL count.
 
 When requested, `daily` contains up to 31 entries with `date`, `clicks`, `impressions`, `click_through_rate`, and `average_position`. Otherwise it is an empty array. Observations older than 48 hours are marked stale. A stale mapping can return no metrics at all.
 
